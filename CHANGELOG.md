@@ -2,6 +2,12 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.12.0 - 2026-11-28
+
+### Adicionado
+
+- O popover da barra de menu agora traz os controles completos de cancelamento de ruído e transparência (T18): carrossel horizontal com os 5 submodos de ANC (3 visíveis e rolagem suave centralizando o ativo), slider discreto de intensidade em 3 níveis nos submodos elegíveis, nível de transparência de 1 a 6 e switch de Voz reforçada. Assim dá para ajustar o ambiente direto pela barra de menu sem precisar abrir a janela principal.
+
 ## 0.11.0 - 2026-11-28
 
 ### Adicionado
