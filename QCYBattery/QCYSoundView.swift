@@ -37,45 +37,20 @@ struct QCYSoundView: View {
         }
     }
 
-    // MARK: - Voz reforçada e balanço
+    // MARK: - Balanço
 
     private var audioControlsGroup: some View {
         QCYGroup {
-            VStack(spacing: 0) {
-                vocalBoostRow
-                Divider()
-                QCYBalanceSlider(
-                    balance: model.balance,
-                    isDisabled: model.areControlsDisabled,
-                    onCommit: { model.setBalance($0) }
-                )
-                .padding(12)
-                .disabled(model.areControlsDisabled)
-                .opacity(model.areControlsDisabled && model.pending == nil ? 0.55 : 1)
-                .dimmed(!model.isBalanceAvailable)
-            }
-        }
-    }
-
-    private var vocalBoostRow: some View {
-        let isRowDisabled = model.areControlsDisabled || !model.isVocalBoostAvailable
-        let hint: LocalizedStringKey = model.isVocalBoostAvailable
-            ? "qcy.sound.vocal.hint"
-            : "qcy.sound.vocal.unavailable"
-
-        return HStack {
-            QCYLabel(title: "qcy.sound.vocal.title", hint: hint)
-            Spacer()
-            Toggle(
-                "qcy.sound.vocal.title",
-                isOn: Binding(get: { model.isVocalBoostOn }, set: { model.setVocalBoost($0) })
+            QCYBalanceSlider(
+                balance: model.balance,
+                isDisabled: model.areControlsDisabled,
+                onCommit: { model.setBalance($0) }
             )
-            .labelsHidden()
-            .toggleStyle(.switch)
+            .padding(12)
+            .disabled(model.areControlsDisabled)
+            .opacity(model.areControlsDisabled && model.pending == nil ? 0.55 : 1)
+            .dimmed(!model.isBalanceAvailable)
         }
-        .padding(12)
-        .disabled(isRowDisabled)
-        .opacity((model.areControlsDisabled && model.pending == nil) || !model.isVocalBoostAvailable ? 0.55 : 1)
     }
 }
 

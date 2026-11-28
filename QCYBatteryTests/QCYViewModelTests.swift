@@ -59,15 +59,19 @@ final class QCYViewModelTests: XCTestCase {
         await flush()
 
         model.select(.anc)
-        XCTAssertEqual(link.sent, [.ancSetting(mode: 0x01, subScene: 0x02, noiseValue: 0x03)])
+        XCTAssertEqual(link.sent, [.ancAdaptive()])
         XCTAssertEqual(model.pending, .anc(.anc))
         XCTAssertEqual(model.ancSelection, .anc)
+        XCTAssertEqual(model.ancSubMode, .adaptive)
         XCTAssertTrue(model.areControlsDisabled)
 
-        link.onState?(state(anc: 0x01))
+        var echoed = state()
+        echoed.ancScene = .ancAdaptive
+        link.onState?(echoed)
         await flush()
         XCTAssertNil(model.pending)
         XCTAssertEqual(model.ancChoice, .anc)
+        XCTAssertEqual(model.ancSubMode, .adaptive)
         XCTAssertFalse(model.writeFailed)
     }
 

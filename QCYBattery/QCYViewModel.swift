@@ -21,6 +21,9 @@ extension QCYClient: QCYLink {}
 /// Escrita enviada e ainda sem eco do fone.
 enum QCYPending: Equatable, Sendable {
     case anc(QCYANCChoice)
+    case ancSubMode(QCYANCSubMode)
+    case ancLevel(UInt8)
+    case transparencyLevel(UInt8)
     case ldac(Bool)
     case game(Bool)
     case soundEffect(QCYSoundEffect)
@@ -30,6 +33,13 @@ enum QCYPending: Equatable, Sendable {
     case powerOff(QCYPowerOff)
     case toneVolume(QCYToneVolume)
     case wearDetection(Bool)
+
+    var isNoiseControl: Bool {
+        switch self {
+        case .anc, .ancSubMode, .ancLevel, .transparencyLevel, .vocalBoost: true
+        default: false
+        }
+    }
 }
 
 /// Estado da janela do fone (T12). O controle só muda depois do eco do fone; sem eco no prazo, ou com o link
@@ -56,7 +66,10 @@ final class QCYViewModel {
     @ObservationIgnored let rescanInterval: Duration
     @ObservationIgnored private var alertPolicy = BatteryAlertPolicy()
     @ObservationIgnored var isLinked = false
-    @ObservationIgnored private var lastTransparencyLevel: UInt8 = 3
+    @ObservationIgnored var lastANCSubMode: QCYANCSubMode = .adaptive
+    @ObservationIgnored var lastANCLevelBySubMode: [QCYANCSubMode: UInt8] = [:]
+    @ObservationIgnored var lastTransparencyVocalBoost = true
+    @ObservationIgnored var lastTransparencyLevel: UInt8 = 3
     @ObservationIgnored private var writeTask: Task<Void, Never>?
     @ObservationIgnored private var readbackTask: Task<Void, Never>?
     @ObservationIgnored private var settleTask: Task<Void, Never>?
@@ -138,21 +151,6 @@ final class QCYViewModel {
 
     // MARK: - Escrita
 
-    func select(_ choice: QCYANCChoice) {
-        guard !areControlsDisabled, choice != ancChoice else { return }
-        begin(.anc(choice), choice.packet)
-    }
-
-    /// Alterna o ANC seguindo o ciclo ANC -> Transparência -> Normal -> ANC usando a escrita otimista.
-    /// Sem conexão, em modo somente leitura ou com escrita em andamento, não faz nada silenciosamente.
-    @discardableResult
-    func cycleANC() -> QCYANCChoice? {
-        guard phase == .connected, !areControlsDisabled else { return nil }
-        let target = ancChoice?.nextInCycle ?? .anc
-        select(target)
-        return target
-    }
-
     func setLDAC(_ enabled: Bool) {
         guard !areControlsDisabled, isLDACAvailable, enabled != isLDACOn else { return }
         begin(.ldac(enabled), .setLDAC(enabled))
@@ -167,12 +165,6 @@ final class QCYViewModel {
         guard !areControlsDisabled, isSoundEffectAvailable, effect != soundEffect,
               let packet = QCYPacket.setSoundEffect(effect) else { return }
         begin(.soundEffect(effect), packet)
-    }
-
-    func setVocalBoost(_ enabled: Bool) {
-        guard !areControlsDisabled, isVocalBoostAvailable, enabled != isVocalBoostOn else { return }
-        let packet: QCYPacket = enabled ? .transparencyVocal() : .transparency(level: lastTransparencyLevel)
-        begin(.vocalBoost(enabled), packet)
     }
 
     func setBalance(_ value: UInt8) {
@@ -206,7 +198,7 @@ final class QCYViewModel {
         begin(.wearDetection(enabled), .setWearDetection(updated))
     }
 
-    private func begin(_ write: QCYPending, _ packet: QCYPacket) {
+    func begin(_ write: QCYPending, _ packet: QCYPacket) {
         begin(write) { link.send(packet) }
     }
 
@@ -237,10 +229,7 @@ final class QCYViewModel {
 
     private func receive(_ newState: QCYState) {
         state = newState
-        if let scene = newState.ancScene, scene.mode == 0x03, scene.subScene == 0x01,
-           (1...6).contains(scene.noiseValue) {
-            lastTransparencyLevel = scene.noiseValue
-        }
+        rememberANCScene(newState.ancScene)
         phase = .connected
         settleTask?.cancel()
         for alert in alertPolicy.evaluate(state: newState, settings: alertSettings()) {
@@ -257,6 +246,9 @@ final class QCYViewModel {
     private func isConfirmed(_ write: QCYPending) -> Bool {
         switch write {
         case .anc(let target): ancChoice == target
+        case .ancSubMode(let target): state.ancScene?.ancSubMode == target
+        case .ancLevel(let target): state.ancScene?.ancLevel == target
+        case .transparencyLevel(let target): state.ancScene?.transparencyLevel == target
         case .ldac(let value): state.isLDACEnabled == value
         case .game(let value): state.isLowLatencyEnabled == value
         case .soundEffect(let target): state.soundEffect == target
@@ -292,7 +284,7 @@ final class QCYViewModel {
 
     private func linkLost() {
         isLinked = false
-        lastTransparencyLevel = 3
+        resetANCMemory()
         phase = .disconnected
         state = QCYState()
         address = nil
@@ -314,11 +306,6 @@ final class QCYViewModel {
 // MARK: - Leitura
 
 extension QCYViewModel {
-    var ancChoice: QCYANCChoice? { state.ancScene.flatMap(QCYANCChoice.init(scene:)) }
-    var ancSelection: QCYANCChoice? {
-        if case .anc(let target)? = pending { return target }
-        return ancChoice
-    }
     var isLDACOn: Bool {
         if case .ldac(let value)? = pending { return value }
         return state.isLDACEnabled ?? false
@@ -330,11 +317,6 @@ extension QCYViewModel {
     var soundEffect: QCYSoundEffect? {
         if case .soundEffect(let target)? = pending { return target }
         return state.soundEffect
-    }
-    var isVocalBoostAvailable: Bool { state.ancScene?.mode == 0x03 }
-    var isVocalBoostOn: Bool {
-        if case .vocalBoost(let enabled)? = pending { return enabled }
-        return state.ancScene?.mode == 0x03 && state.ancScene?.subScene == 0x02
     }
     var balance: UInt8 {
         if case .balance(let target)? = pending { return target }

@@ -101,14 +101,7 @@ struct QCYView: View {
     private var controlsGroup: some View {
         QCYGroup {
             VStack(spacing: 0) {
-                VStack(alignment: .leading, spacing: 10) {
-                    QCYLabel(title: "qcy.anc.title", hint: model.pending.isANC ? "qcy.pending.short" : "qcy.anc.hint")
-                    QCYANCSelector(selection: model.ancSelection) { choice in
-                        model.select(choice)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(12)
+                QCYANCControlsView(model: model)
                 Divider()
                 HStack {
                     QCYLabel(title: "qcy.ldac.title", hint: "qcy.ldac.hint")
@@ -160,13 +153,6 @@ struct QCYView: View {
     private var firmware: String {
         guard model.phase == .connected, let version = model.state.firmware else { return "—" }
         return [version.left, version.right].compactMap { $0 }.joined(separator: " / ")
-    }
-}
-
-private extension Optional where Wrapped == QCYPending {
-    var isANC: Bool {
-        if case .anc? = self { return true }
-        return false
     }
 }
 
