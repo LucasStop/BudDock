@@ -3,381 +3,381 @@
   "strings": {
     "Consultar bateria no ${applicationName}": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consultar bateria no ${applicationName}"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Get battery in ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultar bateria no ${applicationName}"
           }
         }
       }
     },
     "Definir efeito de som como ${effect}": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Definir efeito de som como ${effect}"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Set sound effect to ${effect}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definir efeito de som como ${effect}"
           }
         }
       }
     },
     "Definir efeito de som no ${applicationName}": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Definir efeito de som no ${applicationName}"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Set sound effect in ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definir efeito de som no ${applicationName}"
           }
         }
       }
     },
     "Definir modo de ruído como ${mode}": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Definir modo de ruído como ${mode}"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Set noise mode to ${mode}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definir modo de ruído como ${mode}"
           }
         }
       }
     },
     "Definir modo de ruído no ${applicationName}": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Definir modo de ruído no ${applicationName}"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Set noise mode in ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definir modo de ruído no ${applicationName}"
           }
         }
       }
     },
     "Mudar efeito de som para ${effect} no ${applicationName}": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mudar efeito de som para ${effect} no ${applicationName}"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Change sound effect to ${effect} in ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mudar efeito de som para ${effect} no ${applicationName}"
           }
         }
       }
     },
     "Mudar modo de ruído para ${mode} no ${applicationName}": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mudar modo de ruído para ${mode} no ${applicationName}"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Change noise mode to ${mode} in ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mudar modo de ruído para ${mode} no ${applicationName}"
           }
         }
       }
     },
     "Ver bateria no ${applicationName}": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver bateria no ${applicationName}"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Check battery in ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver bateria no ${applicationName}"
           }
         }
       }
     },
     "charge.charging": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carregando"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Charging"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carregando"
           }
         }
       }
     },
     "qcy.address.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MAC de controle"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Control MAC"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC de controle"
           }
         }
       }
     },
     "qcy.address.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Endereço"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Address"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endereço"
           }
         }
       }
     },
     "qcy.adjustments.batteryAlerts.critical.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifica quando o lado esquerdo ou direito atingir 10%"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Notifies when the left or right earbud reaches 10%"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifica quando o lado esquerdo ou direito atingir 10%"
           }
         }
       }
     },
     "qcy.adjustments.batteryAlerts.critical.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crítico em 10%"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Critical at 10%"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crítico em 10%"
           }
         }
       }
     },
     "qcy.adjustments.batteryAlerts.low.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifica quando o lado esquerdo ou direito atingir 20%"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Notifies when the left or right earbud reaches 20%"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifica quando o lado esquerdo ou direito atingir 20%"
           }
         }
       }
     },
     "qcy.adjustments.batteryAlerts.low.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aviso em 20%"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Warning at 20%"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aviso em 20%"
           }
         }
       }
     },
     "qcy.adjustments.hotkey.clear": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Limpar atalho"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Clear shortcut"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar atalho"
           }
         }
       }
     },
     "qcy.adjustments.hotkey.defined.a11y": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atalho global do ANC: %@"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Global ANC shortcut: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atalho global do ANC: %@"
           }
         }
       }
     },
     "qcy.adjustments.hotkey.empty": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gravar atalho…"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Record shortcut…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravar atalho…"
           }
         }
       }
     },
     "qcy.adjustments.hotkey.empty.a11y": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gravar atalho global do ANC"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Record global ANC shortcut"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravar atalho global do ANC"
           }
         }
       }
     },
     "qcy.adjustments.hotkey.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alterna ANC, Transparência e Normal em qualquer app"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Cycles ANC, Transparency, and Off from any app"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alterna ANC, Transparência e Normal em qualquer app"
           }
         }
       }
     },
     "qcy.adjustments.hotkey.recording": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pressione o atalho…"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Press shortcut…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione o atalho…"
           }
         }
       }
     },
     "qcy.adjustments.hotkey.recording.a11y": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gravando atalho global do ANC"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Recording global ANC shortcut"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravando atalho global do ANC"
           }
         }
       }
     },
     "qcy.adjustments.hotkey.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atalho global do ANC"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Global ANC shortcut"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atalho global do ANC"
           }
         }
       }
     },
     "qcy.adjustments.powerOff.15": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "15 min"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "15 min"
@@ -387,13 +387,13 @@
     },
     "qcy.adjustments.powerOff.30": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "30 min"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "30 min"
@@ -403,13 +403,13 @@
     },
     "qcy.adjustments.powerOff.60": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "60 min"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "60 min"
@@ -419,13 +419,13 @@
     },
     "qcy.adjustments.powerOff.90": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "90 min"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "90 min"
@@ -435,173 +435,173 @@
     },
     "qcy.adjustments.powerOff.disabled": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desativado"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Off"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desativado"
           }
         }
       }
     },
     "qcy.adjustments.powerOff.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desliga o fone após inatividade"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Turns off the earbuds after inactivity"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desliga o fone após inatividade"
           }
         }
       }
     },
     "qcy.adjustments.powerOff.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desligamento automático"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Auto power-off"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligamento automático"
           }
         }
       }
     },
     "qcy.adjustments.rules.call.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volta à cena anterior ao encerrar"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Restores the previous mode when the call ends"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volta à cena anterior ao encerrar"
           }
         }
       }
     },
     "qcy.adjustments.rules.call.scene": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cena para chamada em andamento"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Mode for call in progress"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cena para chamada em andamento"
           }
         }
       }
     },
     "qcy.adjustments.rules.call.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chamada em andamento"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Call in progress"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chamada em andamento"
           }
         }
       }
     },
     "qcy.adjustments.rules.focus.active": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ativo · %@"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Active · %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ativo · %@"
           }
         }
       }
     },
     "qcy.adjustments.rules.focus.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Configure em Ajustes do Sistema > Foco > Filtros de Foco > QCYBattery"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Configure in System Settings > Focus > Focus Filters > QCYBattery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configure em Ajustes do Sistema > Foco > Filtros de Foco > QCYBattery"
           }
         }
       }
     },
     "qcy.adjustments.rules.focus.inactive": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inativo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Inactive"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inativo"
           }
         }
       }
     },
     "qcy.adjustments.rules.focus.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Foco"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Focus"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foco"
           }
         }
       }
     },
     "qcy.adjustments.section.app": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "App"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "App"
@@ -611,461 +611,733 @@
     },
     "qcy.adjustments.section.appAndShortcut": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App e atalho"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "App & shortcut"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App e atalho"
           }
         }
       }
     },
     "qcy.adjustments.section.batteryAlerts": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alertas de bateria baixa (por lado)"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Low battery alerts (per side)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alertas de bateria baixa (por lado)"
           }
         }
       }
     },
     "qcy.adjustments.section.contextRules": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Regras de ANC por contexto"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "ANC context rules"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regras de ANC por contexto"
           }
         }
       }
     },
     "qcy.adjustments.section.earbuds": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fone"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Earbuds"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fone"
           }
         }
       }
     },
     "qcy.adjustments.toneVolume.higher": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alto"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Higher"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alto"
           }
         }
       }
     },
     "qcy.adjustments.toneVolume.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bipes de troca de modo e conexão"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Mode switch and connection beeps"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bipes de troca de modo e conexão"
           }
         }
       }
     },
     "qcy.adjustments.toneVolume.lower": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mais baixo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Lower"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais baixo"
           }
         }
       }
     },
     "qcy.adjustments.toneVolume.maximum": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Máximo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Maximum"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máximo"
           }
         }
       }
     },
     "qcy.adjustments.toneVolume.medium": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Médio"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Medium"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Médio"
           }
         }
       }
     },
     "qcy.adjustments.toneVolume.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volume dos avisos"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Tone volume"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume dos avisos"
           }
         }
       }
     },
     "qcy.adjustments.wearDetection.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pausa a mídia ao retirar o fone da orelha"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Pauses media when you remove an earbud"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa a mídia ao retirar o fone da orelha"
           }
         }
       }
     },
     "qcy.adjustments.wearDetection.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detecção de uso"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Wear detection"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detecção de uso"
           }
         }
       }
     },
     "qcy.alert.battery.critical.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bateria crítica no fone"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Critical earbud battery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateria crítica no fone"
           }
         }
       }
     },
     "qcy.alert.battery.left.body": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lado esquerdo em %lld%%."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Left earbud at %lld%%."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lado esquerdo em %lld%%."
           }
         }
       }
     },
     "qcy.alert.battery.low.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bateria baixa no fone"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Low earbud battery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateria baixa no fone"
           }
         }
       }
     },
     "qcy.alert.battery.right.body": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lado direito em %lld%%."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Right earbud at %lld%%."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lado direito em %lld%%."
           }
         }
       }
     },
     "qcy.anc.anc": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "ANC"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "ANC"
+          }
+        }
+      }
+    },
+    "qcy.anc.depth.high": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alto"
+          }
+        }
+      }
+    },
+    "qcy.anc.depth.low": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixo"
+          }
+        }
+      }
+    },
+    "qcy.anc.depth.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intensity"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intensidade"
+          }
+        }
+      }
+    },
+    "qcy.anc.depth.value.1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low (1/3)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixo (1/3)"
+          }
+        }
+      }
+    },
+    "qcy.anc.depth.value.2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium (2/3)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Médio (2/3)"
+          }
+        }
+      }
+    },
+    "qcy.anc.depth.value.3": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High (3/3)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alto (3/3)"
           }
         }
       }
     },
     "qcy.anc.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cena gravada no fone e mantida entre conexões"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Saved on the earbuds and kept between connections"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cena gravada no fone e mantida entre conexões"
           }
         }
       }
     },
     "qcy.anc.normal": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Normal"
           }
-        },
+        }
+      }
+    },
+    "qcy.anc.submode.adaptive": {
+      "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Off"
+            "value": "Adaptive"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaptativo"
+          }
+        }
+      }
+    },
+    "qcy.anc.submode.adaptive.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic noise canceling adjusted to your surroundings."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuste automático de cancelamento conforme o ambiente."
+          }
+        }
+      }
+    },
+    "qcy.anc.submode.antiWind": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anti-wind"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antivento"
+          }
+        }
+      }
+    },
+    "qcy.anc.submode.antiWind.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optimized reduction for wind noise (fixed level)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redução otimizada para ruído de vento (nível fixo)."
+          }
+        }
+      }
+    },
+    "qcy.anc.submode.commuting": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commuting"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transporte"
+          }
+        }
+      }
+    },
+    "qcy.anc.submode.indoor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indoor"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interno"
+          }
+        }
+      }
+    },
+    "qcy.anc.submode.label": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noise canceling submode"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Submodo de cancelamento de ruído"
+          }
+        }
+      }
+    },
+    "qcy.anc.submode.noisy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noisy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruidoso"
           }
         }
       }
     },
     "qcy.anc.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelamento de ruído"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Noise cancellation"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelamento de ruído"
           }
         }
       }
     },
     "qcy.anc.transparency": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transparency"
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Transparência"
           }
-        },
+        }
+      }
+    },
+    "qcy.anc.transparency.level.fixed": {
+      "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transparency"
+            "value": "Fixed (vocal boost)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixo (voz reforçada)"
+          }
+        }
+      }
+    },
+    "qcy.anc.transparency.level.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transparency level"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nível de transparência"
+          }
+        }
+      }
+    },
+    "qcy.anc.transparency.level.value %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld of 6"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nível %lld de 6"
           }
         }
       }
     },
     "qcy.badge.connected": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conectado"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Connected"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado"
           }
         }
       }
     },
     "qcy.badge.none": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem conexão"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Not connected"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem conexão"
           }
         }
       }
     },
     "qcy.badge.reading": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lendo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Reading"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lendo"
           }
         }
       }
     },
     "qcy.error.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O ajuste anterior foi mantido. Se falhar de novo, reconecte o fone."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The previous setting was kept. If it fails again, reconnect the earbuds."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ajuste anterior foi mantido. Se falhar de novo, reconecte o fone."
           }
         }
       }
     },
     "qcy.error.retry": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tentar de novo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Try again"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentar de novo"
           }
         }
       }
     },
     "qcy.error.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O fone não respondeu"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The earbuds did not respond"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O fone não respondeu"
           }
         }
       }
     },
     "qcy.firmware.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esquerdo / direito"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Left / right"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquerdo / direito"
           }
         }
       }
     },
     "qcy.firmware.title": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Firmware"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Firmware"
@@ -1075,493 +1347,493 @@
     },
     "qcy.foot.charging": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No estojo com tampa aberta"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "In case with lid open"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No estojo com tampa aberta"
           }
         }
       }
     },
     "qcy.foot.none": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem leitura"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No reading"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem leitura"
           }
         }
       }
     },
     "qcy.foot.polling": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leitura a cada 30 s"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Updated every 30 s"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leitura a cada 30 s"
           }
         }
       }
     },
     "qcy.game.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menor latência, com perda de qualidade"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Lower latency, at some quality cost"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menor latência, com perda de qualidade"
           }
         }
       }
     },
     "qcy.game.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modo jogo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Game mode"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo jogo"
           }
         }
       }
     },
     "qcy.hotkey.error.alreadyRegistered": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este atalho já está em uso por outro app ou pelo macOS."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This shortcut is already in use by another app or macOS."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este atalho já está em uso por outro app ou pelo macOS."
           }
         }
       }
     },
     "qcy.hotkey.error.missingModifiers": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use pelo menos uma tecla modificadora (⌘, ⌥, ⌃ ou ⇧)."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Include at least one modifier key (⌘, ⌥, ⌃, or ⇧)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use pelo menos uma tecla modificadora (⌘, ⌥, ⌃ ou ⇧)."
           }
         }
       }
     },
     "qcy.hotkey.error.registrationFailed": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível registrar o atalho global."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Could not register the global shortcut."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível registrar o atalho global."
           }
         }
       }
     },
     "qcy.intent.battery.entity": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bateria do fone"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Earbuds battery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateria do fone"
           }
         }
       }
     },
     "qcy.intent.battery.summary": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resumo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Summary"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumo"
           }
         }
       }
     },
     "qcy.intent.error.notConnected": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fone não conectado"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Earbuds not connected"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fone não conectado"
           }
         }
       }
     },
     "qcy.intent.error.readOnly": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O app está em modo somente leitura"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The app is in read-only mode"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O app está em modo somente leitura"
           }
         }
       }
     },
     "qcy.intent.error.writeFailed": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O fone não respondeu ao comando"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The earbuds did not respond to the command"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O fone não respondeu ao comando"
           }
         }
       }
     },
     "qcy.intent.focusFilter.description": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplica o modo de cancelamento de ruído no QCY MeloBuds Pro enquanto este Foco estiver ativo e restaura o anterior ao desativar."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Applies the noise cancellation mode on your QCY MeloBuds Pro while this Focus is active and restores the previous mode when it ends."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplica o modo de cancelamento de ruído no QCY MeloBuds Pro enquanto este Foco estiver ativo e restaura o anterior ao desativar."
           }
         }
       }
     },
     "qcy.intent.focusFilter.inactive": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem alteração"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No change"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem alteração"
           }
         }
       }
     },
     "qcy.intent.focusFilter.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Definir modo de ruído no Foco"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Set noise mode during Focus"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definir modo de ruído no Foco"
           }
         }
       }
     },
     "qcy.intent.getBattery.description": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consulta a porcentagem de bateria de cada lado do fone QCY conectado."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Checks the battery percentage for each side of the connected QCY earbuds."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulta a porcentagem de bateria de cada lado do fone QCY conectado."
           }
         }
       }
     },
     "qcy.intent.getBattery.shortTitle": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver bateria"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Check battery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver bateria"
           }
         }
       }
     },
     "qcy.intent.getBattery.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consultar bateria"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Get battery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultar bateria"
           }
         }
       }
     },
     "qcy.intent.noiseMode.parameter": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modo de ruído"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Noise mode"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de ruído"
           }
         }
       }
     },
     "qcy.intent.noiseMode.type": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modo de ruído"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Noise mode"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de ruído"
           }
         }
       }
     },
     "qcy.intent.setNoiseMode.description": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Define o modo de cancelamento de ruído do fone QCY conectado (ANC, Normal ou Transparência)."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sets the noise control mode on the connected QCY earbuds (ANC, Off, or Transparency)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Define o modo de cancelamento de ruído do fone QCY conectado (ANC, Normal ou Transparência)."
           }
         }
       }
     },
     "qcy.intent.setNoiseMode.shortTitle": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modo de ruído"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Noise mode"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de ruído"
           }
         }
       }
     },
     "qcy.intent.setNoiseMode.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Definir modo de ruído"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Set noise mode"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definir modo de ruído"
           }
         }
       }
     },
     "qcy.intent.setSoundEffect.description": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Define o efeito de som do fone QCY conectado (Espacial, Padrão, Pop ou Graves pesados)."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sets the sound effect on the connected QCY earbuds (Spatial, Default, Pop, or Heavy bass)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Define o efeito de som do fone QCY conectado (Espacial, Padrão, Pop ou Graves pesados)."
           }
         }
       }
     },
     "qcy.intent.setSoundEffect.shortTitle": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Efeito de som"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sound effect"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efeito de som"
           }
         }
       }
     },
     "qcy.intent.setSoundEffect.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Definir efeito de som"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Set sound effect"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definir efeito de som"
           }
         }
       }
     },
     "qcy.intent.soundEffect.parameter": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Efeito de som"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sound effect"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efeito de som"
           }
         }
       }
     },
     "qcy.intent.soundEffect.type": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Efeito de som"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sound effect"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efeito de som"
           }
         }
       }
     },
     "qcy.ldac.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Áudio de alta resolução. A conexão cai por um instante ao trocar."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "High-resolution audio. The connection drops for a moment when switching."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Áudio de alta resolução. A conexão cai por um instante ao trocar."
           }
         }
       }
     },
     "qcy.ldac.title": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "LDAC"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "LDAC"
@@ -1571,45 +1843,45 @@
     },
     "qcy.macro.action.keyboardShortcut": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atalho de teclado"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Keyboard shortcut"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atalho de teclado"
           }
         }
       }
     },
     "qcy.macro.action.open": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir app ou URL"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Open app or URL"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir app ou URL"
           }
         }
       }
     },
     "qcy.macro.action.script": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Script"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Script"
@@ -1619,205 +1891,205 @@
     },
     "qcy.macro.action.shortcut": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atalho (app Atalhos)"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Shortcut (Shortcuts app)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atalho (app Atalhos)"
           }
         }
       }
     },
     "qcy.macro.editor.actionKind.label": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tipo de ação"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Action type"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo de ação"
           }
         }
       }
     },
     "qcy.macro.editor.cancel": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelar"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
           }
         }
       }
     },
     "qcy.macro.editor.hotkey.clear": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Limpar atalho"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Clear shortcut"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar atalho"
           }
         }
       }
     },
     "qcy.macro.editor.hotkey.empty": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clique para gravar atalho…"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Click to record shortcut…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique para gravar atalho…"
           }
         }
       }
     },
     "qcy.macro.editor.hotkey.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pressione a combinação desejada ou Esc para cancelar."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Press the desired key combination or Esc to cancel."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione a combinação desejada ou Esc para cancelar."
           }
         }
       }
     },
     "qcy.macro.editor.hotkey.label": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atalho de teclado"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Keyboard shortcut"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atalho de teclado"
           }
         }
       }
     },
     "qcy.macro.editor.hotkey.recording": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pressione o atalho…"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Press shortcut…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione o atalho…"
           }
         }
       }
     },
     "qcy.macro.editor.name.label": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Name"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome"
           }
         }
       }
     },
     "qcy.macro.editor.name.placeholder": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ex.: Mudo, Modo foco"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "e.g. Mute, Focus mode"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ex.: Mudo, Modo foco"
           }
         }
       }
     },
     "qcy.macro.editor.offline.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A macro será salva no Mac e o gesto será configurado no fone quando ele conectar."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The macro will be saved on this Mac and the gesture will be configured when the earbuds connect."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A macro será salva no Mac e o gesto será configurado no fone quando ele conectar."
           }
         }
       }
     },
     "qcy.macro.editor.offline.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fone sem conexão"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Earbuds not connected"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fone sem conexão"
           }
         }
       }
     },
     "qcy.macro.editor.open.app": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "App"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "App"
@@ -1827,77 +2099,77 @@
     },
     "qcy.macro.editor.open.app.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Informe o caminho do aplicativo ou o bundle ID."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Enter the application path or bundle ID."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe o caminho do aplicativo ou o bundle ID."
           }
         }
       }
     },
     "qcy.macro.editor.open.app.label": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplicativo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Application"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicativo"
           }
         }
       }
     },
     "qcy.macro.editor.open.app.placeholder": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/Applications/Music.app ou com.apple.Music"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "/Applications/Music.app or com.apple.Music"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/Applications/Music.app ou com.apple.Music"
           }
         }
       }
     },
     "qcy.macro.editor.open.kind": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tipo de destino"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Target type"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo de destino"
           }
         }
       }
     },
     "qcy.macro.editor.open.url": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "URL"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "URL"
@@ -1907,45 +2179,45 @@
     },
     "qcy.macro.editor.open.url.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inclua o esquema da URL (ex.: https:// ou obsidian://)."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Include the URL scheme (e.g. https:// or obsidian://)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclua o esquema da URL (ex.: https:// ou obsidian://)."
           }
         }
       }
     },
     "qcy.macro.editor.open.url.invalid": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Informe uma URL completa com esquema (ex.: https://exemplo.com)."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Enter a complete URL with a scheme (e.g. https://example.com)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe uma URL completa com esquema (ex.: https://exemplo.com)."
           }
         }
       }
     },
     "qcy.macro.editor.open.url.label": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "URL"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "URL"
@@ -1955,93 +2227,93 @@
     },
     "qcy.macro.editor.open.url.placeholder": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://exemplo.com"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "https://example.com"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://exemplo.com"
           }
         }
       }
     },
     "qcy.macro.editor.replace.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O gatilho já usa \"%@\". Salvar vai substituí-la."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "This trigger already uses \"%@\". Saving will replace it."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O gatilho já usa \"%@\". Salvar vai substituí-la."
           }
         }
       }
     },
     "qcy.macro.editor.replace.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Substitui macro existente"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Replaces existing macro"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Substitui macro existente"
           }
         }
       }
     },
     "qcy.macro.editor.save": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salvar"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Save"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar"
           }
         }
       }
     },
     "qcy.macro.editor.saveError.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível salvar"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Could not save"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível salvar"
           }
         }
       }
     },
     "qcy.macro.editor.script.appleScript": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "AppleScript"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "AppleScript"
@@ -2051,29 +2323,29 @@
     },
     "qcy.macro.editor.script.kind": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Interpretador"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Interpreter"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interpretador"
           }
         }
       }
     },
     "qcy.macro.editor.script.label": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Script"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Script"
@@ -2083,13 +2355,13 @@
     },
     "qcy.macro.editor.script.shell": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Shell (zsh)"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Shell (zsh)"
@@ -2099,653 +2371,653 @@
     },
     "qcy.macro.editor.script.warning.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scripts rodam com as mesmas permissões da sua conta no macOS. Revise o comando antes de testar ou salvar."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Scripts run with the same permissions as your macOS user account. Review the command before testing or saving."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scripts rodam com as mesmas permissões da sua conta no macOS. Revise o comando antes de testar ou salvar."
           }
         }
       }
     },
     "qcy.macro.editor.script.warning.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permissões do seu usuário"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your user permissions"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissões do seu usuário"
           }
         }
       }
     },
     "qcy.macro.editor.shared.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ também usa %2$@ e vai disparar esta mesma macro."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ also uses %2$@ and will trigger this same macro."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ também usa %2$@ e vai disparar esta mesma macro."
           }
         }
       }
     },
     "qcy.macro.editor.shared.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestos compartilhados"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Shared gestures"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestos compartilhados"
           }
         }
       }
     },
     "qcy.macro.editor.shortcut.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome exato do atalho criado no app Atalhos."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Exact name of the shortcut in the Shortcuts app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome exato do atalho criado no app Atalhos."
           }
         }
       }
     },
     "qcy.macro.editor.shortcut.label": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome do Atalho"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Shortcut name"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome do Atalho"
           }
         }
       }
     },
     "qcy.macro.editor.shortcut.placeholder": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ex.: Modo Trabalho"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "e.g. Work Mode"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ex.: Modo Trabalho"
           }
         }
       }
     },
     "qcy.macro.editor.subtitle": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gatilho: %1$@ · %2$@"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Trigger: %1$@ · %2$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gatilho: %1$@ · %2$@"
           }
         }
       }
     },
     "qcy.macro.editor.test": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Testar"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Test"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testar"
           }
         }
       }
     },
     "qcy.macro.editor.test.error.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Falha no teste"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Test failed"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falha no teste"
           }
         }
       }
     },
     "qcy.macro.editor.test.ok.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A ação foi executada sem erros."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The action ran without errors."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A ação foi executada sem erros."
           }
         }
       }
     },
     "qcy.macro.editor.test.ok.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teste concluído"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Test succeeded"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teste concluído"
           }
         }
       }
     },
     "qcy.macro.editor.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Macro no Mac"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Mac Macro"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macro no Mac"
           }
         }
       }
     },
     "qcy.macro.editor.trigger.label": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gatilho de mídia"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Media trigger"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gatilho de mídia"
           }
         }
       }
     },
     "qcy.macro.editor.trigger.sacrifice": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grava \"%@\" no fone. O controle de música perde esta função enquanto a macro existir."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Writes \"%@\" to the earbuds. Music playback loses this function while the macro exists."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grava \"%@\" no fone. O controle de música perde esta função enquanto a macro existir."
           }
         }
       }
     },
     "qcy.macro.error.accessibilityRequired": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permissão de Acessibilidade necessária para enviar atalhos de teclado"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Accessibility permission is required to send keyboard shortcuts"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissão de Acessibilidade necessária para enviar atalhos de teclado"
           }
         }
       }
     },
     "qcy.macro.error.duplicateTrigger": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Já existe uma macro associada a este comando de mídia"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Another macro is already assigned to this media command"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já existe uma macro associada a este comando de mídia"
           }
         }
       }
     },
     "qcy.macro.error.emptyScript": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O script da macro está vazio"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The macro script is empty"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O script da macro está vazio"
           }
         }
       }
     },
     "qcy.macro.error.invalidTarget": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O destino configurado na macro é inválido"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The configured macro target is invalid"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O destino configurado na macro é inválido"
           }
         }
       }
     },
     "qcy.macro.error.keyEventFailed": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível criar o evento de teclado"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Could not create the keyboard event"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível criar o evento de teclado"
           }
         }
       }
     },
     "qcy.macro.error.launchFailed": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível iniciar a ação da macro"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Could not start the macro action"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível iniciar a ação da macro"
           }
         }
       }
     },
     "qcy.macro.error.openFailed": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível abrir o aplicativo ou URL configurado"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Could not open the configured application or URL"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível abrir o aplicativo ou URL configurado"
           }
         }
       }
     },
     "qcy.macro.error.persistenceFailed": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível gravar as macros no disco"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Could not save macros to disk"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível gravar as macros no disco"
           }
         }
       }
     },
     "qcy.macro.error.processFailed": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A execução da macro terminou com erro"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The macro execution exited with an error"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A execução da macro terminou com erro"
           }
         }
       }
     },
     "qcy.macro.error.timedOut": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A execução da macro excedeu o tempo limite"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The macro execution timed out"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A execução da macro excedeu o tempo limite"
           }
         }
       }
     },
     "qcy.macro.trigger.next": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Próxima faixa"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Next track"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próxima faixa"
           }
         }
       }
     },
     "qcy.macro.trigger.play": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tocar / pausar"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Play / pause"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocar / pausar"
           }
         }
       }
     },
     "qcy.macro.trigger.previous": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faixa anterior"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Previous track"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faixa anterior"
           }
         }
       }
     },
     "qcy.menu.quitApp": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Encerrar QCYBattery"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Quit QCYBattery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encerrar QCYBattery"
           }
         }
       }
     },
     "qcy.menubar.open": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir QCYBattery…"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Open QCYBattery…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir QCYBattery…"
           }
         }
       }
     },
     "qcy.menubar.quit": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Encerrar"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Quit"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encerrar"
           }
         }
       }
     },
     "qcy.offline.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ligue o fone e aproxime do Mac. O app reconecta sozinho."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Turn the earbuds on and bring them close to the Mac. The app reconnects by itself."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligue o fone e aproxime do Mac. O app reconecta sozinho."
           }
         }
       }
     },
     "qcy.offline.retry": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Procurar de novo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Search again"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procurar de novo"
           }
         }
       }
     },
     "qcy.offline.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem conexão"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Not connected"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem conexão"
           }
         }
       }
     },
     "qcy.pending.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não feche a janela. O ajuste volta aqui quando o fone confirmar."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Keep the window open. The setting updates here once the earbuds confirm."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não feche a janela. O ajuste volta aqui quando o fone confirmar."
           }
         }
       }
     },
     "qcy.pending.short": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplicando…"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Applying…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicando…"
           }
         }
       }
     },
     "qcy.pending.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplicando no fone…"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Applying to the earbuds…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicando no fone…"
           }
         }
       }
     },
     "qcy.popover.error.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O ajuste anterior foi mantido."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The previous setting was kept."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ajuste anterior foi mantido."
           }
         }
       }
     },
     "qcy.popover.offline.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aproxime o fone do Mac para reconectar."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Bring the earbuds close to the Mac to reconnect."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aproxime o fone do Mac para reconectar."
           }
         }
       }
     },
     "qcy.popover.pending.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aguardando confirmação do eco."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for echo confirmation."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aguardando confirmação do eco."
           }
         }
       }
     },
     "qcy.popover.subtitle.connected": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Bluetooth LE"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Bluetooth LE"
@@ -2755,269 +3027,269 @@
     },
     "qcy.readonly.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os controles ficam desligados e nenhuma escrita é enviada ao fone."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Controls are off and nothing is written to the earbuds."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os controles ficam desligados e nenhuma escrita é enviada ao fone."
           }
         }
       }
     },
     "qcy.readonly.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Somente leitura"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Read only"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Somente leitura"
           }
         }
       }
     },
     "qcy.ring.battery": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bateria"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Battery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateria"
           }
         }
       }
     },
     "qcy.ring.critical": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crítica"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Critical"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crítica"
           }
         }
       }
     },
     "qcy.ring.low": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Baixa"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Low"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixa"
           }
         }
       }
     },
     "qcy.ring.none": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem leitura"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No reading"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem leitura"
           }
         }
       }
     },
     "qcy.side.left": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esquerdo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Left"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquerdo"
           }
         }
       }
     },
     "qcy.side.right": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Direito"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Right"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direito"
           }
         }
       }
     },
     "qcy.sound.balance.center": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Centro"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Center"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centro"
           }
         }
       }
     },
     "qcy.sound.balance.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compensação entre esquerdo e direito"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Left and right channel offset"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compensação entre esquerdo e direito"
           }
         }
       }
     },
     "qcy.sound.balance.reset": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Redefinir"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Reset"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redefinir"
           }
         }
       }
     },
     "qcy.sound.balance.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Balanço de canal"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Channel balance"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balanço de canal"
           }
         }
       }
     },
     "qcy.sound.effect.default": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Padrão"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Default"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Padrão"
           }
         }
       }
     },
     "qcy.sound.effect.default.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Curva equilibrada"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Balanced curve"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curva equilibrada"
           }
         }
       }
     },
     "qcy.sound.effect.heavyBass": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Graves pesados"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Heavy bass"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graves pesados"
           }
         }
       }
     },
     "qcy.sound.effect.heavyBass.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Subgraves reforçados"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Boosted sub-bass"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subgraves reforçados"
           }
         }
       }
     },
     "qcy.sound.effect.pop": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Pop"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Pop"
@@ -3027,221 +3299,221 @@
     },
     "qcy.sound.effect.pop.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agudos e brilho"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Crisp treble"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agudos e brilho"
           }
         }
       }
     },
     "qcy.sound.effect.spatial": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Espacial"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Spatial"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espacial"
           }
         }
       }
     },
     "qcy.sound.effect.spatial.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Palco amplo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Wide soundstage"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palco amplo"
           }
         }
       }
     },
     "qcy.sound.effects.footer": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gravado no fone"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Saved on earbuds"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravado no fone"
           }
         }
       }
     },
     "qcy.sound.effects.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Efeitos de som"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sound effects"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efeitos de som"
           }
         }
       }
     },
     "qcy.sound.vocal.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Destaca frequências vocais na transparência"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Highlights vocal frequencies in transparency"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destaca frequências vocais na transparência"
           }
         }
       }
     },
     "qcy.sound.vocal.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voz reforçada"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Vocal boost"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voz reforçada"
           }
         }
       }
     },
     "qcy.sound.vocal.unavailable": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disponível apenas no modo Transparência"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Only available in Transparency mode"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponível apenas no modo Transparência"
           }
         }
       }
     },
     "qcy.status.connected.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conectado · Bluetooth LE"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Connected · Bluetooth LE"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado · Bluetooth LE"
           }
         }
       }
     },
     "qcy.status.disconnected": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desconectado"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Disconnected"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconectado"
           }
         }
       }
     },
     "qcy.status.reading": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lendo…"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Reading…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lendo…"
           }
         }
       }
     },
     "qcy.tab.adjustments": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajustes"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
           }
         }
       }
     },
     "qcy.tab.sound": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Som"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sound"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Som"
           }
         }
       }
     },
     "qcy.tab.status": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Status"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Status"
@@ -3251,157 +3523,157 @@
     },
     "qcy.tab.touch": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toques"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Touch"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toques"
           }
         }
       }
     },
     "qcy.tabs.label": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abas do QCYBattery"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "QCYBattery tabs"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abas do QCYBattery"
           }
         }
       }
     },
     "qcy.touch.function.ancMode": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modo ANC"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "ANC mode"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo ANC"
           }
         }
       }
     },
     "qcy.touch.function.lowLatency": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modo jogo"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Game mode"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo jogo"
           }
         }
       }
     },
     "qcy.touch.function.nextTrack": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Próxima"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Next track"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próxima"
           }
         }
       }
     },
     "qcy.touch.function.playPause": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tocar / pausar"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Play / pause"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocar / pausar"
           }
         }
       }
     },
     "qcy.touch.function.previousTrack": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anterior"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Previous track"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anterior"
           }
         }
       }
     },
     "qcy.touch.function.unassigned": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nada"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "None"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada"
           }
         }
       }
     },
     "qcy.touch.function.voiceAssistant": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Assistente"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Voice assistant"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assistente"
           }
         }
       }
     },
     "qcy.touch.function.volumeDown": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Volume −"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Volume −"
@@ -3411,13 +3683,13 @@
     },
     "qcy.touch.function.volumeUp": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Volume +"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Volume +"
@@ -3427,29 +3699,29 @@
     },
     "qcy.touch.header.gesture": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gesto"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Gesture"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesto"
           }
         }
       }
     },
     "qcy.touch.macro.cell": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Macro: %@"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "Macro: %@"
@@ -3459,45 +3731,45 @@
     },
     "qcy.touch.macro.menuItem": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Macro no Mac…"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Mac Macro…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macro no Mac…"
           }
         }
       }
     },
     "qcy.touch.macro.offlineSaved.detail": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O gesto será configurado no fone assim que ele conectar."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The gesture will be configured on the earbuds once they connect."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O gesto será configurado no fone assim que ele conectar."
           }
         }
       }
     },
     "qcy.touch.macro.offlineSaved.dismiss": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "OK"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "OK"
@@ -3507,157 +3779,157 @@
     },
     "qcy.touch.macro.offlineSaved.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Macro salva no Mac"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Macro saved on Mac"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macro salva no Mac"
           }
         }
       }
     },
     "qcy.touch.macro.remove": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remover macro"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Remove macro"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover macro"
           }
         }
       }
     },
     "qcy.touch.macro.removeConfirm.action": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remover"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Remove"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover"
           }
         }
       }
     },
     "qcy.touch.macro.removeConfirm.message": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A macro \"%@\" será apagada e o gesto voltará para Nada."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The macro \"%@\" will be deleted and the gesture will be reset to None."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A macro \"%@\" será apagada e o gesto voltará para Nada."
           }
         }
       }
     },
     "qcy.touch.macro.removeConfirm.sharedMessage": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A macro \"%1$@\" será apagada, este gesto voltará para Nada e %2$@ também deixará de dispará-la."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The macro \"%1$@\" will be deleted, this gesture will be reset to None, and %2$@ will also stop triggering it."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A macro \"%1$@\" será apagada, este gesto voltará para Nada e %2$@ também deixará de dispará-la."
           }
         }
       }
     },
     "qcy.touch.macro.removeConfirm.title": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remover macro?"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Remove macro?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover macro?"
           }
         }
       }
     },
     "qcy.touch.tap.double": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2 toques"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "2 taps"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 toques"
           }
         }
       }
     },
     "qcy.touch.tap.single": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1 toque"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "1 tap"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 toque"
           }
         }
       }
     },
     "qcy.touch.tap.triple": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3 toques"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "3 taps"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 toques"
           }
         }
       }
     },
     "qcy.window": {
       "localizations": {
-        "pt-BR": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "QCY MeloBuds Pro"
           }
         },
-        "en": {
+        "pt-BR": {
           "stringUnit": {
             "state": "translated",
             "value": "QCY MeloBuds Pro"
@@ -3667,176 +3939,176 @@
     },
     "settings.launchAtLogin": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir ao iniciar sessão"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Open at login"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ao iniciar sessão"
           }
         }
       }
     },
     "settings.launchAtLogin.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inicia o QCYBattery automaticamente com o macOS"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Starts QCYBattery automatically with macOS"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia o QCYBattery automaticamente com o macOS"
           }
         }
       }
     },
     "settings.section.presence": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Presença"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Presence"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presença"
           }
         }
       }
     },
     "settings.section.startup": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inicialização"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Startup"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicialização"
           }
         }
       }
     },
     "settings.showInDock": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostrar no Dock"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Show in Dock"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar no Dock"
           }
         }
       }
     },
     "settings.showInDock.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantém o ícone do app no Dock e no Cmd+Tab"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Keeps the app icon in the Dock and Cmd+Tab"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantém o ícone do app no Dock e no Cmd+Tab"
           }
         }
       }
     },
     "settings.showInDock.locked": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obrigatório enquanto a barra de menu estiver desligada"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Required while the menu bar item is off"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigatório enquanto a barra de menu estiver desligada"
           }
         }
       }
     },
     "settings.showInMenuBar": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostrar na barra de menu"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Show in menu bar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar na barra de menu"
           }
         }
       }
     },
     "settings.showInMenuBar.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exibe ícone e bateria L/R no topo da tela"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Shows the icon and L/R battery in the menu bar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exibe ícone e bateria L/R no topo da tela"
           }
         }
       }
     },
     "settings.showInMenuBar.locked": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obrigatório enquanto o Dock estiver desligado"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Required while the Dock icon is off"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigatório enquanto o Dock estiver desligado"
           }
         }
       }
     },
     "settings.visibility.hint": {
       "localizations": {
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pelo menos uma opção (barra de menu ou Dock) precisa ficar ativa."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "At least one option (menu bar or Dock) must stay on."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelo menos uma opção (barra de menu ou Dock) precisa ficar ativa."
           }
         }
       }

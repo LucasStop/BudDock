@@ -19,16 +19,17 @@ private final class ContextFakeLink: QCYLink, @unchecked Sendable {
 
     func send(_ packet: QCYPacket) {
         sent.append(packet)
-        if autoEchoANC, let choice = QCYANCChoice.allCases.first(where: { $0.packet == packet }) {
-            let mode: UInt8 = switch choice {
-            case .anc: 0x01
-            case .normal: 0x02
-            case .transparency: 0x03
-            }
+        if autoEchoANC,
+           let block = packet.blocks.first(where: { $0.command == QCYCommand.ancSetting.rawValue }),
+           block.parameters.count >= 3 {
             var snapshot = QCYState()
             snapshot.left = QCYBatteryLevel(raw: 90)
             snapshot.right = QCYBatteryLevel(raw: 91)
-            snapshot.ancScene = QCYANScene(mode: mode, subScene: 0x02, noiseValue: 0x00)
+            snapshot.ancScene = QCYANScene(
+                mode: block.parameters[0],
+                subScene: block.parameters[1],
+                noiseValue: block.parameters[2]
+            )
             onState?(snapshot)
         }
     }
@@ -198,7 +199,7 @@ final class ContextRuleCoordinatorTests: XCTestCase {
         fixture.hotKey.simulateTrigger()
         XCTAssertEqual(
             fixture.link.sent,
-            [QCYANCChoice.transparency.packet, QCYANCChoice.normal.packet, QCYANCChoice.anc.packet]
+            [QCYANCChoice.transparency.packet, QCYANCChoice.normal.packet, .anc(.commuting, level: 1)]
         )
     }
 

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T17 · Cenas de ANC e Transparência (aba Status)</title>
+<style>
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r-sm:6px;--r-md:10px;--r-lg:14px;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;font-size:13px;line-height:18px}
+.theme.light{--background:#ececec;--surface:#fff;--raised:#f4f4f5;--fg:#1d1d1f;--muted:#6e6e73;--border:#d2d2d7;
+  --primary:#0a64f0;--primary-fg:#fff;--success:#1f9d55;--warning:#b7791f;--danger:#c53030;--info:#2b6cb0;--disabled:#a1a1a6;
+  --backdrop:#c9d4e6;--track:rgba(0,0,0,.07)}
+.theme.dark{--background:#2a2a2d;--surface:#38383b;--raised:#1f1f21;--fg:#f5f5f7;--muted:#a1a1a6;--border:#4d4d52;
+  --primary:#3b8bff;--primary-fg:#fff;--success:#34c77b;--warning:#f2b13c;--danger:#ff6b6b;--info:#63b3ed;--disabled:#636366;
+  --backdrop:#2c3a52;--track:rgba(255,255,255,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f7;color:#1d1d1f;padding:var(--s5)}
+h1{font-size:22px;line-height:28px;margin:0 0 var(--s1)}
+.lead{color:#6e6e73;margin:0 0 var(--s5);max-width:78ch}
+.state{margin:0 0 var(--s6)}
+.state>h2{font-size:16px;line-height:22px;margin:0 0 var(--s2)}
+.grid{display:flex;gap:var(--s4);flex-wrap:wrap;align-items:flex-start}
+.theme{padding:var(--s4);border-radius:var(--r-lg);background:var(--backdrop);color:var(--fg);display:inline-flex;flex-direction:column;gap:var(--s3)}
+.tag{font-size:10px;line-height:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.window{width:468px;background:var(--background);border-radius:var(--r-lg);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.25);overflow:hidden}
+.window .bd{padding:var(--s4);display:grid;gap:var(--s3)}
+/* barra de abas */
+.tabs{display:flex;background:var(--track);border-radius:8px;padding:2px;gap:2px}
+.tabs button{flex:1;font:inherit;font-size:12px;border:0;background:transparent;color:var(--muted);padding:5px 8px;border-radius:6px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+/* cabeçalho compacto */
+.hdr{display:flex;align-items:center;gap:var(--s3);padding:0 var(--s1)}
+.hdr .ic{width:40px;height:40px;border-radius:10px;background:var(--track);display:grid;place-items:center;font-size:18px}
+.hdr .t{flex:1}
+.hdr .t b{display:block;font-size:14px}
+.hdr .t small{color:var(--muted);font-size:11px}
+.badge{font-size:11px;font-weight:600;color:var(--success)}
+/* grupos */
+.group{background:var(--surface);border-radius:var(--r-md);overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3)}
+.row+.row{border-top:1px solid var(--border)}
+.row.stack{flex-direction:column;align-items:stretch;gap:10px}
+.lbl b{display:block;font-weight:500;font-size:13px}
+.lbl small{display:block;color:var(--muted);font-size:11px;line-height:14px;margin-top:1px}
+/* seletor principal 3 botões */
+.seg{display:flex;background:var(--track);border-radius:8px;padding:2px;gap:2px}
+.seg button{flex:1;font:inherit;font-size:13px;border:0;background:transparent;color:var(--fg);padding:6px 8px;border-radius:6px;font-weight:400}
+.seg button[aria-pressed="true"]{background:var(--primary);color:var(--primary-fg);font-weight:600}
+/* sub-seletor 5 cenas de ANC */
+.submodes{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.pill-btn{font:inherit;font-size:11.5px;border:1px solid var(--border);background:var(--raised);color:var(--fg);padding:6px 4px;border-radius:7px;text-align:center;white-space:nowrap}
+.pill-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-fg);font-weight:600}
+/* sub-bloco interno */
+.subpanel{display:grid;gap:10px;padding-top:10px;border-top:1px solid var(--border)}
+.slider-row{display:grid;gap:6px}
+.slider-hd{display:flex;justify-content:space-between;align-items:baseline;font-size:12px}
+.slider-hd b{font-weight:500}
+.slider-hd span{color:var(--muted);font-variant-numeric:tabular-nums;font-size:11.5px}
+.slider-track{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.slider-track small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type="range"]{width:100%;accent-color:var(--primary);margin:0}
+.inline-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.sw{appearance:none;width:36px;height:20px;border-radius:10px;background:var(--disabled);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.sw:checked{background:var(--success)}.sw:checked::after{left:18px}
+.dis{opacity:.48}
+.caption{font-size:11px;color:var(--muted);line-height:15px}
+</style>
+</head>
+<body>
+<h1>T17 · Cenas de Cancelamento de Ruído e Transparência (aba Status)</h1>
+<p class="lead">Expansão do bloco de Cancelamento de ruído na aba Status (468 pt) com os 5 submodos de ANC medidos no protocolo <code>0x17</code> (<code>Adaptativo</code>, <code>Interno</code>, <code>Transporte</code>, <code>Ruidoso</code>, <code>Antivento</code>), slider discreto de 3 níveis para os submodos que suportam intensidade, e controles de Transparência (nível 1–6 + Voz reforçada).</p>
+
+<div id="mount"></div>
+
+<script>
+const SUBMODES = [
+  ['adaptive', 'Adaptativo'],
+  ['indoor', 'Interno'],
+  ['commuting', 'Transporte'],
+  ['noisy', 'Ruidoso'],
+  ['antiWind', 'Antivento']
+];
+
+const DEPTH_LABELS = { 1: 'Baixo', 2: 'Médio', 3: 'Alto' };
+
+function renderControls(cfg) {
+  const seg = `
+    <div class="seg" role="group" aria-label="Cancelamento de ruído">
+      <button aria-pressed="${cfg.mode === 'anc'}">ANC</button>
+      <button aria-pressed="${cfg.mode === 'normal'}">Normal</button>
+      <button aria-pressed="${cfg.mode === 'transparency'}">Transparência</button>
+    </div>`;
+
+  let sub = '';
+  if (cfg.mode === 'anc') {
+    const pills = SUBMODES.map(([id, label]) =>
+      `<button class="pill-btn" aria-pressed="${cfg.subMode === id}">${label}</button>`
+    ).join('');
+    const hasDepth = ['indoor', 'commuting', 'noisy'].includes(cfg.subMode);
+    const depthBlock = hasDepth ? `
+      <div class="slider-row">
+        <div class="slider-hd"><b>Intensidade</b><span>${DEPTH_LABELS[cfg.depth]} (${cfg.depth}/3)</span></div>
+        <div class="slider-track">
+          <small>Baixo</small>
+          <input type="range" min="1" max="3" step="1" value="${cfg.depth}">
+          <small>Alto</small>
+        </div>
+      </div>` : `
+      <div class="caption">${cfg.subMode === 'adaptive'
+        ? 'Ajuste automático de cancelamento conforme o ambiente.'
+        : 'Redução otimizada para ruído de vento (nível fixo).'}</div>`;
+    sub = `<div class="subpanel"><div class="submodes">${pills}</div>${depthBlock}</div>`;
+  } else if (cfg.mode === 'transparency') {
+    sub = `
+      <div class="subpanel">
+        <div class="slider-row ${cfg.vocal ? 'dis' : ''}">
+          <div class="slider-hd"><b>Nível de transparência</b><span>${cfg.vocal ? 'Fixo (voz reforçada)' : 'Nível ' + cfg.tLevel + ' de 6'}</span></div>
+          <div class="slider-track">
+            <small>1</small>
+            <input type="range" min="1" max="6" step="1" value="${cfg.tLevel}" ${cfg.vocal ? 'disabled' : ''}>
+            <small>6</small>
+          </div>
+        </div>
+        <div class="inline-row">
+          <div class="lbl"><b>Voz reforçada</b><small>Destaca vozes próximas durante a transparência</small></div>
+          <input class="sw" type="checkbox" ${cfg.vocal ? 'checked' : ''}>
+        </div>
+      </div>`;
+  }
+
+  return `
+    <div class="window">
+      <div class="bd">
+        <div class="tabs">
+          <button aria-selected="true">Status</button>
+          <button aria-selected="false">Som</button>
+          <button aria-selected="false">Toques</button>
+          <button aria-selected="false">Ajustes</button>
+        </div>
+        <div class="hdr">
+          <div class="ic">&#9737;</div>
+          <div class="t"><b>MeloBuds Pro</b><small>Conectado · Bluetooth LE · L 92% · R 91%</small></div>
+          <span class="badge">Conectado</span>
+        </div>
+        <div class="group">
+          <div class="row stack">
+            <div class="lbl"><b>Cancelamento de ruído</b><small>Cena gravada no fone e mantida entre conexões</small></div>
+            ${seg}
+            ${sub}
+          </div>
+          <div class="row">
+            <div class="lbl"><b>LDAC</b><small>Áudio de alta resolução. A conexão cai por um instante ao trocar.</small></div>
+            <input class="sw" type="checkbox">
+          </div>
+          <div class="row">
+            <div class="lbl"><b>Modo jogo</b><small>Menor latência, com perda de qualidade</small></div>
+            <input class="sw" type="checkbox">
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+const CASES = [
+  { id: 'anc-depth', title: '1. ANC ativo — submodo com intensidade (Interno · Médio)', mode: 'anc', subMode: 'indoor', depth: 2 },
+  { id: 'anc-fixed', title: '2. ANC ativo — submodo fixo (Adaptativo)', mode: 'anc', subMode: 'adaptive', depth: 3 },
+  { id: 'trans-level', title: '3. Transparência ativa — nível manual (4 de 6)', mode: 'transparency', tLevel: 4, vocal: false },
+  { id: 'trans-vocal', title: '4. Transparência ativa — Voz reforçada ligada', mode: 'transparency', tLevel: 4, vocal: true },
+  { id: 'normal', title: '5. Normal ativo (compacto)', mode: 'normal' }
+];
+
+function buildBoard(theme) {
+  return `
+    <div class="theme ${theme}" id="board-${theme}">
+      <div class="tag">Tema ${theme === 'light' ? 'Claro' : 'Escuro'} — T17 · Cenas de ANC e Transparência</div>
+      <div class="grid">
+        ${CASES.map(c => `<div><div class="caption" style="margin-bottom:6px;font-weight:600;color:var(--fg)">${c.title}</div>${renderControls(c)}</div>`).join('')}
+      </div>
+    </div>`;
+}
+
+const onlyTheme = new URLSearchParams(location.search).get('theme');
+if (onlyTheme === 'light' || onlyTheme === 'dark') {
+  document.body.style.padding = '0';
+  document.body.style.background = 'transparent';
+  document.querySelector('h1').remove();
+  document.querySelector('.lead').remove();
+  document.getElementById('mount').innerHTML = buildBoard(onlyTheme);
+} else {
+  document.getElementById('mount').innerHTML = `
+    <section class="state">${buildBoard('light')}</section>
+    <section class="state">${buildBoard('dark')}</section>
+  `;
+}
+</script>
+</body>
+</html>

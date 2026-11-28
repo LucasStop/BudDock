@@ -7,15 +7,15 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.10.4"
-    CURRENT_PROJECT_VERSION: "18"
+    MARKETING_VERSION: "0.11.0"
+    CURRENT_PROJECT_VERSION: "19"
     CODE_SIGN_STYLE: Automatic
     CODE_SIGN_IDENTITY: "-"
     DEVELOPMENT_TEAM: ""
 packages:
   QCYKit:
     url: https://github.com/LucasStop/QCYKit
-    from: 0.6.0
+    from: 0.7.0
 targets:
   QCYBattery:
     type: application

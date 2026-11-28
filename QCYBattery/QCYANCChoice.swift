@@ -17,9 +17,9 @@ enum QCYANCChoice: String, CaseIterable, Codable, Equatable, Hashable, Sendable 
 
     var packet: QCYPacket {
         switch self {
-        case .anc: .ancSetting(mode: 0x01, subScene: 0x02, noiseValue: 0x03)
-        case .normal: .ancSetting(mode: 0x02, subScene: 0x00, noiseValue: 0x00)
-        case .transparency: .ancSetting(mode: 0x03, subScene: 0x02, noiseValue: 0x00)
+        case .anc: .ancAdaptive()
+        case .normal: .ancNormal()
+        case .transparency: .transparencyVocal()
         }
     }
 

@@ -2,6 +2,17 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.11.0 - 2026-11-28
+
+### Adicionado
+
+- A aba Status agora expõe os 5 submodos de cancelamento ativo de ruído medidos no protocolo `0x17` (Adaptativo, Interno, Transporte, Ruidoso e Antivento), com slider discreto de intensidade em 3 níveis (Baixo, Médio, Alto) para os submodos elegíveis e slider de 6 níveis na Transparência. Antes o app só alternava entre os três modos principais e enviava uma cena fixa de ANC, exigindo abrir o app do celular para escolher o ambiente ou a profundidade.
+- Ao alternar entre ANC, Normal e Transparência (na janela, no popover ou pelo atalho global), o app preserva o último submodo/intensidade de ANC e o último estado da Transparência em vez de sobrescrever sempre com o padrão.
+
+### Alterado
+
+- O controle "Voz reforçada" saiu da aba Som e passou para o bloco de Transparência na aba Status, reunindo todos os ajustes de cancelamento de ruído e transparência no mesmo lugar e evitando controles duplicados.
+
 ## 0.10.4 - 2026-11-26
 
 ### Corrigido
