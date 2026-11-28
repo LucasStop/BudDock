@@ -139,16 +139,9 @@ struct QCYMenuBarPopover: View {
 
     private var controlsGroup: some View {
         QCYGroup {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("qcy.anc.title")
-                    .font(.system(size: 12, weight: .medium))
-                QCYANCSelector(selection: model.ancSelection) { choice in
-                    model.select(choice)
-                }
-            }
-            .padding(12)
-            .disabled(model.areControlsDisabled)
-            .opacity(model.areControlsDisabled && model.pending == nil ? 0.55 : 1)
+            QCYANCControlsView(model: model, layout: .popover)
+                .disabled(model.areControlsDisabled)
+                .opacity(model.areControlsDisabled && model.pending == nil ? 0.55 : 1)
         }
     }
 

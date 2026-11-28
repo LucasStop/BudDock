@@ -1,17 +1,25 @@
 import QCYKit
 import SwiftUI
 
-/// Bloco de cancelamento de ruído na aba Status (T17): seletor principal (ANC / Normal / Transparência),
+/// Bloco de cancelamento de ruído (T17 na janela e T18 no popover): seletor principal (ANC / Normal / Transparência),
 /// os 5 submodos de ANC medidos em `0x17`, intensidade (1–3) nos submodos elegíveis e controles de Transparência.
 struct QCYANCControlsView: View {
+    enum Layout { case window, popover }
+
     @Bindable var model: QCYViewModel
+    var layout: Layout = .window
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            QCYLabel(
-                title: "qcy.anc.title",
-                hint: model.pending?.isNoiseControl == true ? "qcy.pending.short" : "qcy.anc.hint"
-            )
+        VStack(alignment: .leading, spacing: layout == .window ? 10 : 8) {
+            if layout == .window {
+                QCYLabel(
+                    title: "qcy.anc.title",
+                    hint: model.pending?.isNoiseControl == true ? "qcy.pending.short" : "qcy.anc.hint"
+                )
+            } else {
+                Text("qcy.anc.title")
+                    .font(.system(size: 12, weight: .medium))
+            }
             QCYANCSelector(selection: model.ancSelection) { choice in
                 model.select(choice)
             }
@@ -28,9 +36,9 @@ struct QCYANCControlsView: View {
     // MARK: - Submodos de ANC
 
     private var ancSubModeSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: layout == .window ? 10 : 8) {
             Divider()
-            QCYANCSubModeSelector(selection: model.ancSubMode) { subMode in
+            QCYANCSubModeSelector(selection: model.ancSubMode, scrollable: layout == .popover) { subMode in
                 model.choose(ancSubMode: subMode)
             }
             if let subMode = model.ancSubMode {
@@ -52,7 +60,7 @@ struct QCYANCControlsView: View {
     // MARK: - Controles de Transparência
 
     private var transparencySection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: layout == .window ? 10 : 8) {
             Divider()
             QCYTransparencyLevelSlider(
                 level: model.transparencyLevel,
@@ -61,7 +69,12 @@ struct QCYANCControlsView: View {
                 onCommit: { model.setTransparencyLevel($0) }
             )
             HStack {
-                QCYLabel(title: "qcy.sound.vocal.title", hint: "qcy.sound.vocal.hint")
+                if layout == .window {
+                    QCYLabel(title: "qcy.sound.vocal.title", hint: "qcy.sound.vocal.hint")
+                } else {
+                    Text("qcy.sound.vocal.title")
+                        .font(.system(size: 12, weight: .medium))
+                }
                 Spacer()
                 Toggle(
                     "qcy.sound.vocal.title",
@@ -69,6 +82,7 @@ struct QCYANCControlsView: View {
                 )
                 .labelsHidden()
                 .toggleStyle(.switch)
+                .controlSize(layout == .popover ? .small : .regular)
             }
         }
     }
@@ -86,41 +100,79 @@ struct QCYANCSubModeSelector: View {
     ]
 
     let selection: QCYANCSubMode?
+    var scrollable = false
     let onSelect: (QCYANCSubMode) -> Void
 
     var body: some View {
-        HStack(spacing: 4) {
-            ForEach(Self.items, id: \.0) { subMode, label in
-                let isSelected = selection == subMode
-                Button {
-                    onSelect(subMode)
-                } label: {
-                    Text(label)
-                        .font(.system(size: 11.5, weight: isSelected ? .semibold : .regular))
-                        .foregroundStyle(isSelected ? Color.white : Color.primary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.85)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
-                        .padding(.horizontal, 3)
-                        .background(
-                            isSelected ? Color.accentColor : Color.primary.opacity(0.04),
-                            in: RoundedRectangle(cornerRadius: 7, style: .continuous)
-                        )
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                .strokeBorder(
-                                    isSelected ? Color.accentColor : Color.primary.opacity(0.12),
-                                    lineWidth: 1
-                                )
+        Group {
+            if scrollable {
+                ScrollViewReader { proxy in
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            ForEach(Self.items, id: \.0) { subMode, label in
+                                subModeButton(subMode, label: label, fixedWidth: 82)
+                                    .id(subMode)
+                            }
                         }
+                        .padding(.vertical, 1)
+                    }
+                    .onAppear {
+                        if let selection {
+                            proxy.scrollTo(selection, anchor: .center)
+                        }
+                    }
+                    .onChange(of: selection) { _, newValue in
+                        if let newValue {
+                            withAnimation(.easeInOut(duration: 0.2)) {
+                                proxy.scrollTo(newValue, anchor: .center)
+                            }
+                        }
+                    }
                 }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(isSelected ? .isSelected : [])
+            } else {
+                HStack(spacing: 4) {
+                    ForEach(Self.items, id: \.0) { subMode, label in
+                        subModeButton(subMode, label: label, fixedWidth: nil)
+                    }
+                }
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("qcy.anc.submode.label")
+    }
+
+    private func subModeButton(
+        _ subMode: QCYANCSubMode,
+        label: LocalizedStringKey,
+        fixedWidth: CGFloat?
+    ) -> some View {
+        let isSelected = selection == subMode
+        return Button {
+            onSelect(subMode)
+        } label: {
+            Text(label)
+                .font(.system(size: 11.5, weight: isSelected ? .semibold : .regular))
+                .foregroundStyle(isSelected ? Color.white : Color.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .frame(width: fixedWidth)
+                .frame(maxWidth: fixedWidth == nil ? .infinity : nil)
+                .padding(.vertical, 6)
+                .padding(.horizontal, 4)
+                .background(
+                    isSelected ? Color.accentColor : Color.primary.opacity(0.04),
+                    in: RoundedRectangle(cornerRadius: 7, style: .continuous)
+                )
+                .overlay {
+                    RoundedRectangle(cornerRadius: 7, style: .continuous)
+                        .strokeBorder(
+                            isSelected ? Color.accentColor : Color.primary.opacity(0.12),
+                            lineWidth: 1
+                        )
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
