@@ -2,6 +2,16 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.14.0 - 2026-11-29
+
+### Adicionado
+
+- A janela ganhou a aba Automação (T20), entre Toques e Ajustes, com as Regras de ANC por contexto e o ANC automático por ruído. A aba Ajustes tinha ficado grande demais depois da 0.13.0 e agora cabe na janela sem rolar, com Fone, App e atalho e Alertas de bateria.
+
+### Corrigido
+
+- A sensibilidade do ANC automático mostrava a chave crua `qcy.ambient.sensitivity.2` em vez de Baixa, Média ou Alta, e as legendas longas (como a do switch do ANC automático) saíam cortadas com reticências; agora quebram em mais de uma linha.
+
 ## 0.13.0 - 2026-11-29
 
 ### Adicionado
