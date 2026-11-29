@@ -2,6 +2,12 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.14.1 - 2026-11-29
+
+### Corrigido
+
+- O app fechava logo ao abrir com o ANC automático por ruído ligado. O callback do microfone roda na thread de áudio, mas o closure herdava o isolamento da thread principal e o Swift 6 abortava o app; agora o tap é criado fora desse isolamento e um teste de regressão o chama fora da thread principal. Quem ficou com o app caindo ao abrir volta a usá-lo ao atualizar.
+
 ## 0.14.0 - 2026-11-29
 
 ### Adicionado
