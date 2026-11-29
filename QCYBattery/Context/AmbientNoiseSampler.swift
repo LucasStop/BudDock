@@ -19,7 +19,7 @@ final class NoOpAmbientNoiseSampler: AmbientNoiseSampling {
 }
 
 /// Soma de quadrados acumulada na thread de áudio; só RMS fica guardado, nenhum buffer é mantido nem gravado.
-private final class RMSAccumulator: @unchecked Sendable {
+final class RMSAccumulator: @unchecked Sendable {
     private let lock = NSLock()
     private var sum: Double = 0
     private var count: Int = 0
@@ -53,10 +53,7 @@ final class AVAudioEngineAmbientNoiseSampler: AmbientNoiseSampling {
         guard format.sampleRate > 0, format.channelCount > 0 else { throw AmbientNoiseError.unavailable }
 
         let accumulator = RMSAccumulator()
-        input.installTap(onBus: 0, bufferSize: 4096, format: format) { buffer, _ in
-            guard let channel = buffer.floatChannelData?[0] else { return }
-            accumulator.add(UnsafeBufferPointer(start: channel, count: Int(buffer.frameLength)))
-        }
+        input.installTap(onBus: 0, bufferSize: 4096, format: format, block: Self.makeTap(accumulator))
         do {
             try engine.start()
         } catch {
@@ -69,6 +66,15 @@ final class AVAudioEngineAmbientNoiseSampler: AmbientNoiseSampling {
         }
         try await Task.sleep(for: duration)
         return accumulator.dBFS
+    }
+
+    /// O bloco do tap roda na thread de áudio: criado em contexto `nonisolated` para não herdar o `@MainActor`
+    /// da classe (o Swift 6 aborta o app ao checar o isolamento fora da main).
+    nonisolated static func makeTap(_ accumulator: RMSAccumulator) -> AVAudioNodeTapBlock {
+        { buffer, _ in
+            guard let channel = buffer.floatChannelData?[0] else { return }
+            accumulator.add(UnsafeBufferPointer(start: channel, count: Int(buffer.frameLength)))
+        }
     }
 
     private func ensureAuthorized() async throws {
