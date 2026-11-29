@@ -2,6 +2,13 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.13.0 - 2026-11-29
+
+### Adicionado
+
+- A aba Ajustes ganhou a seção "ANC automático por ruído" (T19): com o switch ligado, o app mede o ruído ao redor com o microfone do Mac e troca o submodo de ANC por faixa (Silêncio, Moderado, Alto), com submodo e nível editáveis, sensibilidade e tempo de espera entre trocas. O fone não reporta nível de ruído e o roteiro de teste de ouvido é trabalhoso, então os padrões (Interno 2, Transporte 2, Ruidoso 3) são uma estimativa que se ajusta ao uso. Só o nível (RMS) é lido, nada é gravado; o app só age com o ANC ligado, pausa em chamada e pede a permissão de microfone na primeira vez que o switch é ligado.
+- Documentado em `docs/ANC-ouvido.md` o roteiro de ouvido que continua útil para calibrar os padrões.
+
 ## 0.12.0 - 2026-11-28
 
 ### Adicionado

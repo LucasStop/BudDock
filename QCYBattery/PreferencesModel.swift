@@ -50,6 +50,7 @@ final class PreferencesModel {
         static let globalANCHotKey = "preferences.globalANCHotKey"
         static let callRuleEnabled = "preferences.contextRule.call.enabled"
         static let callRuleScene = "preferences.contextRule.call.scene"
+        static let ambientNoise = "preferences.ambientNoise"
     }
 
     private(set) var showInMenuBar: Bool
@@ -60,6 +61,7 @@ final class PreferencesModel {
     private(set) var globalANCHotKey: MacroKeyShortcut?
     private(set) var callRuleEnabled: Bool
     private(set) var callRuleScene: QCYANCChoice
+    private(set) var ambientNoise: AmbientNoiseSettings
 
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let policyApplier: any ActivationPolicyApplying
@@ -96,6 +98,9 @@ final class PreferencesModel {
         let rawCallScene = defaults.string(forKey: Key.callRuleScene)
         self.callRuleScene = rawCallScene.flatMap(QCYANCChoice.init(rawValue:))
             ?? ContextRuleSettings.default.callScene
+        self.ambientNoise = defaults.data(forKey: Key.ambientNoise)
+            .flatMap { try? JSONDecoder().decode(AmbientNoiseSettings.self, from: $0) }
+            ?? .default
     }
 
     var batteryAlertSettings: BatteryAlertSettings {
@@ -192,6 +197,12 @@ final class PreferencesModel {
         guard scene != callRuleScene else { return }
         callRuleScene = scene
         defaults.set(scene.rawValue, forKey: Key.callRuleScene)
+    }
+
+    func setAmbientNoise(_ settings: AmbientNoiseSettings) {
+        guard settings != ambientNoise else { return }
+        ambientNoise = settings
+        defaults.set(try? JSONEncoder().encode(settings), forKey: Key.ambientNoise)
     }
 
     private func requestNotificationAuthorizationIfNeeded() {

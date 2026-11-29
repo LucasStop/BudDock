@@ -3,7 +3,7 @@ import QCYKit
 import XCTest
 @testable import QCYBattery
 
-private final class ContextFakeLink: QCYLink, @unchecked Sendable {
+final class ContextFakeLink: QCYLink, @unchecked Sendable {
     var onState: (@Sendable (QCYState) -> Void)?
     var onAdvertisement: (@Sendable (QCYAdvertisement) -> Void)?
     var onReady: (@Sendable () -> Void)?
@@ -59,7 +59,7 @@ private final class FakeGlobalHotKeyRegistrar: GlobalHotKeyRegistering {
 }
 
 @MainActor
-private final class FakeCallActivityMonitor: CallActivityMonitoring {
+final class FakeCallActivityMonitor: CallActivityMonitoring {
     private(set) var isActive = false
     var onChange: (@MainActor (Bool) -> Void)?
     private(set) var startCount = 0
@@ -81,12 +81,12 @@ private final class FakeCallActivityMonitor: CallActivityMonitoring {
 }
 
 @MainActor
-private final class FakeContextActivationPolicy: ActivationPolicyApplying {
+final class FakeContextActivationPolicy: ActivationPolicyApplying {
     func apply(_ policy: NSApplication.ActivationPolicy) {}
 }
 
 @MainActor
-private final class FakeContextLoginController: LaunchAtLoginControlling {
+final class FakeContextLoginController: LaunchAtLoginControlling {
     var isEnabled = false
     func setEnabled(_ enabled: Bool) throws { isEnabled = enabled }
 }
@@ -351,4 +351,5 @@ final class ContextRuleCoordinatorTests: XCTestCase {
         XCTAssertNil(inactive.mode)
         XCTAssertEqual(inactive.displayRepresentation.subtitle, "qcy.intent.focusFilter.inactive")
     }
+
 }

@@ -48,6 +48,13 @@ struct QCYIntentRunner {
         )
     }
 
+    func setANCScene(_ subMode: QCYANCSubMode, level: UInt8) async throws {
+        try await performWrite(
+            alreadyApplied: { model.ancSubMode == subMode && (!subMode.hasDepthLevels || model.ancLevel == level) },
+            trigger: { model.apply(ancSubMode: subMode, level: level) }
+        )
+    }
+
     func setSoundEffect(_ effect: QCYSoundEffect) async throws {
         try await performWrite(
             alreadyApplied: { model.soundEffect == effect },

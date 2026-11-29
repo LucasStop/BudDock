@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T19 · ANC automático por ruído (aba Ajustes)</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;font-size:13px;line-height:18px}
+.theme.light{--background:#ececec;--surface:#fff;--raised:#f4f4f5;--fg:#1d1d1f;--muted:#6e6e73;--border:#d2d2d7;--primary:#0a64f0;--primary-fg:#fff;--success:#1f9d55;--warn:#c77700;--disabled:#a1a1a6;--backdrop:#c9d4e6;--track:rgba(0,0,0,.07)}
+.theme.dark{--background:#2a2a2d;--surface:#38383b;--raised:#1f1f21;--fg:#f5f5f7;--muted:#a1a1a6;--border:#4d4d52;--primary:#3b8bff;--primary-fg:#fff;--success:#34c77b;--warn:#ffb340;--disabled:#636366;--backdrop:#2c3a52;--track:rgba(255,255,255,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f7;color:#1d1d1f;padding:24px}
+h1{font-size:20px;margin:0 0 6px}.lead{color:#6e6e73;margin:0 0 20px;max-width:74ch}
+.theme{padding:16px;border-radius:14px;background:var(--backdrop);color:var(--fg);display:inline-flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.tag{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.grid{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.win{width:440px;background:var(--background);border-radius:12px;border:1px solid var(--border);padding:12px;display:grid;gap:10px}
+.group{background:var(--surface);border-radius:10px;overflow:hidden}
+.ghd{padding:10px 12px 4px;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.row{padding:10px 12px;display:grid;gap:6px;border-top:1px solid var(--border)}
+.row:first-of-type{border-top:0}
+.inline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+.hint{font-size:11px;color:var(--muted);line-height:14px}
+.sw{appearance:none;width:34px;height:18px;border-radius:9px;background:var(--disabled);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.sw:checked{background:var(--success)}.sw:checked::after{left:18px}
+.meter{position:relative;height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.meter i{position:absolute;top:0;bottom:0;border-radius:5px}
+.band{display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:center;font-size:12px}
+.band .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.menu{font:inherit;font-size:12px;border:1px solid var(--border);background:var(--raised);color:var(--fg);padding:3px 8px;border-radius:6px}
+.slider{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:12px}
+input[type=range]{width:100%;accent-color:var(--primary);margin:0}
+.val{color:var(--muted);font-variant-numeric:tabular-nums;font-size:11px}
+.status{display:flex;align-items:center;gap:6px;font-size:12px}
+.status .pill{font-size:11px;font-weight:600;color:var(--success)}
+.warn{color:var(--warn);font-size:11px}
+.dis{opacity:.48}
+</style>
+</head>
+<body>
+<h1>T19 · ANC automático por ruído (aba Ajustes)</h1>
+<p class="lead">Nova seção "ANC automático por ruído" na aba Ajustes, abaixo de "Regras de ANC por contexto". Usa o microfone do Mac só para medir o nível (nada é gravado). Estados: desligado, ligado e medindo, permissão de microfone negada, pausado por chamada.</p>
+<div id="mount"></div>
+<script>
+const BANDS=[{n:'Silêncio',c:'#1f9d55',sub:'Interno',lvl:'Nível 2'},{n:'Moderado',c:'#c77700',sub:'Transporte',lvl:'Nível 2'},{n:'Alto',c:'#d9342b',sub:'Ruidoso',lvl:'Nível 3'}];
+const SUBS=['Adaptativo','Interno','Transporte','Ruidoso'];
+function bandRow(b){return `<div class="band"><span><span class="dot" style="background:${b.c}"></span>${b.n}</span><select class="menu">${SUBS.map(s=>`<option ${s===b.sub?'selected':''}>${s}</option>`).join('')}</select><span class="val">${b.lvl}</span></div>`}
+function section(c){
+  const on=c.on, dim=on?'':'dis';
+  return `<div class="group">
+    <div class="ghd">ANC automático por ruído</div>
+    <div class="row"><div class="inline"><span>Ajustar o ANC pelo ruído ao redor</span><input class="sw" type="checkbox" ${on?'checked':''}></div>
+      <div class="hint">Mede o ruído com o microfone do Mac e troca o submodo do ANC. Nada é gravado nem enviado.</div>
+      ${c.status}</div>
+    <div class="row ${dim}"><div class="inline"><span>Nível agora</span><span class="val">${c.now}</span></div>
+      <div class="meter"><i style="left:0;width:33%;background:#1f9d5555"></i><i style="left:33%;width:34%;background:#c7770055"></i><i style="left:67%;width:33%;background:#d9342b55"></i><i style="left:${c.pos}%;width:3px;background:var(--fg)"></i></div></div>
+    <div class="row ${dim}">${BANDS.map(bandRow).join('')}<div class="hint">Antivento fica fora do automático. Padrões são uma estimativa: ajuste ao seu ouvido.</div></div>
+    <div class="row ${dim}"><div class="slider"><span>Sensibilidade</span><span class="val">Média</span></div><input type="range" min="1" max="3" value="2">
+      <div class="slider"><span>Esperar entre trocas</span><span class="val">10 s</span></div><input type="range" min="5" max="60" value="10"></div>
+    <div class="row ${dim}"><div class="inline"><span>Pausar durante chamadas</span><input class="sw" type="checkbox" checked></div><div class="hint">Em chamada o microfone é do app da chamada; a regra de chamada continua valendo.</div></div>
+  </div>`;
+}
+const CASES=[
+ {title:'Desligado',on:false,now:'—',pos:0,status:'<div class="status"><span class="hint">Desligado: o microfone não é usado.</span></div>'},
+ {title:'Ligado, medindo',on:true,now:'Moderado',pos:48,status:'<div class="status"><span class="pill">Ativo</span><span class="hint">Cena aplicada: ANC · Transporte · Nível 2</span></div>'},
+ {title:'Permissão de microfone negada',on:true,now:'—',pos:0,status:'<div class="status warn">Sem acesso ao microfone. Libere em Ajustes do Sistema > Privacidade > Microfone.</div>'},
+ {title:'Pausado por chamada',on:true,now:'Pausado',pos:0,status:'<div class="status"><span class="pill" style="color:var(--warn)">Pausado</span><span class="hint">Chamada em andamento.</span></div>'}
+];
+function board(t){return `<div class="theme ${t}"><div class="tag">Tema ${t==='light'?'Claro':'Escuro'} — T19 · Ajustes (440 pt)</div><div class="grid">${CASES.map(c=>`<div><div class="hint" style="margin-bottom:6px;font-weight:600;color:var(--fg)">${c.title}</div><div class="win">${section(c)}</div></div>`).join('')}</div></div>`}
+const only=new URLSearchParams(location.search).get('theme');
+if(only==='light'||only==='dark'){document.body.style.padding='0';document.body.style.background='transparent';document.querySelector('h1').remove();document.querySelector('.lead').remove();document.getElementById('mount').innerHTML=board(only)}
+else document.getElementById('mount').innerHTML=board('light')+board('dark');
+</script>
+</body></html>
