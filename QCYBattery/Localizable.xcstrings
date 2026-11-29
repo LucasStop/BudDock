@@ -4464,6 +4464,22 @@
           }
         }
       }
+    },
+    "qcy.tab.automation": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automation"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automação"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
