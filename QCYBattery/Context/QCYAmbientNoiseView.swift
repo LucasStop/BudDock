@@ -157,7 +157,7 @@ struct QCYAmbientNoiseGroup: View {
             HStack {
                 Text("qcy.ambient.sensitivity")
                 Spacer()
-                Text(LocalizedStringKey("qcy.ambient.sensitivity.\(settings.sensitivity)"))
+                Text(Self.title(forSensitivity: settings.sensitivity))
                     .font(.caption).foregroundStyle(.secondary)
             }
             Slider(
@@ -196,6 +196,14 @@ struct QCYAmbientNoiseGroup: View {
             .toggleStyle(.switch)
         }
         .padding(12)
+    }
+
+    private static func title(forSensitivity value: Int) -> LocalizedStringKey {
+        switch value {
+        case 1: "qcy.ambient.sensitivity.1"
+        case 3: "qcy.ambient.sensitivity.3"
+        default: "qcy.ambient.sensitivity.2"
+        }
     }
 
     private static func title(for band: AmbientBand) -> LocalizedStringKey {

@@ -1,13 +1,13 @@
 import QCYKit
 import SwiftUI
 
-/// Abas da janela principal (T12, T14, T15 e T16).
+/// Abas da janela principal (T12, T14, T15, T16 e T20).
 enum QCYTab: CaseIterable, Equatable, Hashable {
-    case status, sound, touch, adjustments
+    case status, sound, touch, automation, adjustments
 }
 
-/// Janela do fone (T12/T14/T15/T16): barra de abas segmentada (Status / Som / Toques / Ajustes), bateria, controles
-/// e detalhes. Sem bateria de estojo (firmware 2.0.6 não expõe).
+/// Janela do fone (T12 a T20): barra de abas segmentada (Status / Som / Toques / Automação / Ajustes), bateria,
+/// controles e detalhes. Sem bateria de estojo (firmware 2.0.6 não expõe).
 struct QCYView: View {
     @Bindable var model: QCYViewModel
     @Bindable var preferences: PreferencesModel
@@ -37,6 +37,8 @@ struct QCYView: View {
                 header; batteryGroup; QCYStatusBanner(model: model); controlsGroup; detailsGroup
             case .sound: QCYSoundView(model: model)
             case .touch: QCYTouchView(model: model, macroStore: macroStore)
+            case .automation:
+                QCYAutomationView(model: model, preferences: preferences, contextCoordinator: contextCoordinator)
             case .adjustments:
                 QCYAdjustmentsView(model: model, preferences: preferences, contextCoordinator: contextCoordinator)
             }
@@ -168,6 +170,7 @@ struct QCYTabBar: View {
                 (QCYTab.status, LocalizedStringKey("qcy.tab.status")),
                 (QCYTab.sound, LocalizedStringKey("qcy.tab.sound")),
                 (QCYTab.touch, LocalizedStringKey("qcy.tab.touch")),
+                (QCYTab.automation, LocalizedStringKey("qcy.tab.automation")),
                 (QCYTab.adjustments, LocalizedStringKey("qcy.tab.adjustments"))
             ], id: \.0) { tab, label in
                 let isSelected = selection == tab
@@ -280,7 +283,10 @@ struct QCYLabel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
-            Text(hint).font(.caption).foregroundStyle(.secondary)
+            Text(hint)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
@@ -375,6 +381,7 @@ struct QCYBanner: View {
 #Preview("Conectado") { previewWindow() }
 #Preview("Aba Som") { previewWindow(tab: .sound) }
 #Preview("Aba Toques") { previewWindow(tab: .touch) }
+#Preview("Aba Automação") { previewWindow(tab: .automation) }
 #Preview("Aba Ajustes") { previewWindow(tab: .adjustments) }
 #Preview("Somente leitura") { previewWindow(readOnly: true) }
 #Preview("Lendo") { previewWindow(.loading) }

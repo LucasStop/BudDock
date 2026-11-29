@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T20 · Nova aba Automação</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;font-size:13px;line-height:18px}
+.theme.light{--background:#ececec;--surface:#fff;--raised:#f4f4f5;--fg:#1d1d1f;--muted:#6e6e73;--border:#d2d2d7;--primary:#0a64f0;--success:#1f9d55;--disabled:#a1a1a6;--backdrop:#c9d4e6;--track:rgba(0,0,0,.07)}
+.theme.dark{--background:#2a2a2d;--surface:#38383b;--raised:#1f1f21;--fg:#f5f5f7;--muted:#a1a1a6;--border:#4d4d52;--primary:#3b8bff;--success:#34c77b;--disabled:#636366;--backdrop:#2c3a52;--track:rgba(255,255,255,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f7;color:#1d1d1f;padding:24px}
+h1{font-size:20px;margin:0 0 6px}.lead{color:#6e6e73;margin:0 0 20px;max-width:80ch}
+.theme{padding:16px;border-radius:14px;background:var(--backdrop);color:var(--fg);display:inline-flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.tag{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.grid{display:flex;gap:16px;align-items:flex-start}
+.cap{font-size:11px;font-weight:600;margin-bottom:6px}
+.win{width:440px;background:var(--background);border-radius:12px;border:1px solid var(--border);padding:12px;display:grid;gap:10px}
+.tabs{display:flex;background:var(--raised);border:1px solid var(--border);border-radius:8px;padding:2px;gap:2px}
+.tabs button{flex:1;font:inherit;font-size:12px;border:0;background:transparent;color:var(--muted);padding:4px 6px;border-radius:6px;min-height:24px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.sec{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 4px;margin-bottom:-4px}
+.group{background:var(--surface);border-radius:10px;overflow:hidden}
+.row{padding:10px 12px;display:grid;gap:6px;border-top:1px solid var(--border)}
+.row:first-child{border-top:0}
+.inline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+.hint{font-size:11px;color:var(--muted);line-height:14px}
+.sw{appearance:none;width:34px;height:18px;border-radius:9px;background:var(--disabled);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.sw:checked{background:var(--success)}.sw:checked::after{left:18px}
+.meter{height:10px;border-radius:5px;background:linear-gradient(90deg,#1f9d5555 33%,#c7770055 33% 67%,#d9342b55 67%)}
+.menu{font:inherit;font-size:12px;border:1px solid var(--border);background:var(--raised);color:var(--fg);padding:3px 8px;border-radius:6px}
+.band{display:flex;align-items:center;gap:8px;font-size:12px}.band .n{flex:1}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.val{color:var(--muted);font-size:11px}
+input[type=range]{width:100%;accent-color:var(--primary);margin:0}
+</style>
+</head>
+<body>
+<h1>T20 · Nova aba Automação</h1>
+<p class="lead">A seção "ANC automático por ruído" deixa a aba Ajustes e vai para uma aba nova, Automação, junto com "Regras de ANC por contexto". Ajustes fica com Fone, App e atalho e Alertas de bateria. Barra de abas: Status / Som / Toques / Automação / Ajustes.</p>
+<div id="mount"></div>
+<script>
+const tabs=(a)=>`<div class="tabs">${['Status','Som','Toques','Automação','Ajustes'].map(t=>`<button aria-selected="${t===a}">${t}</button>`).join('')}</div>`;
+const sw=(on)=>`<input class="sw" type="checkbox" ${on?'checked':''}>`;
+const menu=(v)=>`<select class="menu"><option>${v}</option></select>`;
+const automacao=()=>`<div class="win">${tabs('Automação')}
+ <div class="sec">Regras de ANC por contexto</div>
+ <div class="group">
+  <div class="row"><div class="inline"><span>Chamada em andamento<br><span class="hint">Restaura o modo anterior quando a chamada termina</span></span><span>${menu('ANC')} ${sw(true)}</span></div></div>
+  <div class="row"><div class="inline"><span>Foco<br><span class="hint">Configure em Ajustes do Sistema &gt; Foco &gt; Filtros de Foco</span></span><span class="val">Inativo</span></div></div>
+ </div>
+ <div class="sec">ANC automático por ruído</div>
+ <div class="group">
+  <div class="row"><div class="inline"><span>Ajustar o ANC pelo ruído ao redor<br><span class="hint">Mede o ruído com o microfone do Mac. Nada é gravado.</span></span>${sw(true)}</div><div class="hint" style="color:var(--success);font-weight:600">Ativo</div></div>
+  <div class="row"><div class="inline"><span>Nível agora</span><span class="val">Moderado</span></div><div class="meter"></div></div>
+  <div class="row">
+   <div class="band"><span class="n"><span class="dot" style="background:#1f9d55"></span>Silêncio</span>${menu('Interno')}${menu('Nível 2')}</div>
+   <div class="band"><span class="n"><span class="dot" style="background:#c77700"></span>Moderado</span>${menu('Transporte')}${menu('Nível 2')}</div>
+   <div class="band"><span class="n"><span class="dot" style="background:#d9342b"></span>Alto</span>${menu('Ruidoso')}${menu('Nível 3')}</div>
+   <div class="hint">Antivento fica fora do automático. Padrões são uma estimativa.</div></div>
+  <div class="row"><div class="inline"><span>Sensibilidade</span><span class="val">Média</span></div><input type="range" min="1" max="3" value="2">
+   <div class="inline"><span>Esperar entre trocas</span><span class="val">10 s</span></div><input type="range" min="5" max="60" value="10"></div>
+  <div class="row"><div class="inline"><span>Pausar durante chamadas</span>${sw(true)}</div></div>
+ </div></div>`;
+const ajustes=()=>`<div class="win">${tabs('Ajustes')}
+ <div class="sec">Fone</div>
+ <div class="group">
+  <div class="row"><div class="inline"><span>Desligamento automático</span>${menu('Desativado')}</div></div>
+  <div class="row"><div class="inline"><span>Volume dos avisos</span><span class="val">Mais alto</span></div></div>
+  <div class="row"><div class="inline"><span>Detecção de uso</span>${sw(true)}</div></div></div>
+ <div class="sec">App e atalho</div>
+ <div class="group">
+  <div class="row"><div class="inline"><span>Mostrar na barra de menu</span>${sw(true)}</div></div>
+  <div class="row"><div class="inline"><span>Mostrar no Dock</span>${sw(false)}</div></div>
+  <div class="row"><div class="inline"><span>Abrir ao iniciar sessão</span>${sw(true)}</div></div>
+  <div class="row"><div class="inline"><span>Atalho global do ANC</span><span class="val">⌃⇧⌘A</span></div></div></div>
+ <div class="sec">Alertas de bateria baixa (por lado)</div>
+ <div class="group">
+  <div class="row"><div class="inline"><span>Aviso em 20%</span>${sw(true)}</div></div>
+  <div class="row"><div class="inline"><span>Crítico em 10%</span>${sw(true)}</div></div></div></div>`;
+const board=(t)=>`<div class="theme ${t}"><div class="tag">Tema ${t==='light'?'Claro':'Escuro'} — T20 · Aba Automação e Ajustes enxuto</div><div class="grid"><div><div class="cap">Aba Automação (nova)</div>${automacao()}</div><div><div class="cap">Aba Ajustes (sem as seções movidas)</div>${ajustes()}</div></div></div>`;
+const only=new URLSearchParams(location.search).get('theme');
+if(only==='light'||only==='dark'){document.body.style.padding='0';document.body.style.background='transparent';document.querySelector('h1').remove();document.querySelector('.lead').remove();document.getElementById('mount').innerHTML=board(only)}
+else document.getElementById('mount').innerHTML=board('light')+board('dark');
+</script>
+</body></html>

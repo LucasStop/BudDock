@@ -2,7 +2,8 @@ import QCYKit
 import SwiftUI
 
 /// Aba Ajustes da janela principal (T16): ajustes do fone (desligamento automático, volume dos avisos e detecção de
-/// uso), preferências do app e atalho global de ANC, regras de ANC por contexto e alertas de bateria baixa por lado.
+/// uso), preferências do app e atalho global de ANC e alertas de bateria baixa por lado. As regras de contexto e o ANC
+/// automático por ruído moraram aqui até a T20 e hoje estão na aba Automação.
 struct QCYAdjustmentsView: View {
     @Bindable var model: QCYViewModel
     @Bindable var preferences: PreferencesModel
@@ -15,30 +16,16 @@ struct QCYAdjustmentsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             QCYStatusBanner(model: model)
-            sectionHeader("qcy.adjustments.section.earbuds")
+            QCYSectionHeader("qcy.adjustments.section.earbuds")
             earbudsGroup
-            sectionHeader("qcy.adjustments.section.appAndShortcut")
+            QCYSectionHeader("qcy.adjustments.section.appAndShortcut")
             QCYAppPreferencesGroup(preferences: preferences) {
                 Divider()
                 QCYGlobalHotKeyRow(preferences: preferences, contextCoordinator: contextCoordinator)
             }
-            sectionHeader("qcy.adjustments.section.contextRules")
-            QCYContextRulesGroup(preferences: preferences, contextCoordinator: contextCoordinator)
-            sectionHeader("qcy.adjustments.section.ambient")
-            QCYAmbientNoiseGroup(preferences: preferences, contextCoordinator: contextCoordinator)
-            sectionHeader("qcy.adjustments.section.batteryAlerts")
+            QCYSectionHeader("qcy.adjustments.section.batteryAlerts")
             batteryAlertsGroup
         }
-    }
-
-    private func sectionHeader(_ title: LocalizedStringKey) -> some View {
-        Text(title)
-            .font(.system(size: 11, weight: .semibold))
-            .foregroundStyle(.secondary)
-            .textCase(.uppercase)
-            .tracking(0.4)
-            .padding(.horizontal, 4)
-            .padding(.bottom, -6)
     }
 
     // MARK: - Fone
