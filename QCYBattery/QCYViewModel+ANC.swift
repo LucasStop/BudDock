@@ -33,6 +33,17 @@ extension QCYViewModel {
         begin(.ancSubMode(target), .anc(target, level: level))
     }
 
+    /// Troca submodo e nível de uma vez (ANC automático). Só vale com o ANC ligado; mesmo submodo só muda o nível.
+    func apply(ancSubMode target: QCYANCSubMode, level: UInt8) {
+        guard !areControlsDisabled, ancChoice == .anc else { return }
+        if target == ancSubMode {
+            setANCLevel(level)
+        } else {
+            lastANCLevelBySubMode[target] = min(max(level, 1), 3)
+            choose(ancSubMode: target)
+        }
+    }
+
     func setANCLevel(_ level: UInt8) {
         let clamped = min(max(level, 1), 3)
         guard !areControlsDisabled,

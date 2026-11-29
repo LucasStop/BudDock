@@ -24,6 +24,8 @@ struct QCYAdjustmentsView: View {
             }
             sectionHeader("qcy.adjustments.section.contextRules")
             QCYContextRulesGroup(preferences: preferences, contextCoordinator: contextCoordinator)
+            sectionHeader("qcy.adjustments.section.ambient")
+            QCYAmbientNoiseGroup(preferences: preferences, contextCoordinator: contextCoordinator)
             sectionHeader("qcy.adjustments.section.batteryAlerts")
             batteryAlertsGroup
         }

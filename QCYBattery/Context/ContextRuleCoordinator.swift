@@ -1,7 +1,17 @@
 import Foundation
 import Observation
 
-/// Coordena o atalho global de ANC e as regras de ANC por contexto (chamada em andamento e Foco).
+/// Estado do ANC automático por ruído mostrado em Ajustes (T19).
+enum AmbientStatus: Equatable, Sendable {
+    case off
+    case waiting
+    case measuring(AmbientBand)
+    case pausedByCall
+    case denied
+}
+
+/// Coordena o atalho global de ANC, as regras de ANC por contexto (chamada em andamento e Foco) e o ANC automático
+/// por ruído ambiente.
 /// Permanece inerte quando não configurado: não registra atalho se `globalANCHotKey == nil` e não inicia o monitor
 /// de áudio enquanto a regra de chamada estiver desligada.
 @MainActor
@@ -11,11 +21,21 @@ final class ContextRuleCoordinator {
     private(set) var isCallActive = false
     private(set) var hotKeyError: GlobalHotKeyError?
     var isRecordingHotKey = false
+    private(set) var ambientStatus: AmbientStatus = .off
+    private(set) var ambientLevel: Float?
 
     @ObservationIgnored private let model: QCYViewModel
     @ObservationIgnored private let preferences: PreferencesModel
     @ObservationIgnored private let hotKeyRegistrar: any GlobalHotKeyRegistering
     @ObservationIgnored private let callMonitor: any CallActivityMonitoring
+    @ObservationIgnored private let ambientSampler: any AmbientNoiseSampling
+    @ObservationIgnored private let ambientInterval: Duration
+    @ObservationIgnored private let ambientSampleDuration: Duration
+    @ObservationIgnored private let ambientSettleDelay: Duration
+    @ObservationIgnored private let now: () -> Date
+    @ObservationIgnored private var selector = AmbientSceneSelector()
+    @ObservationIgnored private var ambientTask: Task<Void, Never>?
+    @ObservationIgnored private var isSampling = false
     @ObservationIgnored private let runnerFactory: @MainActor (QCYViewModel) -> QCYIntentRunner
     @ObservationIgnored private var policy = ContextRulePolicy()
     @ObservationIgnored private var isStarted = false
@@ -26,12 +46,22 @@ final class ContextRuleCoordinator {
         preferences: PreferencesModel,
         hotKeyRegistrar: any GlobalHotKeyRegistering = CarbonGlobalHotKeyRegistrar(),
         callMonitor: any CallActivityMonitoring = CoreAudioCallActivityMonitor(),
+        ambientSampler: any AmbientNoiseSampling = AVAudioEngineAmbientNoiseSampler(),
+        ambientInterval: Duration = .seconds(5),
+        ambientSampleDuration: Duration = .milliseconds(1500),
+        ambientSettleDelay: Duration = .milliseconds(300),
+        now: @escaping () -> Date = Date.init,
         runnerFactory: @escaping @MainActor (QCYViewModel) -> QCYIntentRunner = { QCYIntentRunner(model: $0) }
     ) {
         self.model = model
         self.preferences = preferences
         self.hotKeyRegistrar = hotKeyRegistrar
         self.callMonitor = callMonitor
+        self.ambientSampler = ambientSampler
+        self.ambientInterval = ambientInterval
+        self.ambientSampleDuration = ambientSampleDuration
+        self.ambientSettleDelay = ambientSettleDelay
+        self.now = now
         self.runnerFactory = runnerFactory
     }
 
@@ -40,7 +70,8 @@ final class ContextRuleCoordinator {
             model: model,
             preferences: preferences,
             hotKeyRegistrar: NoOpGlobalHotKeyRegistrar(),
-            callMonitor: NoOpCallActivityMonitor()
+            callMonitor: NoOpCallActivityMonitor(),
+            ambientSampler: NoOpAmbientNoiseSampler()
         )
     }
 
@@ -67,10 +98,15 @@ final class ContextRuleCoordinator {
                 handleCallActivityChanged(true)
             }
         }
+
+        if preferences.ambientNoise.enabled {
+            startAmbient()
+        }
     }
 
     func stop() {
         isStarted = false
+        stopAmbient()
         callApplyTask?.cancel()
         callApplyTask = nil
         hotKeyRegistrar.onTrigger = nil
@@ -133,7 +169,7 @@ final class ContextRuleCoordinator {
                 handleCallActivityChanged(true)
             }
         } else {
-            callMonitor.stop()
+            if !preferences.ambientNoise.enabled { callMonitor.stop() }
             let wasActive = isCallActive || policy.isActive(.call)
             isCallActive = false
             if wasActive {
@@ -149,6 +185,8 @@ final class ContextRuleCoordinator {
     }
 
     func handleCallActivityChanged(_ active: Bool) {
+        // O próprio microfone do ANC automático liga o "dispositivo em uso": não é chamada.
+        if isSampling { return }
         isCallActive = active
         if active && !preferences.callRuleEnabled {
             return
@@ -218,5 +256,97 @@ final class ContextRuleCoordinator {
 
         guard let target, model.phase == .connected else { return }
         try? await runner.setNoiseMode(target)
+    }
+}
+
+// MARK: - ANC automático por ruído
+
+extension ContextRuleCoordinator {
+    func updateAmbient(_ settings: AmbientNoiseSettings) {
+        let wasEnabled = preferences.ambientNoise.enabled
+        preferences.setAmbientNoise(settings)
+        selector.settings = settings
+        guard isStarted else { return }
+        if settings.enabled && !wasEnabled {
+            startAmbient()
+        } else if !settings.enabled && wasEnabled {
+            stopAmbient()
+        }
+    }
+
+    /// Uma leitura do microfone e, se a faixa mudou, a escrita no fone. Público ao módulo para testes.
+    func ambientTick() async {
+        let settings = preferences.ambientNoise
+        guard settings.enabled else { return }
+        // Só age com o ANC ligado: Normal ou Transparência escolhidos pelo usuário não são sobrescritos.
+        guard model.phase == .connected, !model.isReadOnly, model.ancChoice == .anc else {
+            ambientStatus = .waiting
+            return
+        }
+        if settings.pauseDuringCalls && callMonitor.isActive {
+            ambientStatus = .pausedByCall
+            return
+        }
+
+        isSampling = true
+        let level: Float
+        do {
+            level = try await ambientSampler.sampleLevel(duration: ambientSampleDuration)
+        } catch let error as AmbientNoiseError {
+            await finishSampling()
+            ambientStatus = error == .denied ? .denied : .waiting
+            return
+        } catch {
+            await finishSampling()
+            return
+        }
+        await finishSampling()
+        guard !Task.isCancelled, preferences.ambientNoise.enabled else { return }
+
+        ambientLevel = level
+        selector.settings = settings
+        guard let band = selector.ingest(level: level, now: now()) else {
+            ambientStatus = selector.band.map(AmbientStatus.measuring) ?? .waiting
+            return
+        }
+        ambientStatus = .measuring(band)
+        let target = settings.target(for: band)
+        do {
+            try await runnerFactory(model).setANCScene(target.subMode, level: target.level)
+        } catch {
+            selector.forget()
+        }
+    }
+
+    fileprivate func startAmbient() {
+        selector = AmbientSceneSelector(settings: preferences.ambientNoise)
+        ambientStatus = .waiting
+        if !preferences.callRuleEnabled { callMonitor.start() }
+        ambientTask?.cancel()
+        ambientTask = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                guard let self else { return }
+                await self.ambientTick()
+                try? await Task.sleep(for: self.ambientInterval)
+            }
+        }
+    }
+
+    private func stopAmbient() {
+        let wasRunning = ambientTask != nil
+        ambientTask?.cancel()
+        ambientTask = nil
+        ambientStatus = .off
+        ambientLevel = nil
+        if wasRunning && !preferences.callRuleEnabled { callMonitor.stop() }
+    }
+
+    /// Espera o fim dos avisos do CoreAudio causados pela captura e re-sincroniza o estado de chamada real.
+    private func finishSampling() async {
+        try? await Task.sleep(for: ambientSettleDelay)
+        isSampling = false
+        if callMonitor.isActive != isCallActive {
+            handleCallActivityChanged(callMonitor.isActive)
+        }
     }
 }
