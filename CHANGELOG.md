@@ -2,6 +2,12 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.15.0 - 2026-11-30
+
+### Adicionado
+
+- Ícone da barra de menu some enquanto nenhuma parte do fone está conectada. Antes ele ficava parado na barra sem função. Com o Dock desligado o ícone continua visível, senão o app ficaria sem nenhuma interface.
+
 ## 0.14.1 - 2026-11-29
 
 ### Corrigido
