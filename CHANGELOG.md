@@ -2,6 +2,12 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.18.0 - 2026-11-30
+
+### Adicionado
+
+- Opção "Mostrar bateria na barra de menu" nos Ajustes (ligada por padrão). Desligada, o item da barra mostra só o ícone de saída, sem porcentagem nem raio de carga, para quem usa o BudDock como hub de som ou prefere a barra limpa. Fica desabilitada enquanto o item da barra de menu está desligado, porque não há o que esconder.
+
 ## 0.17.0 - 2026-11-30
 
 ### Alterado

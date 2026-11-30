@@ -140,6 +140,18 @@ final class PreferencesModelTests: XCTestCase {
         XCTAssertEqual(second.applier.applied, [.accessory])
     }
 
+    func testMenuBarBatteryDefaultsOnAndPersistsWhenHidden() {
+        let first = makeFixture()
+        XCTAssertTrue(first.model.showBatteryInMenuBar)
+
+        first.model.setShowBatteryInMenuBar(false)
+        XCTAssertFalse(first.model.showBatteryInMenuBar)
+
+        let second = makeFixture()
+        XCTAssertFalse(second.model.showBatteryInMenuBar)
+        XCTAssertTrue(second.model.showInMenuBar)
+    }
+
     func testCorruptedBothFalseRecoversWithMenuBarOn() {
         defaults.set(false, forKey: "preferences.showInMenuBar")
         defaults.set(false, forKey: "preferences.showInDock")

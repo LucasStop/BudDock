@@ -20,6 +20,8 @@ struct QCYAppPreferencesGroup<ExtraRows: View>: View {
                 VStack(spacing: 0) {
                     menuBarRow
                     Divider()
+                    menuBarBatteryRow
+                    Divider()
                     dockRow
                     Divider()
                     launchAtLoginRow
@@ -45,6 +47,23 @@ struct QCYAppPreferencesGroup<ExtraRows: View>: View {
             Toggle("settings.showInMenuBar", isOn: Binding(
                 get: { preferences.showInMenuBar },
                 set: { preferences.setShowInMenuBar($0) }
+            ))
+            .labelsHidden()
+            .toggleStyle(.switch)
+        }
+        .padding(12)
+        .disabled(isLocked)
+        .opacity(isLocked ? 0.55 : 1)
+    }
+
+    private var menuBarBatteryRow: some View {
+        let isLocked = !preferences.showInMenuBar
+        return HStack(spacing: 12) {
+            QCYLabel(title: "settings.showBatteryInMenuBar", hint: "settings.showBatteryInMenuBar.hint")
+            Spacer(minLength: 8)
+            Toggle("settings.showBatteryInMenuBar", isOn: Binding(
+                get: { preferences.showBatteryInMenuBar },
+                set: { preferences.setShowBatteryInMenuBar($0) }
             ))
             .labelsHidden()
             .toggleStyle(.switch)
