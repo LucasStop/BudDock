@@ -42,7 +42,7 @@ final class BatteryAlertPolicyTests: XCTestCase {
         XCTAssertTrue(policy.evaluate(left: level(25), right: level(80), settings: .allEnabled).isEmpty)
 
         let first = policy.evaluate(left: level(20), right: level(80), settings: .allEnabled)
-        XCTAssertEqual(first, [BatteryAlert(side: .left, severity: .low, percent: 20)])
+        XCTAssertEqual(first, [BatteryAlert(kind: .left, severity: .low, percent: 20)])
 
         XCTAssertTrue(policy.evaluate(left: level(18), right: level(80), settings: .allEnabled).isEmpty)
         XCTAssertTrue(policy.evaluate(left: level(20), right: level(80), settings: .allEnabled).isEmpty)
@@ -54,7 +54,7 @@ final class BatteryAlertPolicyTests: XCTestCase {
         _ = policy.evaluate(left: level(19), right: level(80), settings: .allEnabled)
 
         let critical = policy.evaluate(left: level(10), right: level(80), settings: .allEnabled)
-        XCTAssertEqual(critical, [BatteryAlert(side: .left, severity: .critical, percent: 10)])
+        XCTAssertEqual(critical, [BatteryAlert(kind: .left, severity: .critical, percent: 10)])
 
         XCTAssertTrue(policy.evaluate(left: level(8), right: level(80), settings: .allEnabled).isEmpty)
         XCTAssertTrue(policy.evaluate(left: level(10), right: level(80), settings: .allEnabled).isEmpty)
@@ -64,7 +64,7 @@ final class BatteryAlertPolicyTests: XCTestCase {
         var policy = BatteryAlertPolicy()
 
         let alerts = policy.evaluate(left: level(8), right: level(90), settings: .allEnabled)
-        XCTAssertEqual(alerts, [BatteryAlert(side: .left, severity: .critical, percent: 8)])
+        XCTAssertEqual(alerts, [BatteryAlert(kind: .left, severity: .critical, percent: 8)])
 
         // Permanece abaixo da histerese de 20% (25%): não dispara aviso atrasado de 20%.
         XCTAssertTrue(policy.evaluate(left: level(12), right: level(90), settings: .allEnabled).isEmpty)
@@ -75,11 +75,11 @@ final class BatteryAlertPolicyTests: XCTestCase {
 
         XCTAssertEqual(
             policy.evaluate(left: level(20), right: level(80), settings: .allEnabled),
-            [BatteryAlert(side: .left, severity: .low, percent: 20)]
+            [BatteryAlert(kind: .left, severity: .low, percent: 20)]
         )
         XCTAssertEqual(
             policy.evaluate(left: level(10), right: level(80), settings: .allEnabled),
-            [BatteryAlert(side: .left, severity: .critical, percent: 10)]
+            [BatteryAlert(kind: .left, severity: .critical, percent: 10)]
         )
 
         // Carregando: não notifica e rearma ambos os limites.
@@ -87,11 +87,11 @@ final class BatteryAlertPolicyTests: XCTestCase {
 
         XCTAssertEqual(
             policy.evaluate(left: level(20), right: level(80), settings: .allEnabled),
-            [BatteryAlert(side: .left, severity: .low, percent: 20)]
+            [BatteryAlert(kind: .left, severity: .low, percent: 20)]
         )
         XCTAssertEqual(
             policy.evaluate(left: level(10), right: level(80), settings: .allEnabled),
-            [BatteryAlert(side: .left, severity: .critical, percent: 10)]
+            [BatteryAlert(kind: .left, severity: .critical, percent: 10)]
         )
     }
 
@@ -100,7 +100,7 @@ final class BatteryAlertPolicyTests: XCTestCase {
 
         XCTAssertEqual(
             policy.evaluate(left: level(20), right: level(80), settings: .allEnabled),
-            [BatteryAlert(side: .left, severity: .low, percent: 20)]
+            [BatteryAlert(kind: .left, severity: .low, percent: 20)]
         )
         // 25% == 20 + 5: ainda não rearma (precisa subir ACIMA de limite + 5).
         XCTAssertTrue(policy.evaluate(left: level(25), right: level(80), settings: .allEnabled).isEmpty)
@@ -110,13 +110,13 @@ final class BatteryAlertPolicyTests: XCTestCase {
         XCTAssertTrue(policy.evaluate(left: level(26), right: level(80), settings: .allEnabled).isEmpty)
         XCTAssertEqual(
             policy.evaluate(left: level(19), right: level(80), settings: .allEnabled),
-            [BatteryAlert(side: .left, severity: .low, percent: 19)]
+            [BatteryAlert(kind: .left, severity: .low, percent: 19)]
         )
 
         // Crítico (10%): histerese em 15%, só rearma em 16%+.
         XCTAssertEqual(
             policy.evaluate(left: level(10), right: level(80), settings: .allEnabled),
-            [BatteryAlert(side: .left, severity: .critical, percent: 10)]
+            [BatteryAlert(kind: .left, severity: .critical, percent: 10)]
         )
         XCTAssertTrue(policy.evaluate(left: level(15), right: level(80), settings: .allEnabled).isEmpty)
         XCTAssertTrue(policy.evaluate(left: level(10), right: level(80), settings: .allEnabled).isEmpty)
@@ -124,7 +124,7 @@ final class BatteryAlertPolicyTests: XCTestCase {
         XCTAssertTrue(policy.evaluate(left: level(16), right: level(80), settings: .allEnabled).isEmpty)
         XCTAssertEqual(
             policy.evaluate(left: level(9), right: level(80), settings: .allEnabled),
-            [BatteryAlert(side: .left, severity: .critical, percent: 9)]
+            [BatteryAlert(kind: .left, severity: .critical, percent: 9)]
         )
     }
 
@@ -135,7 +135,7 @@ final class BatteryAlertPolicyTests: XCTestCase {
 
         XCTAssertEqual(
             policy.evaluate(left: level(20), right: nil, settings: .allEnabled),
-            [BatteryAlert(side: .left, severity: .low, percent: 20)]
+            [BatteryAlert(kind: .left, severity: .low, percent: 20)]
         )
 
         // Leitura ausente ou 0 no meio não rearma o lado já disparado.
@@ -151,13 +151,13 @@ final class BatteryAlertPolicyTests: XCTestCase {
         XCTAssertTrue(policy.evaluate(left: level(20), right: level(80), settings: onlyCritical).isEmpty)
         XCTAssertEqual(
             policy.evaluate(left: level(10), right: level(80), settings: onlyCritical),
-            [BatteryAlert(side: .left, severity: .critical, percent: 10)]
+            [BatteryAlert(kind: .left, severity: .critical, percent: 10)]
         )
 
         let onlyLow = BatteryAlertSettings(lowEnabled: true, criticalEnabled: false)
         XCTAssertEqual(
             policy.evaluate(left: level(80), right: level(8), settings: onlyLow),
-            [BatteryAlert(side: .right, severity: .low, percent: 8)]
+            [BatteryAlert(kind: .right, severity: .low, percent: 8)]
         )
 
         XCTAssertTrue(policy.evaluate(left: level(5), right: level(5), settings: .allDisabled).isEmpty)
@@ -168,17 +168,17 @@ final class BatteryAlertPolicyTests: XCTestCase {
 
         XCTAssertEqual(
             policy.evaluate(left: level(20), right: level(85), settings: .allEnabled),
-            [BatteryAlert(side: .left, severity: .low, percent: 20)]
+            [BatteryAlert(kind: .left, severity: .low, percent: 20)]
         )
         XCTAssertEqual(
             policy.evaluate(left: level(18), right: level(10), settings: .allEnabled),
-            [BatteryAlert(side: .right, severity: .critical, percent: 10)]
+            [BatteryAlert(kind: .right, severity: .critical, percent: 10)]
         )
     }
 
     @MainActor
     func testNotificationContentIncludesPercentAndHasNoMAC() {
-        let content = UNBatteryNotifier.content(for: BatteryAlert(side: .left, severity: .low, percent: 18))
+        let content = UNBatteryNotifier.content(for: BatteryAlert(kind: .left, severity: .low, percent: 18))
         XCTAssertFalse(content.title.isEmpty)
         XCTAssertTrue(content.body.contains("18%"))
         XCTAssertFalse(content.body.contains(":"))
@@ -209,7 +209,7 @@ final class QCYViewModelBatteryAlertsTests: XCTestCase {
 
         link.onState?(state(left: 20, right: 85))
         await flush()
-        XCTAssertEqual(notifier.alerts, [BatteryAlert(side: .left, severity: .low, percent: 20)])
+        XCTAssertEqual(notifier.alerts, [BatteryAlert(kind: .left, severity: .low, percent: 20, deviceID: "qcy")])
 
         link.onState?(state(left: 18, right: 85))
         await flush()
@@ -218,8 +218,8 @@ final class QCYViewModelBatteryAlertsTests: XCTestCase {
         link.onState?(state(left: 10, right: 85))
         await flush()
         XCTAssertEqual(notifier.alerts, [
-            BatteryAlert(side: .left, severity: .low, percent: 20),
-            BatteryAlert(side: .left, severity: .critical, percent: 10)
+            BatteryAlert(kind: .left, severity: .low, percent: 20, deviceID: "qcy"),
+            BatteryAlert(kind: .left, severity: .critical, percent: 10, deviceID: "qcy")
         ])
         _ = model
     }
@@ -236,7 +236,7 @@ final class QCYViewModelBatteryAlertsTests: XCTestCase {
 
         link.onState?(state(left: 9, right: 80))
         await flush()
-        XCTAssertEqual(notifier.alerts, [BatteryAlert(side: .left, severity: .critical, percent: 9)])
+        XCTAssertEqual(notifier.alerts, [BatteryAlert(kind: .left, severity: .critical, percent: 9, deviceID: "qcy")])
 
         currentSettings.criticalEnabled = false
         link.onState?(state(left: 9, right: 8))

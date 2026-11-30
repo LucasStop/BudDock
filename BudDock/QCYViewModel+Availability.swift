@@ -14,11 +14,18 @@ extension QCYViewModel {
     var rightLevel: QCYBatteryLevel? { state.right.flatMap { $0.percent > 0 ? $0 : nil } }
 
     /// Texto da barra de menu: só os lados com leitura (`L 95%`, `R 80%` ou os dois); vazio sem conexão.
-    var menuBarLabel: String {
-        guard phase == .connected else { return "" }
-        let sides = [("L", leftLevel), ("R", rightLevel)].compactMap { side, level in
-            level.map { "\(side) \($0.percent)%" }
+    var menuBarLabel: String { BatteryLabel.text(for: batteries) }
+}
+
+extension QCYViewModel: BatteryReporting {
+    var deviceID: String { address ?? "qcy" }
+    var displayName: String { "MeloBuds Pro" }
+    var isConnected: Bool { phase == .connected }
+
+    var batteries: [BatteryComponent] {
+        guard isConnected else { return [] }
+        return [(BatteryComponent.Kind.left, leftLevel), (.right, rightLevel)].compactMap { kind, level in
+            level.map { BatteryComponent(kind: kind, percent: $0.percent, isCharging: $0.isCharging) }
         }
-        return sides.joined(separator: " · ")
     }
 }
