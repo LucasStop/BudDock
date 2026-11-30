@@ -55,6 +55,7 @@ struct BudDockApp: App {
             QCYMenuBarPopover(
                 model: sharedModel,
                 soundModel: sharedSoundModel,
+                registry: sharedDeviceRegistry,
                 openMainWindow: {
                     openWindow(id: "main")
                     NSApplication.shared.activate(ignoringOtherApps: true)
@@ -62,11 +63,13 @@ struct BudDockApp: App {
                 quitApp: { NSApplication.shared.terminate(nil) }
             )
         } label: {
-            if sharedModel.phase == .connected {
-                // Largura fixa por quantidade de lados: se o item muda de tamanho ao aparecer a porcentagem, o macOS
-                // ancora o popover na posição antiga e ele abre deslocado. O MenuBarExtra descarta símbolo embutido em
-                // Text e descarta o símbolo `lb.*`: NSImage template ao lado do texto, na mesma linha de base.
-                let label = sharedModel.menuBarLabel
+            if let primary = sharedDeviceRegistry.primary(playingOutputName: sharedSoundModel.defaultOutputName) {
+                // Largura fixa por quantidade de componentes: se o item muda de tamanho ao aparecer a porcentagem,
+                // o macOS ancora o popover na posição antiga e ele abre deslocado. O MenuBarExtra descarta símbolo
+                // embutido em Text e descarta o símbolo `lb.*`: NSImage template ao lado do texto, na mesma linha
+                // de base.
+                let batteries = primary.batteries
+                let label = BatteryLabel.text(for: batteries)
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     if sharedSoundModel.isPlayingOnBluetooth {
                         MenuBarHeadphonesIcon(isConnected: true, slash: sharedSoundModel.muteProgress)
@@ -77,7 +80,7 @@ struct BudDockApp: App {
                             slash: sharedSoundModel.muteProgress
                         )
                     }
-                    if sharedModel.isCharging {
+                    if batteries.contains(where: \.isCharging) {
                         Image(systemName: "bolt.fill")
                     }
                     if !label.isEmpty {
@@ -85,7 +88,7 @@ struct BudDockApp: App {
                             .monospacedDigit()
                     }
                 }
-                .frame(width: label.isEmpty ? nil : (label.contains("·") ? 136 : 84), alignment: .leading)
+                .frame(width: BatteryLabel.width(for: batteries), alignment: .leading)
             } else {
                 // Largura fixa cobre o símbolo mais largo (`speaker.wave.3`) para o popover não deslocar ao arrastar.
                 MenuBarSpeakerIcon(
@@ -140,6 +143,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
     alertSettings: { sharedPreferences.batteryAlertSettings },
     macroStore: sharedMacroStore
 )
+@MainActor private let sharedDeviceRegistry = DeviceRegistry(devices: [sharedModel])
 @MainActor private let sharedContextCoordinator = ContextRuleCoordinator(
     model: sharedModel,
     preferences: sharedPreferences

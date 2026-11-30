@@ -36,7 +36,7 @@ final class UNBatteryNotifier: BatteryNotifying {
 
     func notify(_ alert: BatteryAlert) {
         let content = Self.content(for: alert)
-        let identifier = "battery.\(alert.side.rawValue).\(alert.severity.rawValue)"
+        let identifier = "battery.\(alert.deviceID).\(alert.kind.rawValue).\(alert.severity.rawValue)"
         let request = UNNotificationRequest(identifier: identifier, content: content, trigger: nil)
         Task { @MainActor in
             let settings = await center.notificationSettings()
@@ -63,9 +63,11 @@ final class UNBatteryNotifier: BatteryNotifying {
     }
 
     static func localizedBody(for alert: BatteryAlert) -> String {
-        let format: String = switch alert.side {
+        let format: String = switch alert.kind {
         case .left: String(localized: "qcy.alert.battery.left.body")
         case .right: String(localized: "qcy.alert.battery.right.body")
+        case .case: String(localized: "qcy.alert.battery.case.body")
+        case .single: String(localized: "qcy.alert.battery.single.body")
         }
         return String(format: format, locale: .current, Int64(alert.percent))
     }

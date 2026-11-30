@@ -232,7 +232,7 @@ final class QCYViewModel {
         rememberANCScene(newState.ancScene)
         phase = .connected
         settleTask?.cancel()
-        for alert in alertPolicy.evaluate(state: newState, settings: alertSettings()) {
+        for alert in alertPolicy.evaluate(deviceID: deviceID, components: batteries, settings: alertSettings()) {
             notifier.notify(alert)
         }
         guard let write = pending else { return }

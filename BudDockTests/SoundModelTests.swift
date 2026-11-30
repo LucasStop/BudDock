@@ -292,6 +292,30 @@ final class SoundModelTests: XCTestCase {
         XCTAssertTrue(controller.muteWrites.isEmpty)
         XCTAssertTrue(controller.defaultWrites.isEmpty)
     }
+
+    func testDefaultOutputNameFollowsDefaultOutput() async {
+        let controller = FakeAudioOutputs(
+            outputs: [speakers, earbuds],
+            defaultID: speakers.id,
+            volumes: [speakers.id: 0.5],
+            mutes: [speakers.id: false]
+        )
+        let model = SoundModel(controller: controller)
+        XCTAssertNil(model.defaultOutputName)
+
+        model.start()
+        XCTAssertEqual(model.defaultOutputName, "Built-in")
+
+        controller.currentDefaultID = earbuds.id
+        controller.emitChange()
+        await flush()
+        XCTAssertEqual(model.defaultOutputName, "Bluetooth")
+
+        controller.currentDefaultID = nil
+        controller.emitChange()
+        await flush()
+        XCTAssertNil(model.defaultOutputName)
+    }
 }
 
 final class AudioOutputsTests: XCTestCase {

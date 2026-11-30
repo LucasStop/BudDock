@@ -849,6 +849,38 @@
         }
       }
     },
+    "qcy.alert.battery.case.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Case at %lld%%."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estojo em %lld%%."
+          }
+        }
+      }
+    },
+    "qcy.alert.battery.single.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery at %lld%%."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateria em %lld%%."
+          }
+        }
+      }
+    },
     "qcy.alert.battery.right.body": {
       "localizations": {
         "en": {
@@ -1261,6 +1293,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lendo"
+          }
+        }
+      }
+    },
+    "qcy.battery.case": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Case"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estojo"
+          }
+        }
+      }
+    },
+    "qcy.battery.single": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateria"
           }
         }
       }

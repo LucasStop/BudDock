@@ -28,7 +28,7 @@ Perfil: monolito · Stack: Swift (SwiftUI, XcodeGen)
 
 ## Convenções
 - Swift 6 + SwiftUI, alvo macOS 14+; `project.yml` é a fonte, `.xcodeproj` não se edita à mão.
-- Lógica no `QCYViewModel`, link com o fone atrás do protocolo `QCYLink` (fake nos testes e no preview).
+- Lógica no `QCYViewModel`, link com o fone atrás do protocolo `QCYLink` (fake nos testes e no preview); bateria e nome de exibição são lidos via `DeviceRegistry` e `BatteryReporting`.
 - Escrita no fone só confirmada pelo eco; teste nunca escreve no fone real.
 - Strings em `Localizable.xcstrings` (pt-BR e en). Sem log com MAC ou nome do usuário.
 - Assinatura local com o time `69D4S5TF8S` (o `release.sh` usa); app instalado em `~/Applications/BudDock.app`. Depois de build, apagar `build.noindex/` e DerivedData.
