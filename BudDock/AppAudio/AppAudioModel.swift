@@ -6,21 +6,6 @@ import Observation
 @MainActor
 @Observable
 final class AppAudioModel {
-    /// Lista temporária até `AppAudioDefaults.defaultIgnoredBundleIDs` (W11) entrar na branch.
-    private static let temporaryDefaultIgnoredBundleIDs: Set<String> = [
-        "com.lucasstop.BudDock",
-        "com.apple.FaceTime",
-        "us.zoom.xos",
-        "com.microsoft.teams2",
-        "com.microsoft.teams",
-        "com.apple.logic10",
-        "com.ableton.live",
-        "com.apple.garageband10",
-        "com.cockos.reaper",
-        "com.avid.ProTools",
-        "com.steinberg.cubase"
-    ]
-
     private(set) var apps: [AppAudioApp] = []
     private(set) var ignoredApps: [AppAudioApp] = []
     private(set) var ignoredBundleIDs: Set<String>
@@ -50,7 +35,7 @@ final class AppAudioModel {
         source: any AppAudioSource,
         controller: any AppAudioControlling,
         store: AppAudioStore = AppAudioStore(),
-        defaultIgnoredBundleIDs: Set<String> = AppAudioModel.temporaryDefaultIgnoredBundleIDs
+        defaultIgnoredBundleIDs: Set<String> = AppAudioDefaults.defaultIgnoredBundleIDs
     ) {
         self.source = source
         self.controller = controller
