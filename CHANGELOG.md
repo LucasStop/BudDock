@@ -2,6 +2,12 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.15.1 - 2026-11-30
+
+### Corrigido
+
+- Ícone da barra de menu agora some sem fone também com o Dock desligado. A 0.15.0 o mantinha nesse caso, que é o uso real, então ele nunca sumia. O item passa a seguir a conexão por um `ObservableObject`, porque o SwiftUI não observa o `get` do Binding de `isInserted`.
+
 ## 0.15.0 - 2026-11-30
 
 ### Adicionado
