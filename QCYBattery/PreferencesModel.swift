@@ -124,11 +124,6 @@ final class PreferencesModel {
     var canTurnOffMenuBar: Bool { showInDock }
     var canTurnOffDock: Bool { showInMenuBar }
 
-    /// Sem fone conectado o ícone some, com ou sem Dock: reabrir o app pelo Finder/Spotlight abre a janela.
-    func menuBarVisible(isConnected: Bool) -> Bool {
-        showInMenuBar && isConnected
-    }
-
     /// Cmd+Q só fecha as janelas quando o item da barra de menu está ligado: o ícone precisa seguir ativo.
     var keepsRunningOnQuitShortcut: Bool { showInMenuBar }
 

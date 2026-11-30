@@ -2,18 +2,18 @@ import CoreAudio
 import XCTest
 @testable import QCYBattery
 
-private struct VolumeWrite: Equatable, Sendable {
+struct VolumeWrite: Equatable, Sendable {
     let id: UInt32
     let volume: Float
 }
 
-private struct MuteWrite: Equatable, Sendable {
+struct MuteWrite: Equatable, Sendable {
     let id: UInt32
     let muted: Bool
 }
 
 /// Controlador falso: grava escritas do modelo e permite simular mudanças externas do sistema.
-private final class FakeAudioOutputs: AudioOutputControlling, @unchecked Sendable {
+final class FakeAudioOutputs: AudioOutputControlling, @unchecked Sendable {
     private let lock = NSLock()
     var availableOutputs: [AudioOutput]
     var currentDefaultID: UInt32?

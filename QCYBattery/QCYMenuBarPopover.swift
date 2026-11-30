@@ -2,20 +2,26 @@ import AppKit
 import QCYKit
 import SwiftUI
 
-/// Popover rápido da barra de menu (T13): bateria L/R, seletor de ANC e atalhos para a janela e saída.
+/// Popover da barra de menu (T13/T21): som do sistema sempre no topo; bateria L/R e ANC só com o fone conectado.
 struct QCYMenuBarPopover: View {
     @Bindable var model: QCYViewModel
+    @Bindable var soundModel: SoundModel
     let openMainWindow: () -> Void
     let quitApp: () -> Void
 
+    static func showsHeadphonesSection(for phase: QCYViewModel.Phase) -> Bool {
+        phase == .connected
+    }
+
     var body: some View {
         VStack(spacing: 0) {
-            header
-            Divider()
             VStack(spacing: 12) {
-                batteryGroup
-                banner
-                controlsGroup
+                QCYSoundSection(soundModel: soundModel)
+                if Self.showsHeadphonesSection(for: model.phase) {
+                    batteryGroup
+                    banner
+                    controlsGroup
+                }
             }
             .padding(12)
             Divider()
@@ -24,80 +30,44 @@ struct QCYMenuBarPopover: View {
         .frame(width: 320)
     }
 
-    // MARK: - Cabeçalho
-
-    private var header: some View {
-        HStack(spacing: 8) {
-            headerIcon
-            VStack(alignment: .leading, spacing: 1) {
-                Text("MeloBuds Pro")
-                    .font(.system(size: 13, weight: .semibold))
-                Text(subtitle)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer()
-            Text(badge)
-                .font(.caption.weight(.medium))
-                .foregroundStyle(badgeColor)
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-    }
-
-    private var headerIcon: some View {
-        // `.font` explícito: sem ele o símbolo `lb.*` não desenha no MenuBarExtra (mesma regra do LogiBattery, #77).
-        HeadphonesIcon(isConnected: model.phase == .connected, size: 15)
-            .frame(width: 28, height: 28)
-            .background(.quaternary, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
-            .accessibilityHidden(true)
-    }
-
-    private var subtitle: LocalizedStringKey {
-        switch model.phase {
-        case .loading: "qcy.status.reading"
-        case .connected: "qcy.popover.subtitle.connected"
-        case .disconnected: "qcy.status.disconnected"
-        }
-    }
-
-    private var badge: LocalizedStringKey {
-        switch model.phase {
-        case .loading: "qcy.badge.reading"
-        case .connected: model.isCharging ? "charge.charging" : "qcy.badge.connected"
-        case .disconnected: "qcy.badge.none"
-        }
-    }
-
-    private var badgeColor: Color {
-        guard model.phase == .connected else { return .secondary }
-        return model.isCharging
-            ? Color(light: 0x2B6CB0, dark: 0x63B3ED)
-            : BatteryLevel.normal.color
-    }
-
-    // MARK: - Bateria
+    // MARK: - Bateria do fone
 
     private var batteryGroup: some View {
         QCYGroup {
-            VStack(spacing: 8) {
+            VStack(spacing: 0) {
+                HStack(spacing: 8) {
+                    // `.font` explícito: sem ele o símbolo `lb.*` não desenha no MenuBarExtra (LogiBattery, #77).
+                    HeadphonesIcon(isConnected: true, size: 14)
+                        .frame(width: 26, height: 26)
+                        .background(.quaternary, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                        .accessibilityHidden(true)
+                    Text("MeloBuds Pro")
+                        .font(.system(size: 12.5, weight: .semibold))
+                    Spacer()
+                    Text(badge)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(badgeColor)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                Divider()
                 HStack {
                     QCYRing(side: "qcy.side.left", level: model.leftLevel, phase: model.phase)
                     QCYRing(side: "qcy.side.right", level: model.rightLevel, phase: model.phase)
                 }
-                Text(batteryFootnote)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                .padding(12)
             }
-            .padding(.top, 12)
-            .padding(.horizontal, 12)
-            .padding(.bottom, 10)
         }
     }
 
-    private var batteryFootnote: LocalizedStringKey {
-        guard model.phase == .connected else { return "qcy.foot.none" }
-        return model.isCharging ? "qcy.foot.charging" : "qcy.foot.polling"
+    private var badge: LocalizedStringKey {
+        model.isCharging ? "charge.charging" : "qcy.badge.connected"
+    }
+
+    private var badgeColor: Color {
+        model.isCharging
+            ? Color(light: 0x2B6CB0, dark: 0x63B3ED)
+            : BatteryLevel.normal.color
     }
 
     // MARK: - Avisos
@@ -119,14 +89,7 @@ struct QCYMenuBarPopover: View {
                 detail: "qcy.popover.pending.detail",
                 spinner: true
             )
-        } else if model.phase == .disconnected {
-            QCYBanner(
-                tint: BatteryLevel.low.color,
-                title: "qcy.offline.title",
-                detail: "qcy.popover.offline.detail",
-                action: ("qcy.offline.retry", { model.reconnect() })
-            )
-        } else if model.isReadOnly, model.phase == .connected {
+        } else if model.isReadOnly {
             QCYBanner(
                 tint: Color(light: 0x2B6CB0, dark: 0x63B3ED),
                 title: "qcy.readonly.title",
@@ -169,16 +132,36 @@ struct QCYMenuBarPopover: View {
 }
 
 #if DEBUG
+#Preview("Sem fone") {
+    QCYMenuBarPopover(
+        model: previewModel(.disconnected),
+        soundModel: previewSoundModel(),
+        openMainWindow: {},
+        quitApp: {}
+    )
+}
 #Preview("Conectado") {
-    QCYMenuBarPopover(model: previewModel(.connected), openMainWindow: {}, quitApp: {})
+    QCYMenuBarPopover(
+        model: previewModel(.connected),
+        soundModel: previewSoundModel(volume: 0.65, includeEarbuds: true),
+        openMainWindow: {},
+        quitApp: {}
+    )
 }
-#Preview("Carregando") {
-    QCYMenuBarPopover(model: previewModel(.charging), openMainWindow: {}, quitApp: {})
-}
-#Preview("Sem conexão") {
-    QCYMenuBarPopover(model: previewModel(.disconnected), openMainWindow: {}, quitApp: {})
+#Preview("Mudo") {
+    QCYMenuBarPopover(
+        model: previewModel(.disconnected),
+        soundModel: previewSoundModel(isMuted: true),
+        openMainWindow: {},
+        quitApp: {}
+    )
 }
 #Preview("Somente leitura") {
-    QCYMenuBarPopover(model: previewModel(.connected, readOnly: true), openMainWindow: {}, quitApp: {})
+    QCYMenuBarPopover(
+        model: previewModel(.connected, readOnly: true),
+        soundModel: previewSoundModel(includeEarbuds: true),
+        openMainWindow: {},
+        quitApp: {}
+    )
 }
 #endif
