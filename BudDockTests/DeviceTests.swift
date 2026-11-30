@@ -10,6 +10,7 @@ final class DeviceTests: XCTestCase {
         let displayName: String
         var isConnected: Bool
         var batteries: [BatteryComponent] = []
+        var requiresOutput = false
 
         init(_ id: String, name: String, connected: Bool = true) {
             deviceID = id
@@ -67,6 +68,22 @@ final class DeviceTests: XCTestCase {
         XCTAssertNil(registry.playing(outputName: "MacBook Pro Speakers"))
         XCTAssertNil(registry.playing(outputName: nil))
         XCTAssertNil(registry.primary(playingOutputName: "JBL TUNE FLEX"))
+    }
+
+    func testDeviceThatRequiresOutputIsConnectedOnlyWhileItsOutputExists() {
+        let qcy = FakeDevice("a", name: "MeloBuds Pro")
+        let jbl = FakeDevice("b", name: "JBL TUNE FLEX")
+        jbl.requiresOutput = true
+        let registry = DeviceRegistry(devices: [qcy, jbl])
+        XCTAssertEqual(registry.connected.count, 2)
+
+        registry.outputNames = { ["MacBook Pro Speakers"] }
+        XCTAssertEqual(registry.connected.map(\.deviceID), ["a"])
+        XCTAssertNil(registry.playingConnected(outputName: "JBL TUNE FLEX"))
+
+        registry.outputNames = { ["MacBook Pro Speakers", "JBL TUNE FLEX"] }
+        XCTAssertTrue(registry.playingConnected(outputName: "JBL TUNE FLEX") === jbl)
+        XCTAssertNil(registry.playingConnected(outputName: "MacBook Pro Speakers"))
     }
 
     func testPrimaryFallsBackToFirstConnected() {

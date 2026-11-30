@@ -22,6 +22,13 @@ protocol BatteryReporting: AnyObject {
     var displayName: String { get }
     var isConnected: Bool { get }
     var batteries: [BatteryComponent] { get }
+    /// Fone sem sinal próprio de desconexão (o JBL só anuncia por BLE): só vale conectado enquanto a saída de áudio
+    /// dele existir no sistema.
+    var requiresOutput: Bool { get }
+}
+
+extension BatteryReporting {
+    var requiresOutput: Bool { false }
 }
 
 /// Texto e largura do rótulo da barra de menu a partir dos componentes.
