@@ -173,9 +173,11 @@ private extension AppAudioOwnerResolver {
         let record = context.processRecords[process.pid]
         let effectiveBundleID = normalized(process.audioBundleID) ?? normalized(directApp?.bundleID)
 
-        // Safari emite áudio pelo XPC compartilhado `com.apple.WebKit.GPU` (ppid 1, fora de Safari.app).
-        // Sem API privada (`responsibility_get_pid_responsible_for_pid`), atribuímos ao Safari quando está aberto;
-        // limitação: outro app usando WKWebView simultaneamente ao Safari também cai neste processo compartilhado.
+        // Safari emite áudio pelo XPC `com.apple.WebKit.GPU` (ppid 1, fora de Safari.app), e
+        // `CATapDescription.bundleIDs` não atravessa esse processo nem no macOS 26+, então o `AppAudioApp`
+        // do Safari precisa incluir seu `AudioObjectID`. Limitações sem API privada
+        // (`responsibility_get_pid_responsible_for_pid`): com Safari fechado, áudio de outro app via
+        // WKWebView fica de fora; com Safari aberto, outro app via WKWebView simultâneo divide o processo.
         if isWebKitGPU(bundleID: effectiveBundleID, executablePath: record?.executablePath) {
             return resolveSafariWebKitGPU(lookup: lookup)
         }
