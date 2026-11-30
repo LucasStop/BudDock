@@ -201,8 +201,15 @@ extension CoreBluetoothJBLTransport: CBCentralManagerDelegate {
 }
 
 extension CoreBluetoothJBLTransport: CBPeripheralDelegate {
+    /// Erro de descoberta ou assinatura deixaria o fone conectado e nunca pronto: cancelar cai no `didDisconnect`
+    /// e entra no backoff de reconexão do cliente.
+    nonisolated private func abortSetup(of peripheral: CBPeripheral) {
+        let peripheralID = peripheral.identifier
+        MainActor.assumeIsolated { disconnect(peripheralID: peripheralID) }
+    }
+
     nonisolated func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: (any Error)?) {
-        guard error == nil else { return }
+        guard error == nil else { return abortSetup(of: peripheral) }
         let objectID = ObjectIdentifier(peripheral)
         let peripheralID = peripheral.identifier
         let serviceStrings = peripheral.services?.map(\.uuid.uuidString) ?? []
@@ -218,7 +225,7 @@ extension CoreBluetoothJBLTransport: CBPeripheralDelegate {
         didDiscoverCharacteristicsFor service: CBService,
         error: (any Error)?
     ) {
-        guard error == nil else { return }
+        guard error == nil else { return abortSetup(of: peripheral) }
         let objectID = ObjectIdentifier(peripheral)
         let peripheralID = peripheral.identifier
         let serviceString = service.uuid.uuidString
@@ -240,7 +247,7 @@ extension CoreBluetoothJBLTransport: CBPeripheralDelegate {
         didUpdateNotificationStateFor characteristic: CBCharacteristic,
         error: (any Error)?
     ) {
-        guard error == nil else { return }
+        guard error == nil else { return abortSetup(of: peripheral) }
         let objectID = ObjectIdentifier(peripheral)
         let peripheralID = peripheral.identifier
         let characteristicString = characteristic.uuid.uuidString
