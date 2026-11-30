@@ -8,6 +8,7 @@ import SwiftUI
 struct QCYBatteryApp: App {
     @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
     @Environment(\.openWindow) private var openWindow
+    @StateObject private var menuBarVisibility = MenuBarVisibility(preferences: sharedPreferences, model: sharedModel)
 
     init() {
         let model = sharedModel
@@ -77,6 +78,30 @@ struct QCYBatteryApp: App {
 
         Settings {
             QCYSettingsView(preferences: sharedPreferences)
+        }
+    }
+}
+
+/// Ponte Observation -> `ObservableObject`: o SwiftUI não observa o `get` do Binding de `isInserted`, então o
+/// `@Published` é o que faz o item da barra de menu reagir à conexão e às preferências.
+@MainActor
+private final class MenuBarVisibility: ObservableObject {
+    @Published private(set) var isInserted: Bool
+    private let preferences: PreferencesModel
+    private let model: QCYViewModel
+
+    init(preferences: PreferencesModel, model: QCYViewModel) {
+        self.preferences = preferences
+        self.model = model
+        isInserted = preferences.menuBarVisible(isConnected: model.phase == .connected)
+        track()
+    }
+
+    private func track() {
+        isInserted = withObservationTracking {
+            preferences.menuBarVisible(isConnected: model.phase == .connected)
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.track() }
         }
     }
 }
