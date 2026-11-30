@@ -19,7 +19,10 @@ Estado do fone (bateria, firmware, controles, gestos e ajustes) vem do fone a ca
 - Migração e retenção de preferências: chaves ausentes assumem o padrão da tabela; se `showInMenuBar` e `showInDock` estiverem ambos `false`, o app recupera mantendo a barra de menu ligada; `globalANCHotKey` corrompido ou sem modificadores volta a `nil`; `contextRule.call.scene` desconhecido volta a `"transparency"`.
 - Estado em memória das regras de contexto (US-10): a pilha de contextos ativos, a cena anterior salva para restauração e o último filtro de Foco recebido via `SetFocusFilterIntent` vivem apenas em memória no `ContextRuleCoordinator` / `ContextRulePolicy` e não sobrevivem a reinício do app.
 
-## Macros no Mac (`~/Library/Application Support/QCYBattery/macros.json`)
+## Migração do QCYBattery
+No primeiro launch o BudDock copia as preferências (`preferences.*`) do domínio `com.lucasstop.QCYBattery` e o `macros.json` da pasta `Application Support/QCYBattery`, sem apagar nada do app antigo. Permissões (Bluetooth, microfone, Automação, Acessibilidade, notificações) não migram: o macOS pede de novo.
+
+## Macros no Mac (`~/Library/Application Support/BudDock/macros.json`)
 
 Primeira persistência fora de `UserDefaults` (US-08), gerenciada por `MacroStore`:
 

@@ -10,6 +10,10 @@ struct BudDockApp: App {
     @Environment(\.openWindow) private var openWindow
 
     init() {
+        // Antes de qualquer `shared*`: eles leem as preferências e o macros.json no init.
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+            LegacyMigration.runAtLaunch()
+        }
         let model = sharedModel
         let contextCoordinator = sharedContextCoordinator
         AppDependencyManager.shared.add(dependency: model)

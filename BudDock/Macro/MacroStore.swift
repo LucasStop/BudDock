@@ -25,7 +25,7 @@ private struct MacroStoreDocument: Codable {
     let macros: [Macro]
 }
 
-/// Persistência atômica das macros em `Application Support/QCYBattery/macros.json`.
+/// Persistência atômica das macros em `Application Support/BudDock/macros.json`.
 /// Garante no máximo uma macro por `MediaCommand` e ignora JSON corrompido sem derrubar o app
 /// nem registrar conteúdo de scripts em log.
 @MainActor
@@ -65,7 +65,7 @@ final class MacroStore {
             ?? fileManager.homeDirectoryForCurrentUser
                 .appendingPathComponent("Library/Application Support", isDirectory: true)
         return baseURL
-            .appendingPathComponent("QCYBattery", isDirectory: true) // migrar: BudDock
+            .appendingPathComponent("BudDock", isDirectory: true)
             .appendingPathComponent("macros.json", isDirectory: false)
     }
 
