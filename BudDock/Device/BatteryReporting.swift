@@ -26,18 +26,22 @@ protocol BatteryReporting: AnyObject {
 
 /// Texto e largura do rótulo da barra de menu a partir dos componentes.
 enum BatteryLabel {
-    /// `L 95%`, `R 80%` ou os dois com " · "; vazio sem leitura.
+    /// `L 95%`, `R 80%` ou os dois com " · "; vazio sem leitura. Ignora o estojo para não inflar a barra.
     static func text(for components: [BatteryComponent]) -> String {
-        components.map { "\(shortName($0.kind)) \($0.percent)%" }.joined(separator: " · ")
+        visible(components).map { "\(shortName($0.kind)) \($0.percent)%" }.joined(separator: " · ")
     }
 
-    /// Largura fixa por quantidade de componentes: item que muda de tamanho desloca o popover do `MenuBarExtra`.
+    /// Largura fixa por quantidade de componentes visíveis: mudar tamanho desloca o popover do `MenuBarExtra`.
     static func width(for components: [BatteryComponent]) -> CGFloat? {
-        switch components.count {
+        switch visible(components).count {
         case 0: nil
         case 1: 84
         default: 136
         }
+    }
+
+    private static func visible(_ components: [BatteryComponent]) -> [BatteryComponent] {
+        components.filter { $0.kind != .case }
     }
 
     private static func shortName(_ kind: BatteryComponent.Kind) -> String {

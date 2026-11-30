@@ -17,7 +17,7 @@ private final class FakeAlertLink: QCYLink, @unchecked Sendable {
 }
 
 @MainActor
-private final class FakeBatteryNotifier: BatteryNotifying {
+final class FakeBatteryNotifier: BatteryNotifying {
     private(set) var authorizationRequests = 0
     private(set) var alerts: [BatteryAlert] = []
 
