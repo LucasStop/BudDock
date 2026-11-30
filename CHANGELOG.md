@@ -2,6 +2,16 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.20.0 - 2026-11-30
+
+### Adicionado
+
+- A janela principal passa a seguir o fone que está tocando: com um JBL, a aba Status mostra o nome e os anéis de esquerdo, direito e estojo (ou um aviso enquanto o fone ainda não anunciou a bateria) e só sobram Status e Ajustes, porque Som, Toques e Automação são do QCY. Antes ela mostrava o MeloBuds Pro desconectado mesmo com o JBL tocando. O título da janela agora é "BudDock".
+
+### Alterado
+
+- No popover da barra de menu cada fone conectado tem um cartão e só o que toca fica aberto, marcado "Tocando"; os outros ficam recolhidos em uma linha com a bateria resumida e abrem ao clicar. O ANC passou para dentro do cartão do QCY, e o popover aparece também quando só há JBL conectado (antes exigia o QCY).
+
 ## 0.19.0 - 2026-11-30
 
 ### Adicionado
