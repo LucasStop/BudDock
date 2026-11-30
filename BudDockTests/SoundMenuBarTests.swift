@@ -77,6 +77,14 @@ final class SoundMenuBarTests: XCTestCase {
         XCTAssertFalse(QCYMenuBarPopover.showsHeadphonesSection(for: .disconnected))
     }
 
+    func testRingKindsKeepLeftAndRightWhenASideHasNoReading() {
+        let left = BatteryComponent(kind: .left, percent: 80, isCharging: false)
+        let single = BatteryComponent(kind: .single, percent: 60, isCharging: false)
+        XCTAssertEqual(QCYMenuBarPopover.ringKinds(for: [left]), [.left, .right])
+        XCTAssertEqual(QCYMenuBarPopover.ringKinds(for: []), [.left, .right])
+        XCTAssertEqual(QCYMenuBarPopover.ringKinds(for: [single]), [.single])
+    }
+
     func testIsPlayingOnBluetoothFollowsDefaultOutput() async {
         let speakers = AudioOutput(id: 1, name: "Built-in", transport: .builtIn, canSetVolume: true)
         let buds = AudioOutput(id: 2, name: "Buds", transport: .bluetooth, canSetVolume: true)

@@ -56,7 +56,7 @@ struct QCYView: View {
                 .background(.quaternary, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text("MeloBuds Pro").font(.headline)
+                Text(model.displayName).font(.headline)
                 Text(subtitle).font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
@@ -85,11 +85,20 @@ struct QCYView: View {
     // MARK: - Bateria
 
     private var batteryGroup: some View {
-        QCYGroup {
+        let batteries = model.batteries
+        return QCYGroup {
             VStack(spacing: 8) {
                 HStack {
-                    QCYRing(side: "qcy.side.left", level: model.leftLevel, phase: model.phase)
-                    QCYRing(side: "qcy.side.right", level: model.rightLevel, phase: model.phase)
+                    QCYRing(
+                        side: "qcy.side.left",
+                        component: batteries.first { $0.kind == .left },
+                        phase: model.phase
+                    )
+                    QCYRing(
+                        side: "qcy.side.right",
+                        component: batteries.first { $0.kind == .right },
+                        phase: model.phase
+                    )
                 }
                 Text(model.phase == .connected ? "qcy.foot.polling" : "qcy.foot.none")
                     .font(.caption).foregroundStyle(.secondary)
@@ -294,11 +303,11 @@ struct QCYLabel: View {
 /// Anel de 54 pt por lado. Sem leitura mostra "—" (nunca 0%); carregando mostra o raio em azul.
 struct QCYRing: View {
     let side: LocalizedStringKey
-    let level: QCYBatteryLevel?
+    let component: BatteryComponent?
     let phase: QCYViewModel.Phase
 
-    private var percent: Int? { phase == .connected ? level?.percent : nil }
-    private var isCharging: Bool { phase == .connected && level?.isCharging == true }
+    private var percent: Int? { phase == .connected ? component?.percent : nil }
+    private var isCharging: Bool { phase == .connected && component?.isCharging == true }
     private var tint: Color {
         isCharging ? Color(light: 0x2B6CB0, dark: 0x63B3ED)
         : BatteryLevel(percent: percent).color

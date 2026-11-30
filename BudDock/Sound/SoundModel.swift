@@ -17,6 +17,10 @@ final class SoundModel {
         outputs.first { $0.id == defaultOutputID }?.transport == .bluetooth
     }
 
+    var defaultOutputName: String? {
+        outputs.first { $0.id == defaultOutputID }?.name
+    }
+
     /// Progresso do risco do mudo no ícone da barra (0 sem mudo, 1 mudo): animado aqui porque o rótulo do
     /// `MenuBarExtra` é rasterizado e não anima sozinho.
     private(set) var muteProgress = 0.0

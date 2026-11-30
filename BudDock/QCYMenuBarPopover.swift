@@ -6,6 +6,7 @@ import SwiftUI
 struct QCYMenuBarPopover: View {
     @Bindable var model: QCYViewModel
     @Bindable var soundModel: SoundModel
+    let registry: DeviceRegistry
     let openMainWindow: () -> Void
     let quitApp: () -> Void
 
@@ -33,7 +34,19 @@ struct QCYMenuBarPopover: View {
     // MARK: - Bateria do fone
 
     private var batteryGroup: some View {
-        QCYGroup {
+        ForEach(registry.connected, id: \.deviceID) { device in
+            batteryCard(for: device)
+        }
+    }
+
+    private func batteryCard(for device: any BatteryReporting) -> some View {
+        let isCharging = device.batteries.contains(where: \.isCharging)
+        let badge: LocalizedStringKey = isCharging ? "charge.charging" : "qcy.badge.connected"
+        let badgeColor: Color = isCharging
+            ? Color(light: 0x2B6CB0, dark: 0x63B3ED)
+            : BatteryLevel.normal.color
+
+        return QCYGroup {
             VStack(spacing: 0) {
                 HStack(spacing: 8) {
                     // `.font` explícito: sem ele o símbolo `lb.*` não desenha no MenuBarExtra (LogiBattery, #77).
@@ -41,7 +54,7 @@ struct QCYMenuBarPopover: View {
                         .frame(width: 26, height: 26)
                         .background(.quaternary, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                         .accessibilityHidden(true)
-                    Text("MeloBuds Pro")
+                    Text(device.displayName)
                         .font(.system(size: 12.5, weight: .semibold))
                     Spacer()
                     Text(badge)
@@ -52,22 +65,34 @@ struct QCYMenuBarPopover: View {
                 .padding(.vertical, 10)
                 Divider()
                 HStack {
-                    QCYRing(side: "qcy.side.left", level: model.leftLevel, phase: model.phase)
-                    QCYRing(side: "qcy.side.right", level: model.rightLevel, phase: model.phase)
+                    ForEach(Self.ringKinds(for: device.batteries), id: \.self) { kind in
+                        QCYRing(
+                            side: Self.label(for: kind),
+                            component: device.batteries.first { $0.kind == kind },
+                            phase: .connected
+                        )
+                    }
                 }
                 .padding(12)
             }
         }
     }
 
-    private var badge: LocalizedStringKey {
-        model.isCharging ? "charge.charging" : "qcy.badge.connected"
+    /// Fone com lados mostra sempre L e R (anel vazio sem leitura, como antes); os demais, só o que reportam.
+    /// ponytail: sem nenhuma leitura assume L/R, que é o único fone hoje; passa a vir do dispositivo na 3c.
+    static func ringKinds(for components: [BatteryComponent]) -> [BatteryComponent.Kind] {
+        let kinds = components.map(\.kind)
+        guard kinds.isEmpty || kinds.contains(.left) || kinds.contains(.right) else { return kinds }
+        return [.left, .right] + kinds.filter { $0 == .case }
     }
 
-    private var badgeColor: Color {
-        model.isCharging
-            ? Color(light: 0x2B6CB0, dark: 0x63B3ED)
-            : BatteryLevel.normal.color
+    private static func label(for kind: BatteryComponent.Kind) -> LocalizedStringKey {
+        switch kind {
+        case .left: "qcy.side.left"
+        case .right: "qcy.side.right"
+        case .case: "qcy.battery.case"
+        case .single: "qcy.battery.single"
+        }
     }
 
     // MARK: - Avisos
@@ -133,33 +158,41 @@ struct QCYMenuBarPopover: View {
 
 #if DEBUG
 #Preview("Sem fone") {
+    let model = previewModel(.disconnected)
     QCYMenuBarPopover(
-        model: previewModel(.disconnected),
+        model: model,
         soundModel: previewSoundModel(),
+        registry: DeviceRegistry(devices: [model]),
         openMainWindow: {},
         quitApp: {}
     )
 }
 #Preview("Conectado") {
+    let model = previewModel(.connected)
     QCYMenuBarPopover(
-        model: previewModel(.connected),
+        model: model,
         soundModel: previewSoundModel(volume: 0.65, includeEarbuds: true),
+        registry: DeviceRegistry(devices: [model]),
         openMainWindow: {},
         quitApp: {}
     )
 }
 #Preview("Mudo") {
+    let model = previewModel(.disconnected)
     QCYMenuBarPopover(
-        model: previewModel(.disconnected),
+        model: model,
         soundModel: previewSoundModel(isMuted: true),
+        registry: DeviceRegistry(devices: [model]),
         openMainWindow: {},
         quitApp: {}
     )
 }
 #Preview("Somente leitura") {
+    let model = previewModel(.connected, readOnly: true)
     QCYMenuBarPopover(
-        model: previewModel(.connected, readOnly: true),
+        model: model,
         soundModel: previewSoundModel(includeEarbuds: true),
+        registry: DeviceRegistry(devices: [model]),
         openMainWindow: {},
         quitApp: {}
     )
