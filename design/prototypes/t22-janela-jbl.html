@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T22 · Janela com JBL tocando</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;font-size:13px;line-height:18px}
+.theme.light{--background:#ececec;--surface:#fff;--raised:#f4f4f5;--fg:#1d1d1f;--muted:#6e6e73;--border:#d2d2d7;--primary:#0a64f0;--success:#1f9d55;--warn:#c77700;--disabled:#a1a1a6;--backdrop:#c9d4e6;--track:rgba(0,0,0,.09)}
+.theme.dark{--background:#2a2a2d;--surface:#38383b;--raised:#1f1f21;--fg:#f5f5f7;--muted:#a1a1a6;--border:#4d4d52;--primary:#3b8bff;--success:#34c77b;--warn:#e0a030;--disabled:#636366;--backdrop:#2c3a52;--track:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f7;color:#1d1d1f;padding:24px}
+h1{font-size:20px;margin:0 0 6px}.lead{color:#6e6e73;margin:0 0 20px;max-width:80ch}
+.theme{padding:16px;border-radius:14px;background:var(--backdrop);color:var(--fg);display:inline-flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.tag{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.grid{display:flex;gap:16px;align-items:flex-start}
+.cap{font-size:11px;font-weight:600;margin-bottom:6px}
+.win{width:440px;background:var(--background);border-radius:12px;border:1px solid var(--border);padding:12px;display:grid;gap:10px}
+.tabs{display:flex;background:var(--raised);border:1px solid var(--border);border-radius:8px;padding:2px;gap:2px}
+.tabs button{flex:1;font:inherit;font-size:12px;border:0;background:transparent;color:var(--muted);padding:4px 6px;border-radius:6px;min-height:24px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.head{display:flex;align-items:center;gap:12px;padding:0 4px}
+.ico{width:44px;height:44px;border-radius:10px;background:var(--track);display:grid;place-items:center}
+.ico svg{width:22px;height:22px;stroke:var(--fg);fill:none;stroke-width:1.8}
+.head .t{flex:1}.head b{font-size:15px}.head .s{font-size:11px;color:var(--muted)}
+.badge{font-size:11px;font-weight:500;color:var(--success)}.badge.off{color:var(--muted)}
+.group{background:var(--surface);border-radius:10px;overflow:hidden}
+.rings{display:flex;justify-content:space-around;padding:16px 12px 6px}
+.ring{display:grid;justify-items:center;gap:4px;width:110px}
+.ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+.ring .trk{stroke:var(--track);fill:none;stroke-width:6}
+.ring .val{fill:none;stroke-width:6;stroke-linecap:round}
+.ring .num{font-size:15px;font-weight:600;margin-top:-46px;height:28px;line-height:28px}
+.ring .lab{font-size:11px;color:var(--muted);margin-top:18px}
+.ring .st{font-size:10.5px;color:var(--muted)}
+.foot{font-size:11px;color:var(--muted);text-align:center;padding:2px 12px 12px}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border-radius:10px;border-left:3px solid var(--primary);padding:10px 12px;font-size:12px}
+.note .hint{font-size:11px;color:var(--muted);display:block}
+.sec{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 4px;margin-bottom:-4px}
+.row{padding:10px 12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:12.5px}
+.row:first-child{border-top:0}.row .v{color:var(--muted);font-size:11px}
+.pop{width:320px;background:var(--background);border-radius:12px;border:1px solid var(--border);padding:10px;display:grid;gap:8px}
+.card{background:var(--surface);border-radius:10px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.ch .ico{width:28px;height:28px;border-radius:7px}.ch .ico svg{width:15px;height:15px}
+.ch b{font-size:12.5px;flex:1}.ch .mini{font-size:11px;color:var(--muted)}.ch .chev{color:var(--muted);font-size:11px;width:10px;text-align:center}
+.playing{font-size:10px;font-weight:600;color:var(--primary);border:1px solid var(--primary);border-radius:8px;padding:0 5px}
+.cb{border-top:1px solid var(--border);padding:6px 10px 10px}
+.cb .rings{padding:6px 0 0}.cb .ring{width:88px}.cb .ring svg{width:52px;height:52px}.cb .ring .num{margin-top:-38px;height:24px;line-height:24px;font-size:13px}.cb .ring .lab{margin-top:12px}
+.anc{display:flex;background:var(--raised);border:1px solid var(--border);border-radius:8px;padding:2px;gap:2px;margin-top:8px}
+.anc span{flex:1;text-align:center;font-size:12px;padding:3px;border-radius:6px;color:var(--muted)}.anc .on{background:var(--primary);color:#fff;font-weight:600}
+.sound{padding:8px 10px;font-size:12px}.sound .hint{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<h1>T22 · Janela com JBL tocando</h1>
+<p class="lead">A janela principal segue o fone que está tocando (mesma regra da barra de menu). Com um JBL tocando, a aba Status mostra o nome dele e os anéis de esquerdo, direito e estojo; as abas Som, Toques e Automação (do QCY) ficam escondidas e sobra Status e Ajustes. Sem leitura ainda, um aviso. Com o QCY tocando, nada muda.</p>
+<div id="mount"></div>
+<script>
+const ico='<svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>';
+const tabs=()=>`<div class="tabs"><button aria-selected="true">Status</button><button>Ajustes</button></div>`;
+const ring=(lab,p,chg,state)=>{
+  const c=2*Math.PI*29, col=p==null?'var(--disabled)':p<=10?'#d9342b':p<=20?'var(--warn)':'var(--success)';
+  const off=p==null?c:c*(1-p/100);
+  return `<div class="ring"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="29"/>${p==null?'':`<circle class="val" cx="32" cy="32" r="29" stroke="${col}" stroke-dasharray="${c}" stroke-dashoffset="${off}"/>`}</svg>
+  <div class="num">${p==null?'—':p+'%'}</div><div class="lab">${lab}</div><div class="st">${state||"&nbsp;"}</div></div>`};
+const head=(name,sub,badge,off)=>`<div class="head"><div class="ico">${ico}</div><div class="t"><b>${name}</b><div class="s">${sub}</div></div><span class="badge ${off?'off':''}">${badge}</span></div>`;
+const rows=`<div class="sec">Detalhes</div><div class="group"><div class="row"><span>Origem da leitura</span><span class="v">Bluetooth LE</span></div></div>`;
+const flex=()=>`<div class="win">${tabs()}${head('JBL TUNE FLEX','Lido por Bluetooth LE','Conectado')}
+ <div class="group"><div class="rings">${ring('Esquerdo',40,false,'em uso')}${ring('Direito',80,false,'em uso')}${ring('Estojo',90,false,'')}</div>
+ <div class="foot">Atualizado há 1 min · refeito a cada 2 min</div></div>${rows}</div>`;
+const nc=()=>`<div class="win">${tabs()}${head('JBL TUNE230NC TWS','Lido por Bluetooth LE','Conectado')}
+ <div class="group"><div class="rings">${ring('Esquerdo',null,false,'no estojo')}${ring('Direito',30,true,'carregando')}${ring('Estojo',78,false,'')}</div>
+ <div class="foot">Atualizado há 3 min · refeito a cada 2 min</div></div>${rows}</div>`;
+const wait=()=>`<div class="win">${tabs()}${head('JBL TUNE FLEX','Procurando a bateria','Lendo',true)}
+ <div class="group"><div class="rings">${ring('Esquerdo',null,false,'')}${ring('Direito',null,false,'')}${ring('Estojo',null,false,'')}</div><div class="foot">Sem leitura</div></div>
+ <div class="note"><span>Aguardando o fone anunciar<span class="hint">O JBL só anuncia a bateria de tempos em tempos. Ligue ou reconecte o fone para acelerar.</span></span></div></div>`;
+const board=(t)=>`<div class="theme ${t}"><div class="tag">Tema ${t==='light'?'Claro':'Escuro'} — T22 · Janela com JBL</div><div class="grid"><div><div class="cap">Tune Flex tocando</div>${flex()}</div><div><div class="cap">230NC, bud no estojo e outro carregando</div>${nc()}</div><div><div class="cap">Aguardando a primeira leitura</div>${wait()}</div></div></div>`;
+
+const card=(name,mini,open,body,playing)=>`<div class="card"><div class="ch"><div class="ico">${ico}</div><b>${name}</b>${playing?'<span class="playing">Tocando</span>':''}${open?'':`<span class="mini">${mini}</span>`}<span class="chev">${open?'⌄':'›'}</span></div>${open?`<div class="cb">${body}</div>`:''}</div>`;
+const rr=(a)=>`<div class="rings">${a.map(x=>ring(x[0],x[1],false,x[2]||'')).join('')}</div>`;
+const sound=`<div class="card sound"><b>Som</b> <span class="hint">· saída padrão e volume (inalterado)</span></div>`;
+const popJBL=()=>`<div class="pop">${sound}${card('JBL TUNE230NC TWS','R 50%',true,rr([['Esquerdo',null,'sem leitura'],['Direito',50],['Estojo',72]]),true)}${card('JBL TUNE FLEX','L 20% · R 80%',false,'')}${card('MeloBuds Pro','L 100% · R 100%',false,'')}</div>`;
+const popQCY=()=>`<div class="pop">${sound}${card('MeloBuds Pro','',true,rr([['Esquerdo',100],['Direito',100]])+'<div class="anc"><span>ANC</span><span>Off</span><span class="on">Transparência</span></div>',true)}${card('JBL TUNE FLEX','L 20% · R 80%',false,'')}${card('JBL TUNE230NC TWS','R 50%',false,'')}</div>`;
+const popBoard=(t)=>`<div class="theme ${t}"><div class="tag">Tema ${t==='light'?'Claro':'Escuro'} — T22 · Popover: só o que toca fica aberto</div><div class="grid"><div><div class="cap">JBL tocando; Flex e QCY recolhidos</div>${popJBL()}</div><div><div class="cap">QCY tocando (ANC só no cartão dele); JBLs recolhidos</div>${popQCY()}</div><div style="max-width:300px;font-size:11.5px;color:var(--muted)"><div class="cap" style="color:var(--fg)">Regras</div>O cartão do fone que toca fica sempre aberto e marcado "Tocando". Os outros conectados ficam recolhidos em uma linha com nome e bateria resumida; clicar no cartão expande. Os controles de ANC pertencem ao cartão do QCY e só aparecem com ele aberto. Trocar a saída de áudio troca qual cartão abre.</div></div></div>`;
+const only=new URLSearchParams(location.search).get('theme');
+if(only==='light'||only==='dark'){document.body.style.padding='0';document.body.style.background='transparent';document.querySelector('h1').remove();document.querySelector('.lead').remove();document.getElementById('mount').innerHTML=(new URLSearchParams(location.search).get('view')==='pop'?popBoard(only):board(only))}
+else document.getElementById('mount').innerHTML=board('light')+board('dark')+popBoard('light')+popBoard('dark');
+</script>
+</body></html>

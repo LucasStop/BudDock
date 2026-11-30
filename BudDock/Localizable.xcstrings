@@ -4166,13 +4166,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "QCY MeloBuds Pro"
+            "value": "BudDock"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "QCY MeloBuds Pro"
+            "value": "BudDock"
           }
         }
       }
@@ -4749,6 +4749,142 @@
           "stringUnit": {
             "state": "translated",
             "value": "Desligado, o item mostra só o ícone, sem porcentagem"
+          }
+        }
+      }
+    },
+    "device.playing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playing"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocando"
+          }
+        }
+      }
+    },
+    "jbl.status.source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read over Bluetooth LE"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lido por Bluetooth LE"
+          }
+        }
+      }
+    },
+    "jbl.status.searching": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for the battery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procurando a bateria"
+          }
+        }
+      }
+    },
+    "jbl.foot.updated %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated %@ ago · refreshed every 2 min"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizado há %@ · refeito a cada 2 min"
+          }
+        }
+      }
+    },
+    "jbl.waiting.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the earbuds to report"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aguardando o fone anunciar"
+          }
+        }
+      }
+    },
+    "jbl.waiting.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JBL earbuds only report the battery now and then. Turn them on or reconnect to speed it up."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O JBL só anuncia a bateria de tempos em tempos. Ligue ou reconecte o fone para acelerar."
+          }
+        }
+      }
+    },
+    "jbl.details.source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading source"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Origem da leitura"
+          }
+        }
+      }
+    },
+    "jbl.details.source.value": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth LE"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth LE"
           }
         }
       }
