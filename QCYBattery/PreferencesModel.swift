@@ -124,6 +124,11 @@ final class PreferencesModel {
     var canTurnOffMenuBar: Bool { showInDock }
     var canTurnOffDock: Bool { showInMenuBar }
 
+    /// Sem fone conectado o ícone some; com o Dock desligado ele fica, senão o app não teria nenhuma interface.
+    func menuBarVisible(isConnected: Bool) -> Bool {
+        showInMenuBar && (isConnected || !showInDock)
+    }
+
     /// Cmd+Q só fecha as janelas quando o item da barra de menu está ligado: o ícone precisa seguir ativo.
     var keepsRunningOnQuitShortcut: Bool { showInMenuBar }
 

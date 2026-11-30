@@ -18,7 +18,7 @@ struct QCYBatteryApp: App {
 
     private var menuBarInserted: Binding<Bool> {
         Binding(
-            get: { sharedPreferences.showInMenuBar },
+            get: { sharedPreferences.menuBarVisible(isConnected: sharedModel.phase == .connected) },
             set: { sharedPreferences.setShowInMenuBar($0) }
         )
     }
