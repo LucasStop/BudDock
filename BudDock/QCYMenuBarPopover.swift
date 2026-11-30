@@ -2,26 +2,26 @@ import AppKit
 import QCYKit
 import SwiftUI
 
-/// Popover da barra de menu (T13/T21): som do sistema sempre no topo; bateria L/R e ANC só com o fone conectado.
+/// Popover da barra de menu (T13/T21/T22): som do sistema sempre no topo; um cartão por fone conectado, aberto só o
+/// que toca (os demais recolhidos, abrem ao clicar); o ANC pertence ao cartão do QCY.
 struct QCYMenuBarPopover: View {
     @Bindable var model: QCYViewModel
     @Bindable var soundModel: SoundModel
     let registry: DeviceRegistry
     let openMainWindow: () -> Void
     let quitApp: () -> Void
+    @State private var expanded: Set<String> = []
 
-    static func showsHeadphonesSection(for phase: QCYViewModel.Phase) -> Bool {
-        phase == .connected
+    static func showsHeadphonesSection(connectedCount: Int) -> Bool {
+        connectedCount > 0
     }
 
     var body: some View {
         VStack(spacing: 0) {
             VStack(spacing: 12) {
                 QCYSoundSection(soundModel: soundModel)
-                if Self.showsHeadphonesSection(for: model.phase) {
+                if Self.showsHeadphonesSection(connectedCount: registry.connected.count) {
                     batteryGroup
-                    banner
-                    controlsGroup
                 }
             }
             .padding(12)
@@ -34,12 +34,23 @@ struct QCYMenuBarPopover: View {
     // MARK: - Bateria do fone
 
     private var batteryGroup: some View {
-        ForEach(registry.connected, id: \.deviceID) { device in
-            batteryCard(for: device)
+        let playingID = registry.primary(playingOutputName: soundModel.defaultOutputName)?.deviceID
+        return ForEach(registry.connected, id: \.deviceID) { device in
+            let isPlaying = device.deviceID == playingID
+            let isOpen = isPlaying || expanded.contains(device.deviceID)
+            batteryCard(for: device, isPlaying: isPlaying, isOpen: isOpen)
+            if isOpen, device.deviceID == model.deviceID, model.phase == .connected {
+                banner
+                controlsGroup
+            }
         }
     }
 
-    private func batteryCard(for device: any BatteryReporting) -> some View {
+    private func toggle(_ deviceID: String) {
+        if expanded.contains(deviceID) { expanded.remove(deviceID) } else { expanded.insert(deviceID) }
+    }
+
+    private func batteryCard(for device: any BatteryReporting, isPlaying: Bool, isOpen: Bool) -> some View {
         let isCharging = device.batteries.contains(where: \.isCharging)
         let badge: LocalizedStringKey = isCharging ? "charge.charging" : "qcy.badge.connected"
         let badgeColor: Color = isCharging
@@ -57,24 +68,55 @@ struct QCYMenuBarPopover: View {
                     Text(device.displayName)
                         .font(.system(size: 12.5, weight: .semibold))
                     Spacer()
-                    Text(badge)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(badgeColor)
+                    trailing(for: device, isPlaying: isPlaying, isOpen: isOpen, badge: badge, badgeColor: badgeColor)
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)
-                Divider()
-                HStack {
-                    ForEach(Self.ringKinds(for: device.batteries), id: \.self) { kind in
-                        QCYRing(
-                            side: Self.label(for: kind),
-                            component: device.batteries.first { $0.kind == kind },
-                            phase: .connected
-                        )
+                .contentShape(Rectangle())
+                .onTapGesture { if !isPlaying { toggle(device.deviceID) } }
+                .accessibilityAddTraits(isPlaying ? [] : .isButton)
+                if isOpen {
+                    Divider()
+                    HStack {
+                        ForEach(Self.ringKinds(for: device.batteries), id: \.self) { kind in
+                            QCYRing(
+                                side: Self.label(for: kind),
+                                component: device.batteries.first { $0.kind == kind },
+                                phase: .connected
+                            )
+                        }
                     }
+                    .padding(12)
                 }
-                .padding(12)
             }
+        }
+    }
+
+    @ViewBuilder
+    private func trailing(
+        for device: any BatteryReporting,
+        isPlaying: Bool,
+        isOpen: Bool,
+        badge: LocalizedStringKey,
+        badgeColor: Color
+    ) -> some View {
+        if isPlaying {
+            Text("device.playing")
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(Color.accentColor)
+                .padding(.horizontal, 6)
+                .overlay(Capsule().stroke(Color.accentColor, lineWidth: 1))
+        } else if isOpen {
+            Text(badge).font(.caption.weight(.medium)).foregroundStyle(badgeColor)
+        } else {
+            Text(BatteryLabel.text(for: device.batteries))
+                .font(.caption).monospacedDigit()
+                .foregroundStyle(.secondary)
+        }
+        if !isPlaying {
+            Image(systemName: isOpen ? "chevron.down" : "chevron.right")
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(.secondary)
         }
     }
 

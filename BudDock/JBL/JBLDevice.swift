@@ -16,7 +16,8 @@ final class JBLDevice: BatteryReporting {
     @ObservationIgnored private let alertSettings: @MainActor () -> BatteryAlertSettings
     @ObservationIgnored private let now: () -> Date
     @ObservationIgnored private var alertPolicy = BatteryAlertPolicy()
-    @ObservationIgnored private var lastReadingAt: Date?
+    /// Observável: a janela mostra "atualizado há …" a partir dele.
+    private(set) var lastReadingAt: Date?
     @ObservationIgnored private var isDisconnected = false
 
     init(

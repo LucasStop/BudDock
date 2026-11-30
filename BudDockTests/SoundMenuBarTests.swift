@@ -72,9 +72,9 @@ final class SoundMenuBarTests: XCTestCase {
     }
 
     func testPopoverShowsHeadphonesSectionOnlyWhenConnected() {
-        XCTAssertTrue(QCYMenuBarPopover.showsHeadphonesSection(for: .connected))
-        XCTAssertFalse(QCYMenuBarPopover.showsHeadphonesSection(for: .loading))
-        XCTAssertFalse(QCYMenuBarPopover.showsHeadphonesSection(for: .disconnected))
+        XCTAssertTrue(QCYMenuBarPopover.showsHeadphonesSection(connectedCount: 1))
+        XCTAssertTrue(QCYMenuBarPopover.showsHeadphonesSection(connectedCount: 3))
+        XCTAssertFalse(QCYMenuBarPopover.showsHeadphonesSection(connectedCount: 0))
     }
 
     func testRingKindsKeepLeftAndRightWhenASideHasNoReading() {

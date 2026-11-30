@@ -169,48 +169,6 @@ struct QCYView: View {
 
 // MARK: - Componentes
 
-/// Barra de abas segmentada própria (DESIGN.md): o `Picker` nativo do macOS não estica até a largura da janela.
-struct QCYTabBar: View {
-    @Binding var selection: QCYTab
-
-    var body: some View {
-        HStack(spacing: 2) {
-            ForEach([
-                (QCYTab.status, LocalizedStringKey("qcy.tab.status")),
-                (QCYTab.sound, LocalizedStringKey("qcy.tab.sound")),
-                (QCYTab.touch, LocalizedStringKey("qcy.tab.touch")),
-                (QCYTab.automation, LocalizedStringKey("qcy.tab.automation")),
-                (QCYTab.adjustments, LocalizedStringKey("qcy.tab.adjustments"))
-            ], id: \.0) { tab, label in
-                let isSelected = selection == tab
-
-                Button {
-                    selection = tab
-                } label: {
-                    Text(label)
-                        .font(.system(size: 12, weight: isSelected ? .semibold : .regular))
-                        .foregroundStyle(isSelected ? Color.primary : Color.secondary)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 5)
-                        .background {
-                            if isSelected {
-                                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                    .fill(Color(nsColor: .controlBackgroundColor))
-                                    .shadow(color: .black.opacity(0.12), radius: 1, y: 1)
-                            }
-                        }
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(isSelected ? .isSelected : [])
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("qcy.tabs.label")
-        .padding(2)
-        .background(.quaternary, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-    }
-}
-
 /// Banner de estado compartilhado entre as abas da janela (erro, aplicando, sem conexão, somente leitura).
 struct QCYStatusBanner: View {
     let model: QCYViewModel

@@ -13,8 +13,10 @@ final class JBLDiscoveryTests: XCTestCase {
     }
 
     private func drainEvents() async {
-        for _ in 0..<5 {
+        // O consumo do stream roda em outra Task; sob carga cinco yields não bastavam.
+        for _ in 0..<20 {
             await Task.yield()
+            try? await Task.sleep(for: .milliseconds(5))
         }
     }
 

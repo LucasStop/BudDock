@@ -33,7 +33,9 @@ struct BudDockApp: App {
 
     var body: some Scene {
         Window("qcy.window", id: "main") {
-            QCYView(
+            MainWindowView(
+                registry: sharedDeviceRegistry,
+                soundModel: sharedSoundModel,
                 model: sharedModel,
                 preferences: sharedPreferences,
                 macroStore: sharedMacroStore,

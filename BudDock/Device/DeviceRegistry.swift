@@ -24,16 +24,24 @@ final class DeviceRegistry {
 
     var connected: [any BatteryReporting] { devices.filter(\.isConnected) }
 
+    /// O fone (conectado ou não) cuja saída é a padrão; a janela usa para mostrar "aguardando a leitura" de um JBL
+    /// que já toca mas ainda não anunciou a bateria.
+    func playing(outputName: String?) -> (any BatteryReporting)? {
+        devices.first { Self.matches($0, outputName: outputName) }
+    }
+
+    private static func matches(_ device: any BatteryReporting, outputName: String?) -> Bool {
+        guard let name = outputName?.lowercased(), !name.isEmpty else { return false }
+        let device = device.displayName.lowercased()
+        return name.contains(device) || device.contains(name)
+    }
+
     /// O fone cuja saída é a padrão; sem casar (ou sem saída Bluetooth), o primeiro conectado.
     /// Casa por nome porque `AudioOutput` ainda não carrega a UID; ponytail: trocar por MAC/UID quando houver
     /// um segundo fone real (3c).
     func primary(playingOutputName: String?) -> (any BatteryReporting)? {
         let online = connected
-        if let name = playingOutputName?.lowercased(), !name.isEmpty,
-           let match = online.first(where: {
-               let device = $0.displayName.lowercased()
-               return name.contains(device) || device.contains(name)
-           }) {
+        if let match = online.first(where: { Self.matches($0, outputName: playingOutputName) }) {
             return match
         }
         return online.first

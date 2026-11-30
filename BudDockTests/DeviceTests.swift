@@ -58,6 +58,17 @@ final class DeviceTests: XCTestCase {
         XCTAssertTrue(registry.primary(playingOutputName: "meloBuds pro") === qcy)
     }
 
+    func testPlayingMatchesEvenWhenTheDeviceIsNotConnectedYet() {
+        let qcy = FakeDevice("a", name: "MeloBuds Pro", connected: false)
+        let jbl = FakeDevice("b", name: "JBL TUNE FLEX", connected: false)
+        let registry = DeviceRegistry(devices: [qcy, jbl])
+
+        XCTAssertTrue(registry.playing(outputName: "JBL TUNE FLEX") === jbl)
+        XCTAssertNil(registry.playing(outputName: "MacBook Pro Speakers"))
+        XCTAssertNil(registry.playing(outputName: nil))
+        XCTAssertNil(registry.primary(playingOutputName: "JBL TUNE FLEX"))
+    }
+
     func testPrimaryFallsBackToFirstConnected() {
         let off = FakeDevice("a", name: "MeloBuds Pro", connected: false)
         let online = FakeDevice("b", name: "JBL Tune 230NC")
