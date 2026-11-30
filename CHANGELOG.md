@@ -2,6 +2,12 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.20.1 - 2026-11-30
+
+### Corrigido
+
+- Um JBL desligado ou desconectado do Mac continuava na barra de menu e no popover por até 5 minutos, porque o anúncio BLE some devagar e a leitura só expira nesse prazo. Agora ele só conta como conectado enquanto a saída de áudio dele existe no sistema. O cartão também dizia "Tocando" com a saída padrão no MacBook (caía no primeiro fone conectado); agora só marca o fone cuja saída é a padrão.
+
 ## 0.20.0 - 2026-11-30
 
 ### Adicionado
