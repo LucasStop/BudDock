@@ -239,4 +239,93 @@ func previewSoundModel(
     model.start()
     return model
 }
+
+private final class PreviewAppAudioSource: AppAudioSource, @unchecked Sendable {
+    var apps: [AppAudioApp]
+    private var onChange: (@Sendable () -> Void)?
+
+    init(apps: [AppAudioApp]) {
+        self.apps = apps
+    }
+
+    func activeApps() -> [AppAudioApp] { apps }
+    func startObserving(_ onChange: @escaping @Sendable () -> Void) { self.onChange = onChange }
+    func stopObserving() { onChange = nil }
+}
+
+@MainActor
+private final class PreviewAppAudioController: AppAudioControlling {
+    var permission: AppAudioPermission
+
+    init(permission: AppAudioPermission) {
+        self.permission = permission
+    }
+
+    func apply(_ setting: AppAudioSetting, to app: AppAudioApp) {}
+    func release(bundleID: String) {}
+    func releaseAll() {}
+    func cleanupOrphans() {}
+}
+
+enum AppAudioPreviewScenario {
+    case playing
+    case permissionDenied
+    case empty
+    case collapsed
+}
+
+@MainActor
+func previewAppAudioModel(_ scenario: AppAudioPreviewScenario) -> AppAudioModel {
+    let suiteName = "com.lucasstop.BudDock.preview.appAudio.\(UUID().uuidString)"
+    let defaults = UserDefaults(suiteName: suiteName) ?? .standard
+    let store = AppAudioStore(defaults: defaults)
+
+    let sampleApps: [AppAudioApp] = [
+        AppAudioApp(bundleID: "com.apple.Safari", name: "Safari", processObjectIDs: [101]),
+        AppAudioApp(bundleID: "com.apple.Music", name: "Música", processObjectIDs: [102]),
+        AppAudioApp(bundleID: "com.google.Chrome", name: "Chrome", processObjectIDs: [103]),
+        AppAudioApp(bundleID: "com.spotify.client", name: "Spotify", processObjectIDs: [104]),
+        AppAudioApp(bundleID: "com.apple.FaceTime", name: "FaceTime", processObjectIDs: [105]),
+        AppAudioApp(bundleID: "us.zoom.xos", name: "Zoom", processObjectIDs: [106])
+    ]
+
+    let sourceApps: [AppAudioApp]
+    let permission: AppAudioPermission
+    switch scenario {
+    case .playing:
+        sourceApps = sampleApps
+        permission = .granted
+    case .permissionDenied:
+        sourceApps = Array(sampleApps.prefix(2))
+        permission = .denied
+    case .empty:
+        sourceApps = []
+        permission = .granted
+    case .collapsed:
+        sourceApps = Array(sampleApps.prefix(3))
+        permission = .granted
+    }
+
+    let model = AppAudioModel(
+        source: PreviewAppAudioSource(apps: sourceApps),
+        controller: PreviewAppAudioController(permission: permission),
+        store: store,
+        defaultIgnoredBundleIDs: ["com.apple.FaceTime", "us.zoom.xos"]
+    )
+    model.start()
+
+    switch scenario {
+    case .playing:
+        model.setExpanded(true)
+        model.setGain(0.55, for: "com.apple.Music")
+        model.setGain(1.50, for: "com.google.Chrome")
+        model.toggleMute(for: "com.spotify.client")
+    case .permissionDenied, .empty:
+        model.setExpanded(true)
+    case .collapsed:
+        model.setExpanded(false)
+    }
+
+    return model
+}
 #endif
