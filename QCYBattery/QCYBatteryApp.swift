@@ -64,7 +64,15 @@ struct QCYBatteryApp: App {
                 // Text e descarta o símbolo `lb.*`: NSImage template ao lado do texto, na mesma linha de base.
                 let label = sharedModel.menuBarLabel
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    MenuBarHeadphonesIcon(isConnected: true)
+                    if sharedSoundModel.isPlayingOnBluetooth {
+                        MenuBarHeadphonesIcon(isConnected: true, slash: sharedSoundModel.muteProgress)
+                    } else {
+                        MenuBarSpeakerIcon(
+                            volume: sharedSoundModel.volume,
+                            canSetVolume: sharedSoundModel.canSetVolume,
+                            slash: sharedSoundModel.muteProgress
+                        )
+                    }
                     if sharedModel.isCharging {
                         Image(systemName: "bolt.fill")
                     }
@@ -73,15 +81,15 @@ struct QCYBatteryApp: App {
                             .monospacedDigit()
                     }
                 }
-                .frame(width: label.isEmpty ? nil : (label.contains("·") ? 132 : 80), alignment: .leading)
+                .frame(width: label.isEmpty ? nil : (label.contains("·") ? 136 : 84), alignment: .leading)
             } else {
                 // Largura fixa cobre o símbolo mais largo (`speaker.wave.3`) para o popover não deslocar ao arrastar.
                 MenuBarSpeakerIcon(
                     volume: sharedSoundModel.volume,
-                    isMuted: sharedSoundModel.isMuted,
-                    canSetVolume: sharedSoundModel.canSetVolume
+                    canSetVolume: sharedSoundModel.canSetVolume,
+                    slash: sharedSoundModel.muteProgress
                 )
-                .frame(width: 22, alignment: .center)
+                .frame(width: MenuBarGlyph.canvas.width, alignment: .center)
                 .accessibilityLabel("qcy.sound.system.title")
             }
         }

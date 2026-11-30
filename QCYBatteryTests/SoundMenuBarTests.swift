@@ -77,6 +77,37 @@ final class SoundMenuBarTests: XCTestCase {
         XCTAssertFalse(QCYMenuBarPopover.showsHeadphonesSection(for: .disconnected))
     }
 
+    func testIsPlayingOnBluetoothFollowsDefaultOutput() async {
+        let speakers = AudioOutput(id: 1, name: "Built-in", transport: .builtIn, canSetVolume: true)
+        let buds = AudioOutput(id: 2, name: "Buds", transport: .bluetooth, canSetVolume: true)
+        let controller = FakeAudioOutputs(outputs: [speakers, buds], defaultID: buds.id, volumes: [1: 0.5, 2: 0.5])
+        let model = SoundModel(controller: controller)
+        model.start()
+        XCTAssertTrue(model.isPlayingOnBluetooth)
+
+        controller.currentDefaultID = speakers.id
+        controller.emitChange()
+        await Task.yield()
+        await Task.yield()
+        XCTAssertFalse(model.isPlayingOnBluetooth)
+    }
+
+    func testMuteProgressAnimatesToMutedAndBack() async throws {
+        let speakers = AudioOutput(id: 1, name: "Built-in", transport: .builtIn, canSetVolume: true)
+        let controller = FakeAudioOutputs(outputs: [speakers], defaultID: 1, volumes: [1: 0.5], mutes: [1: false])
+        let model = SoundModel(controller: controller)
+        model.start()
+        XCTAssertEqual(model.muteProgress, 0)
+
+        model.toggleMute()
+        try await Task.sleep(for: .milliseconds(400))
+        XCTAssertEqual(model.muteProgress, 1, accuracy: 0.001)
+
+        model.toggleMute()
+        try await Task.sleep(for: .milliseconds(400))
+        XCTAssertEqual(model.muteProgress, 0, accuracy: 0.001)
+    }
+
     func testSpeakerSymbolFollowsSoundModelTransitionsThroughFakeController() async {
         let speakers = AudioOutput(id: 1, name: "Built-in", transport: .builtIn, canSetVolume: true)
         let display = AudioOutput(id: 2, name: "HDMI", transport: .hdmi, canSetVolume: false)

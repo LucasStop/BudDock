@@ -12,6 +12,16 @@ final class SoundModel {
     private(set) var isMuted = false
     private(set) var canSetVolume = false
 
+    /// Saída padrão é Bluetooth: o fone é quem toca, então o item da barra mostra o fone e não o alto-falante.
+    var isPlayingOnBluetooth: Bool {
+        outputs.first { $0.id == defaultOutputID }?.transport == .bluetooth
+    }
+
+    /// Progresso do risco do mudo no ícone da barra (0 sem mudo, 1 mudo): animado aqui porque o rótulo do
+    /// `MenuBarExtra` é rasterizado e não anima sozinho.
+    private(set) var muteProgress = 0.0
+
+    @ObservationIgnored private var slashTask: Task<Void, Never>?
     @ObservationIgnored private let controller: any AudioOutputControlling
     @ObservationIgnored private var isStarted = false
 
@@ -32,9 +42,12 @@ final class SoundModel {
             }
         }
         refresh()
+        slashTask?.cancel()
+        muteProgress = isMuted ? 1 : 0
     }
 
     func stop() {
+        slashTask?.cancel()
         guard isStarted else { return }
         isStarted = false
         controller.stopObserving()
@@ -55,6 +68,7 @@ final class SoundModel {
         guard isStarted, let id = defaultOutputID else { return }
         let nextMuted = !isMuted
         isMuted = nextMuted
+        animateSlash()
         do {
             try controller.setMuted(nextMuted, of: id)
         } catch {
@@ -68,6 +82,22 @@ final class SoundModel {
             try controller.setDefaultOutput(output.id)
         } catch {
             refresh()
+        }
+    }
+
+    private func animateSlash() {
+        let target = isMuted ? 1.0 : 0.0
+        guard muteProgress != target else { return }
+        slashTask?.cancel()
+        let start = muteProgress
+        let steps = max(1, Int(14 * abs(target - start)))
+        slashTask = Task { @MainActor [weak self] in
+            for step in 1...steps {
+                try? await Task.sleep(for: .milliseconds(16))
+                guard !Task.isCancelled, let self else { return }
+                let progress = Double(step) / Double(steps)
+                muteProgress = start + (target - start) * (1 - (1 - progress) * (1 - progress))
+            }
         }
     }
 
@@ -94,6 +124,9 @@ final class SoundModel {
 
         if canSetVolume != nextCanSetVolume { canSetVolume = nextCanSetVolume }
         if volume != nextVolume { volume = nextVolume }
-        if isMuted != nextMuted { isMuted = nextMuted }
+        if isMuted != nextMuted {
+            isMuted = nextMuted
+            animateSlash()
+        }
     }
 }
