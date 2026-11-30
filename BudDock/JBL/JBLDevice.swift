@@ -35,6 +35,8 @@ final class JBLDevice: BatteryReporting {
         self.now = now
     }
 
+    var requiresOutput: Bool { true }
+
     var isConnected: Bool {
         hasFreshReading && isWithinLifetime()
     }

@@ -34,7 +34,7 @@ struct QCYMenuBarPopover: View {
     // MARK: - Bateria do fone
 
     private var batteryGroup: some View {
-        let playingID = registry.primary(playingOutputName: soundModel.defaultOutputName)?.deviceID
+        let playingID = registry.playingConnected(outputName: soundModel.defaultOutputName)?.deviceID
         return ForEach(registry.connected, id: \.deviceID) { device in
             let isPlaying = device.deviceID == playingID
             let isOpen = isPlaying || expanded.contains(device.deviceID)

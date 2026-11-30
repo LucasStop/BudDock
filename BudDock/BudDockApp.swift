@@ -125,6 +125,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         sharedPreferences.applyActivationPolicy()
         sharedModel.start()
         sharedSoundModel.start()
+        sharedDeviceRegistry.outputNames = { sharedSoundModel.outputs.map(\.name) }
         sharedMacroCoordinator.start()
         sharedContextCoordinator.start()
     }

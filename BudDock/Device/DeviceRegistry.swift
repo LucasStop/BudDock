@@ -22,7 +22,22 @@ final class DeviceRegistry {
         devices.removeAll { $0.deviceID == deviceID }
     }
 
-    var connected: [any BatteryReporting] { devices.filter(\.isConnected) }
+    /// Nomes das saídas de áudio presentes; ligado no app. Sem ele (testes), `requiresOutput` não filtra.
+    @ObservationIgnored var outputNames: (() -> [String])?
+
+    var connected: [any BatteryReporting] {
+        let names = outputNames?()
+        return devices.filter { device in
+            guard device.isConnected else { return false }
+            guard device.requiresOutput, let names else { return true }
+            return names.contains { Self.matches(device, outputName: $0) }
+        }
+    }
+
+    /// Só o fone conectado cuja saída é a padrão, sem cair no primeiro conectado como `primary` faz.
+    func playingConnected(outputName: String?) -> (any BatteryReporting)? {
+        connected.first { Self.matches($0, outputName: outputName) }
+    }
 
     /// O fone (conectado ou não) cuja saída é a padrão; a janela usa para mostrar "aguardando a leitura" de um JBL
     /// que já toca mas ainda não anunciou a bateria.
