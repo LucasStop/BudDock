@@ -68,7 +68,8 @@ struct BudDockApp: App {
                 // o macOS ancora o popover na posição antiga e ele abre deslocado. O MenuBarExtra descarta símbolo
                 // embutido em Text e descarta o símbolo `lb.*`: NSImage template ao lado do texto, na mesma linha
                 // de base.
-                let batteries = primary.batteries
+                // Com a bateria escondida, sobra só o ícone de saída; a largura fixa deixa de existir (nil).
+                let batteries = sharedPreferences.showBatteryInMenuBar ? primary.batteries : []
                 let label = BatteryLabel.text(for: batteries)
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     if sharedSoundModel.isPlayingOnBluetooth {

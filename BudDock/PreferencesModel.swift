@@ -45,6 +45,7 @@ final class PreferencesModel {
     private enum Key {
         static let showInMenuBar = "preferences.showInMenuBar"
         static let showInDock = "preferences.showInDock"
+        static let showBatteryInMenuBar = "preferences.showBatteryInMenuBar"
         static let lowBatteryAlert = "preferences.lowBatteryAlert"
         static let criticalBatteryAlert = "preferences.criticalBatteryAlert"
         static let globalANCHotKey = "preferences.globalANCHotKey"
@@ -55,6 +56,7 @@ final class PreferencesModel {
 
     private(set) var showInMenuBar: Bool
     private(set) var showInDock: Bool
+    private(set) var showBatteryInMenuBar: Bool
     private(set) var launchAtLogin: Bool
     private(set) var lowBatteryAlertEnabled: Bool
     private(set) var criticalBatteryAlertEnabled: Bool
@@ -89,6 +91,7 @@ final class PreferencesModel {
             self.showInMenuBar = storedMenuBar
             self.showInDock = storedDock
         }
+        self.showBatteryInMenuBar = defaults.object(forKey: Key.showBatteryInMenuBar) as? Bool ?? true
         self.launchAtLogin = loginController.isEnabled
         self.lowBatteryAlertEnabled = defaults.object(forKey: Key.lowBatteryAlert) as? Bool ?? true
         self.criticalBatteryAlertEnabled = defaults.object(forKey: Key.criticalBatteryAlert) as? Bool ?? true
@@ -134,6 +137,12 @@ final class PreferencesModel {
         showInMenuBar = value
         defaults.set(value, forKey: Key.showInMenuBar)
         return true
+    }
+
+    func setShowBatteryInMenuBar(_ value: Bool) {
+        guard value != showBatteryInMenuBar else { return }
+        showBatteryInMenuBar = value
+        defaults.set(value, forKey: Key.showBatteryInMenuBar)
     }
 
     @discardableResult

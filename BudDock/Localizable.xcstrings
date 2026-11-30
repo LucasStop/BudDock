@@ -4720,6 +4720,38 @@
           }
         }
       }
+    },
+    "settings.showBatteryInMenuBar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show battery in menu bar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar bateria na barra de menu"
+          }
+        }
+      }
+    },
+    "settings.showBatteryInMenuBar.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When off, the item shows only the icon, without the percentage"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligado, o item mostra só o ícone, sem porcentagem"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
