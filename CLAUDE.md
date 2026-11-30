@@ -1,9 +1,9 @@
-# QCYBattery
+# BudDock
 
 Contexto do repo para a CLI de IA. Regras globais em `~/.claude/CLAUDE.md` valem; aqui só o específico. `CLAUDE.md`, `AGENTS.md` e `GEMINI.md` são o mesmo arquivo (symlinks).
 
 ## O que é
-App nativo macOS (janela e barra de menu) do fone QCY MeloBuds Pro: bateria por lado, firmware, MAC, controles de cena de ANC, LDAC e modo jogo, e (planejado) aba de som, gestos com macros no Mac, ajustes com regras por contexto e App Intents para Atalhos. O protocolo mora no pacote [QCYKit](https://github.com/LucasStop/QCYKit). Saiu do repo do [LogiBattery](https://github.com/LucasStop/LogiBattery) em 2026-11-25 (ADR 0008 de lá); issues e PRs até ali (#132, #135, #140, #150) estão no LogiBattery.
+App nativo macOS (janela e barra de menu) como hub de áudio multi-fone, com suporte inicial ao QCY MeloBuds Pro: bateria por lado, firmware, MAC, controles de cena de ANC, LDAC e modo jogo, aba de som, gestos com macros no Mac, ajustes com regras por contexto e App Intents para Atalhos. O protocolo do primeiro fone mora no pacote [QCYKit](https://github.com/LucasStop/QCYKit). Saiu do repo do [LogiBattery](https://github.com/LucasStop/LogiBattery) em 2026-11-25 (ADR 0008 de lá); issues e PRs até ali (#132, #135, #140, #150) estão no LogiBattery.
 Perfil: monolito · Stack: Swift (SwiftUI, XcodeGen)
 
 ## Documentação (ler antes de mexer)
@@ -21,8 +21,8 @@ Perfil: monolito · Stack: Swift (SwiftUI, XcodeGen)
 
 ## Comandos
 - Instalar: `brew install xcodegen swiftlint && xcodegen generate`
-- Build: `xcodebuild -scheme QCYBattery -destination 'platform=macOS' build`
-- Testes: `xcodebuild test -scheme QCYBattery -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO`
+- Build: `xcodebuild -scheme BudDock -destination 'platform=macOS' build`
+- Testes: `xcodebuild test -scheme BudDock -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO`
 - Lint: `swiftlint --strict`
 - Release: `scripts/release.sh prepare|publish`
 
@@ -31,8 +31,8 @@ Perfil: monolito · Stack: Swift (SwiftUI, XcodeGen)
 - Lógica no `QCYViewModel`, link com o fone atrás do protocolo `QCYLink` (fake nos testes e no preview).
 - Escrita no fone só confirmada pelo eco; teste nunca escreve no fone real.
 - Strings em `Localizable.xcstrings` (pt-BR e en). Sem log com MAC ou nome do usuário.
-- Assinatura local com o time `69D4S5TF8S` (o `release.sh` usa); app instalado em `~/Applications/QCYBattery.app`. Depois de build, apagar `build.noindex/` e DerivedData.
-- Bundle id `com.lucasstop.QCYBattery` fixo: trocar perde a permissão de Bluetooth concedida.
+- Assinatura local com o time `69D4S5TF8S` (o `release.sh` usa); app instalado em `~/Applications/BudDock.app`. Depois de build, apagar `build.noindex/` e DerivedData.
+- Bundle id `com.lucasstop.BudDock` fixo: trocar perde a permissão de Bluetooth concedida.
 
 ## Notas
 - Fone: `84:AC:60:E9:90:6E`, firmware 2.0.6. Estojo não reporta (`0x00`); `0x0C` não responde, a cena `0x17` é a via de troca de ANC.

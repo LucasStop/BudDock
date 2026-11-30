@@ -2,6 +2,16 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.17.0 - 2026-11-30
+
+### Alterado
+
+- O app passa a se chamar BudDock (bundle id `com.lucasstop.BudDock`). O nome neutro acompanha a direção de hub de áudio para vários fones, com o QCY MeloBuds Pro como primeiro suportado, e o id muda agora, antes de qualquer distribuição pública, porque depois trocar custa permissões de todo mundo. Pasta, scheme, repositório, textos e docs seguem o novo nome; tipos `QCY*` e chaves `qcy.*` ficam, são do driver do fone.
+
+### Adicionado
+
+- Migração do QCYBattery: no primeiro launch o BudDock copia as preferências e o `macros.json` do app antigo, sem apagar nada dele. O macOS não migra permissões, então é preciso conceder de novo Bluetooth, microfone, Automação, Acessibilidade e notificações, refazer o filtro de Foco e as ações de Atalhos, e remover o QCYBattery antigo do login e de `~/Applications`.
+
 ## 0.16.0 - 2026-11-30
 
 ### Adicionado

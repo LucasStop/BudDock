@@ -6,7 +6,7 @@ Status: aguardando teste do Lucas
 O fone não reporta nível de ruído por BLE. Antes de construir qualquer automação (Adaptativo + Regras de Contexto, ou microfone do Mac), é preciso saber se os 5 submodos medidos em `0x17` soam diferentes o bastante, por ambiente, para justificar escolher um deles sozinho. O resultado decide entre as opções A, B e C abaixo.
 
 ## Preparo
-- Fone conectado, firmware 2.0.6, app QCYBattery 0.12.0 ou mais novo, aba Status (ou popover da barra de menu).
+- Fone conectado, firmware 2.0.6, app BudDock 0.12.0 ou mais novo, aba Status (ou popover da barra de menu).
 - Mesmo volume e mesma faixa de música/ruído branco em todo o teste; começar sempre em Normal para ter referência.
 - Um ambiente por rodada; não trocar de lugar no meio da rodada.
 - Esperar cerca de 3 segundos depois de cada troca antes de avaliar (o Adaptativo precisa estabilizar).

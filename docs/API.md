@@ -1,4 +1,4 @@
-# API — QCYBattery
+# API — BudDock
 
 Status: aprovado em 2026-11-25
 

@@ -1,4 +1,4 @@
-name: QCYBattery
+name: BudDock
 options:
   bundleIdPrefix: com.lucasstop
   deploymentTarget:
@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.16.0"
-    CURRENT_PROJECT_VERSION: "26"
+    MARKETING_VERSION: "0.17.0"
+    CURRENT_PROJECT_VERSION: "27"
     CODE_SIGN_STYLE: Automatic
     CODE_SIGN_IDENTITY: "-"
     DEVELOPMENT_TEAM: ""
@@ -17,37 +17,37 @@ packages:
     url: https://github.com/LucasStop/QCYKit
     from: 0.7.0
 targets:
-  QCYBattery:
+  BudDock:
     type: application
     platform: macOS
-    sources: [QCYBattery]
+    sources: [BudDock]
     dependencies:
       - package: QCYKit
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.lucasstop.QCYBattery
+        PRODUCT_BUNDLE_IDENTIFIER: com.lucasstop.BudDock
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: QCY
-        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "Para ler a bateria do fone QCY e ajustar cancelamento de ruído, LDAC e modo jogo."
+        INFOPLIST_KEY_CFBundleDisplayName: BudDock
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "Para ler a bateria de seus fones Bluetooth e ajustar cancelamento de ruído, LDAC e modo jogo."
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "Para medir o ruído ao redor e ajustar o cancelamento de ruído do fone sozinho. Nada é gravado."
         INFOPLIST_KEY_NSAppleEventsUsageDescription: "Para executar ações AppleScript configuradas por você nas macros do fone."
-        CODE_SIGN_ENTITLEMENTS: QCYBattery/QCYBattery.entitlements
+        CODE_SIGN_ENTITLEMENTS: BudDock/BudDock.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_HARDENED_RUNTIME: YES
-  QCYBatteryTests:
+  BudDockTests:
     type: bundle.unit-test
     platform: macOS
-    sources: [QCYBatteryTests]
+    sources: [BudDockTests]
     dependencies:
-      - target: QCYBattery
+      - target: BudDock
       - package: QCYKit
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.lucasstop.QCYBatteryTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.lucasstop.BudDockTests
         GENERATE_INFOPLIST_FILE: YES
 schemes:
-  QCYBattery:
+  BudDock:
     build:
-      targets: {QCYBattery: all}
+      targets: {BudDock: all}
     test:
-      targets: [QCYBatteryTests]
+      targets: [BudDockTests]

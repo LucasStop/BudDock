@@ -40,4 +40,4 @@ jobs:
 
       # Sem certificado no CI: só os testes rodam, sem assinar.
       - name: Testes
-        run: xcodebuild test -scheme QCYBattery -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
+        run: xcodebuild test -scheme BudDock -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO

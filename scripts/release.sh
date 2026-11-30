@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release do QCYBattery (ADR 0007 do QCYBattery, mesma regra). Roda no Mac do Lucas, só quando ele pedir: o CI não tem o certificado.
+# Release do BudDock (ADR 0007, mesma regra). Roda no Mac do Lucas, só quando ele pedir: o CI não tem o certificado.
 #   release.sh prepare   -> na branch do PR feat/fix: sobe MARKETING_VERSION, CURRENT_PROJECT_VERSION e CHANGELOG.md
 #   release.sh publish   -> na main, depois do merge: build assinado, zip, tag vX.Y.Z e GitHub Release
 set -euo pipefail
@@ -33,18 +33,18 @@ publish)
   derived=$(mktemp -d)
   trap 'rm -rf "$derived"' EXIT
   xcodegen generate >/dev/null
-  xcodebuild -scheme QCYBattery -configuration Release -derivedDataPath "$derived" \
+  xcodebuild -scheme BudDock -configuration Release -derivedDataPath "$derived" \
     DEVELOPMENT_TEAM=$team "CODE_SIGN_IDENTITY=Apple Development" -allowProvisioningUpdates build >/dev/null
-  app="$derived/Build/Products/Release/QCYBattery.app"
+  app="$derived/Build/Products/Release/BudDock.app"
   signature=$(codesign -dv "$app" 2>&1) # sem pipe para o grep: `grep -q` fecha o pipe e o pipefail vê SIGPIPE
   grep -q "TeamIdentifier=$team" <<<"$signature" || { echo "App sem o time $team."; exit 1; }
   built=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$app/Contents/Info.plist")
   [ "$built" = "$version" ] || { echo "App $built diverge do project.yml $version."; exit 1; }
-  zip="QCYBattery-$version.zip"
+  zip="BudDock-$version.zip"
   ditto -c -k --keepParent "$app" "$derived/$zip"
   notes=$(awk -v v="## $version " 'index($0, v) == 1 {on=1; next} /^## / {on=0} on' CHANGELOG.md)
   git tag "$tag" && git push -q origin "$tag"
-  gh release create "$tag" "$derived/$zip" --title "QCYBattery $version" --notes "$notes"
+  gh release create "$tag" "$derived/$zip" --title "BudDock $version" --notes "$notes"
   echo "Publicado $tag. Falta: conferir o release-check da tag e reinstalar em ~/Applications."
   ;;
 *) echo "Uso: release.sh prepare|publish"; exit 2 ;;
