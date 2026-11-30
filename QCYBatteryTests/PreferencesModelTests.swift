@@ -105,20 +105,6 @@ final class PreferencesModelTests: XCTestCase {
         XCTAssertTrue(fixture.model.showInMenuBar)
     }
 
-    func testMenuBarHidesWithoutConnectionRegardlessOfDock() {
-        let fixture = makeFixture()
-        XCTAssertTrue(fixture.model.menuBarVisible(isConnected: true))
-        XCTAssertFalse(fixture.model.menuBarVisible(isConnected: false))
-
-        fixture.model.setShowInDock(false)
-        XCTAssertTrue(fixture.model.menuBarVisible(isConnected: true))
-        XCTAssertFalse(fixture.model.menuBarVisible(isConnected: false))
-
-        fixture.model.setShowInDock(true)
-        fixture.model.setShowInMenuBar(false)
-        XCTAssertFalse(fixture.model.menuBarVisible(isConnected: true))
-    }
-
     func testTurningOffMenuBarBlocksTurningOffDock() {
         let fixture = makeFixture()
 

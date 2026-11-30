@@ -165,4 +165,78 @@ func previewWindow(
         selectedTab: tab
     )
 }
+
+private final class PreviewAudioOutputs: AudioOutputControlling, @unchecked Sendable {
+    var availableOutputs: [AudioOutput]
+    var currentDefaultID: UInt32?
+    var volumes: [UInt32: Float]
+    var mutes: [UInt32: Bool]
+    private var onChange: (@Sendable () -> Void)?
+
+    init(
+        outputs: [AudioOutput],
+        defaultID: UInt32?,
+        volumes: [UInt32: Float],
+        mutes: [UInt32: Bool]
+    ) {
+        self.availableOutputs = outputs
+        self.currentDefaultID = defaultID
+        self.volumes = volumes
+        self.mutes = mutes
+    }
+
+    func outputs() -> [AudioOutput] { availableOutputs }
+    func defaultOutputID() -> UInt32? { currentDefaultID }
+    func setDefaultOutput(_ id: UInt32) throws {
+        currentDefaultID = id
+        onChange?()
+    }
+    func volume(of id: UInt32) -> Float? { volumes[id] }
+    func setVolume(_ volume: Float, of id: UInt32) throws { volumes[id] = volume }
+    func isMuted(_ id: UInt32) -> Bool? { mutes[id] }
+    func setMuted(_ muted: Bool, of id: UInt32) throws { mutes[id] = muted }
+    func startObserving(_ onChange: @escaping @Sendable () -> Void) { self.onChange = onChange }
+    func stopObserving() { onChange = nil }
+}
+
+@MainActor
+func previewSoundModel(
+    volume: Float = 0.72,
+    isMuted: Bool = false,
+    canSetVolume: Bool = true,
+    includeEarbuds: Bool = false,
+    longList: Bool = false
+) -> SoundModel {
+    var outputs: [AudioOutput] = [
+        AudioOutput(id: 1, name: "MacBook Pro Speakers", transport: .builtIn, canSetVolume: true),
+        AudioOutput(id: 2, name: "LG ULTRAWIDE", transport: .displayPort, canSetVolume: false),
+        AudioOutput(id: 3, name: "Odyssey G30B", transport: .hdmi, canSetVolume: false),
+        AudioOutput(id: 4, name: "TV Sala", transport: .airPlay, canSetVolume: true),
+        AudioOutput(id: 5, name: "USB Audio DAC", transport: .usb, canSetVolume: true)
+    ]
+    if includeEarbuds || longList {
+        outputs.insert(
+            AudioOutput(id: 6, name: "QCY MeloBuds Pro", transport: .bluetooth, canSetVolume: true),
+            at: 3
+        )
+    }
+    if longList {
+        outputs.append(contentsOf: [
+            AudioOutput(id: 7, name: "AirPods Pro", transport: .bluetooth, canSetVolume: true),
+            AudioOutput(id: 8, name: "HomePod", transport: .airPlay, canSetVolume: true),
+            AudioOutput(id: 9, name: "Dell U2723QE", transport: .displayPort, canSetVolume: false)
+        ])
+    }
+    let defaultID: UInt32 = !canSetVolume ? 2 : (includeEarbuds ? 6 : 1)
+    let volumes: [UInt32: Float] = canSetVolume ? [defaultID: volume] : [:]
+    let controller = PreviewAudioOutputs(
+        outputs: outputs,
+        defaultID: defaultID,
+        volumes: volumes,
+        mutes: [defaultID: isMuted]
+    )
+    let model = SoundModel(controller: controller)
+    model.start()
+    return model
+}
 #endif

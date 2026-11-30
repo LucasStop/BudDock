@@ -2,6 +2,17 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.16.0 - 2026-11-30
+
+### Adicionado
+
+- Som do sistema na barra de menu: volume, mudo e lista de saídas de áudio no popover, como o painel Som do macOS. O app vira um hub de áudio e o item fica sempre visível, com só o alto-falante quando não há fone conectado; com o fone, o popover empilha Som no topo e bateria e ANC abaixo.
+- O ícone da barra segue a saída padrão: fone quando o som sai por Bluetooth, alto-falante preenchido nas demais, com o risco do mudo animado como no ícone nativo e largura fixa para não empurrar os vizinhos da barra.
+
+### Alterado
+
+- O ícone volta a depender só da preferência de barra de menu, desfazendo a regra da 0.15.1 de sumir sem fone: sem fone ele agora é o controle de som, que continua útil.
+
 ## 0.15.1 - 2026-11-30
 
 ### Corrigido
