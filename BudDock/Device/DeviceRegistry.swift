@@ -6,10 +6,20 @@ import Observation
 @MainActor
 @Observable
 final class DeviceRegistry {
-    @ObservationIgnored let devices: [any BatteryReporting]
+    private(set) var devices: [any BatteryReporting]
 
-    init(devices: [any BatteryReporting]) {
+    init(devices: [any BatteryReporting] = []) {
         self.devices = devices
+    }
+
+    func add(_ device: any BatteryReporting) {
+        guard !devices.contains(where: { $0.deviceID == device.deviceID }) else { return }
+        devices.append(device)
+    }
+
+    func remove(deviceID: String) {
+        guard devices.contains(where: { $0.deviceID == deviceID }) else { return }
+        devices.removeAll { $0.deviceID == deviceID }
     }
 
     var connected: [any BatteryReporting] { devices.filter(\.isConnected) }

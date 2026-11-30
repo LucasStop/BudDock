@@ -16,6 +16,10 @@ struct BudDockApp: App {
         }
         let model = sharedModel
         let contextCoordinator = sharedContextCoordinator
+        // BLE dos JBL: só no app real, o teste nunca procura fone.
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+            sharedJBLDiscovery.start()
+        }
         AppDependencyManager.shared.add(dependency: model)
         AppDependencyManager.shared.add(dependency: contextCoordinator)
     }
@@ -145,6 +149,12 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
     macroStore: sharedMacroStore
 )
 @MainActor private let sharedDeviceRegistry = DeviceRegistry(devices: [sharedModel])
+@MainActor private let sharedJBLDiscovery = JBLDiscovery(
+    link: JBLBLEClient(),
+    registry: sharedDeviceRegistry,
+    notifier: sharedNotifier,
+    alertSettings: { sharedPreferences.batteryAlertSettings }
+)
 @MainActor private let sharedContextCoordinator = ContextRuleCoordinator(
     model: sharedModel,
     preferences: sharedPreferences

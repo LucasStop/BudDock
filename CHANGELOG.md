@@ -2,6 +2,16 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.19.0 - 2026-11-30
+
+### Adicionado
+
+- Bateria dos fones JBL Tune Flex e Tune 230NC TWS na barra de menu e no popover, com esquerdo, direito e estojo (o estojo só no popover), bolt ao carregar e alerta em 20% e 10% por componente. Esses fones não expõem bateria por Bluetooth clássico nem por Battery Service padrão, mas anunciam um canal BLE proprietário mesmo ligados ao Mac; o app lê esse canal sem tocar no áudio e só escreve duas mensagens de leitura. O nível expira em 5 minutos e é refeito a cada 2, porque o anúncio BLE é intermitente. "Mostrar bateria na barra de menu" também vale para o JBL. O formato do quadro e o que foi medido estão em `docs/produto/JBL.md`; o 230NC segue a documentação pública e é conferido com o fone.
+
+### Alterado
+
+- O rótulo da barra de menu não inclui mais o estojo, para a largura do item continuar fixa com fones de três componentes.
+
 ## 0.18.0 - 2026-11-30
 
 ### Adicionado

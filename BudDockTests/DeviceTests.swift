@@ -1,3 +1,5 @@
+import Observation
+import os
 import XCTest
 @testable import BudDock
 
@@ -27,10 +29,24 @@ final class DeviceTests: XCTestCase {
         XCTAssertEqual(BatteryLabel.text(for: [part(.single, 60)]), "B 60%")
     }
 
+    func testLabelTextIgnoresCaseComponent() {
+        let withCase = [part(.left, 80), part(.right, 90), part(.case, 95)]
+        XCTAssertEqual(BatteryLabel.text(for: withCase), "L 80% · R 90%")
+        XCTAssertEqual(BatteryLabel.text(for: [part(.left, 40), part(.case, 90)]), "L 40%")
+        XCTAssertEqual(BatteryLabel.text(for: [part(.case, 90)]), "")
+    }
+
     func testLabelWidthIsFixedPerComponentCount() {
         XCTAssertNil(BatteryLabel.width(for: []))
         XCTAssertEqual(BatteryLabel.width(for: [part(.left, 95)]), 84)
         XCTAssertEqual(BatteryLabel.width(for: [part(.left, 95), part(.right, 80)]), 136)
+    }
+
+    func testLabelWidthIgnoresCaseComponent() {
+        let withCase = [part(.left, 80), part(.right, 90), part(.case, 95)]
+        XCTAssertEqual(BatteryLabel.width(for: withCase), 136)
+        XCTAssertEqual(BatteryLabel.width(for: [part(.left, 40), part(.case, 90)]), 84)
+        XCTAssertNil(BatteryLabel.width(for: [part(.case, 90)]))
     }
 
     func testPrimaryPrefersTheDeviceThatIsPlaying() {
@@ -77,5 +93,54 @@ final class DeviceTests: XCTestCase {
         let alerts = policy.evaluate(deviceID: "a", components: next, settings: .allEnabled)
 
         XCTAssertEqual(alerts, [BatteryAlert(kind: .case, severity: .low, percent: 20, deviceID: "a")])
+    }
+
+    func testRegistryAddAppendsAndIgnoresDuplicateID() {
+        let qcy = FakeDevice("qcy", name: "MeloBuds Pro")
+        let jbl = FakeDevice("jbl.1", name: "JBL TUNE FLEX")
+        let duplicate = FakeDevice("jbl.1", name: "JBL TUNE FLEX")
+        let registry = DeviceRegistry(devices: [qcy])
+
+        registry.add(jbl)
+        registry.add(duplicate)
+
+        XCTAssertEqual(registry.devices.count, 2)
+        XCTAssertTrue(registry.devices[1] === jbl)
+        XCTAssertTrue(registry.primary(playingOutputName: "JBL TUNE FLEX") === jbl)
+    }
+
+    func testRegistryRemoveDeletesMatchingDevice() {
+        let qcy = FakeDevice("qcy", name: "MeloBuds Pro")
+        let jbl = FakeDevice("jbl.1", name: "JBL TUNE FLEX")
+        let registry = DeviceRegistry(devices: [qcy, jbl])
+
+        registry.remove(deviceID: "jbl.1")
+        registry.remove(deviceID: "missing")
+
+        XCTAssertEqual(registry.devices.map(\.deviceID), ["qcy"])
+        XCTAssertEqual(registry.connected.map(\.deviceID), ["qcy"])
+    }
+
+    func testRegistryDevicesChangesNotifyObservers() {
+        let registry = DeviceRegistry()
+        let jbl = FakeDevice("jbl.1", name: "JBL TUNE FLEX")
+
+        let addNotified = OSAllocatedUnfairLock(initialState: false)
+        withObservationTracking {
+            _ = registry.devices.count
+        } onChange: {
+            addNotified.withLock { $0 = true }
+        }
+        registry.add(jbl)
+        XCTAssertTrue(addNotified.withLock { $0 })
+
+        let removeNotified = OSAllocatedUnfairLock(initialState: false)
+        withObservationTracking {
+            _ = registry.devices.count
+        } onChange: {
+            removeNotified.withLock { $0 = true }
+        }
+        registry.remove(deviceID: "jbl.1")
+        XCTAssertTrue(removeNotified.withLock { $0 })
     }
 }
