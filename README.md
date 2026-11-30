@@ -1,13 +1,13 @@
-# QCYBattery
+# BudDock
 
-App de macOS para o fone QCY MeloBuds Pro: bateria de cada lado, firmware e controles de cancelamento de ruído, LDAC e modo jogo, pelo protocolo BLE do fone (o macOS mostra um número só, e às vezes errado).
+Hub de áudio nativo para macOS (janela e barra de menu) com suporte inicial ao fone QCY MeloBuds Pro: bateria de cada lado, firmware e controles de cancelamento de ruído, LDAC e modo jogo, pelo protocolo BLE do fone (o macOS mostra um número só, e às vezes errado).
 
 Protocolo em [QCYKit](https://github.com/LucasStop/QCYKit). Bateria L/R também aparece no popover e no widget do [LogiBattery](https://github.com/LucasStop/LogiBattery).
 
 ```sh
 brew install xcodegen swiftlint
 xcodegen generate
-xcodebuild -scheme QCYBattery -destination 'platform=macOS' build
+xcodebuild -scheme BudDock -destination 'platform=macOS' build
 ```
 
 | Doc | Conteúdo |
