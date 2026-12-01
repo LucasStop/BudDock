@@ -12,23 +12,35 @@ struct QCYMenuBarPopover: View {
     let openMainWindow: () -> Void
     let quitApp: () -> Void
     @State private var expanded: Set<String> = []
+    @AppStorage("popover.tab") private var storedTab = PopoverTab.sound.rawValue
 
     static func showsHeadphonesSection(connectedCount: Int) -> Bool {
         connectedCount > 0
     }
 
-    private func showsApps(_ model: AppAudioModel) -> Bool {
-        AppAudioSection.isVisible(playingCount: model.apps.count + model.openApps.count, permission: model.permission)
+    private var hasHeadphones: Bool {
+        Self.showsHeadphonesSection(connectedCount: registry.connected.count)
+    }
+
+    private var tab: Binding<PopoverTab> {
+        Binding(
+            get: { PopoverTab.resolved(stored: storedTab, hasHeadphones: hasHeadphones) },
+            set: { storedTab = $0.rawValue }
+        )
     }
 
     var body: some View {
         VStack(spacing: 0) {
             VStack(spacing: 12) {
-                QCYSoundSection(soundModel: soundModel)
-                if let appAudioModel, showsApps(appAudioModel) {
-                    AppAudioSection(model: appAudioModel)
-                }
-                if Self.showsHeadphonesSection(connectedCount: registry.connected.count) {
+                PopoverTabBar(selection: tab, hasHeadphones: hasHeadphones)
+                switch tab.wrappedValue {
+                case .sound:
+                    QCYSoundSection(soundModel: soundModel)
+                case .apps:
+                    if let appAudioModel {
+                        AppAudioSection(model: appAudioModel, isCollapsible: false)
+                    }
+                case .headphones:
                     batteryGroup
                 }
             }

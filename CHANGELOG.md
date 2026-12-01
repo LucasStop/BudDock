@@ -2,6 +2,14 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.23.0 - 2026-12-01
+
+### Alterado
+
+- O popover da barra de menu passa a ter três abas, Som, Apps e Fones, em vez de empilhar tudo. Com Som, Apps e o cartão do fone juntos o popover ficava longo e cortava conteúdo; agora cada aba mostra só o seu.
+- A aba escolhida é lembrada entre aberturas. Fones fica desativada sem fone conectado, e um valor guardado que não existe mais cai em Som.
+- A seção Apps ocupa a aba inteira, sempre aberta e sem chevron.
+
 ## 0.22.1 - 2026-12-01
 
 ### Corrigido

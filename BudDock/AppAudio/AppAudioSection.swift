@@ -10,17 +10,19 @@ struct AppAudioSection: View {
     static let muteAccentColor = Color(light: 0xD9342B, dark: 0xFF5F57)
 
     @Bindable var model: AppAudioModel
+    /// No popover em abas (T24) a seção ocupa a aba inteira: sempre aberta, sem chevron.
+    var isCollapsible = true
     var openAudioCaptureSettings: @MainActor () -> Void = AppAudioSection.defaultOpenAudioCaptureSettings
 
     private var showsRestoreAll: Bool {
-        model.isExpanded && model.permission != .denied && model.hasCustomSettings
+        isOpen && model.permission != .denied && model.hasCustomSettings
     }
 
     var body: some View {
         QCYGroup {
             VStack(spacing: 0) {
                 header
-                if model.isExpanded {
+                if isOpen {
                     Divider()
                     expandedContent
                 }
@@ -30,10 +32,12 @@ struct AppAudioSection: View {
 
     // MARK: - Cabeçalho
 
+    private var isOpen: Bool { !isCollapsible || model.isExpanded }
+
     private var header: some View {
         HStack(spacing: 8) {
             Button {
-                model.toggleExpanded()
+                if isCollapsible { model.toggleExpanded() }
             } label: {
                 HStack {
                     Text("apps.title")
@@ -59,6 +63,7 @@ struct AppAudioSection: View {
                 .accessibilityLabel("apps.restoreAll")
             }
 
+            if isCollapsible {
             Button {
                 model.toggleExpanded()
             } label: {
@@ -70,6 +75,7 @@ struct AppAudioSection: View {
             }
             .buttonStyle(.plain)
             .accessibilityHidden(true)
+            }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
