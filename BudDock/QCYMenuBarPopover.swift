@@ -18,7 +18,7 @@ struct QCYMenuBarPopover: View {
     }
 
     private func showsApps(_ model: AppAudioModel) -> Bool {
-        AppAudioSection.isVisible(playingCount: model.apps.count, permission: model.permission)
+        AppAudioSection.isVisible(playingCount: model.apps.count + model.openApps.count, permission: model.permission)
     }
 
     var body: some View {

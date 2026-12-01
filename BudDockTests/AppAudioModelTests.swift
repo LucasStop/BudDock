@@ -3,51 +3,6 @@ import Observation
 import XCTest
 @testable import BudDock
 
-/// Fake local temporário até `FakeAppAudioSource` (W11) entrar na branch.
-private final class LocalFakeAppAudioSource: AppAudioSource, @unchecked Sendable {
-    private let lock = NSLock()
-    private var currentApps: [AppAudioApp]
-    private var changeHandler: (@Sendable () -> Void)?
-
-    private(set) var activeAppsReadCount = 0
-    private(set) var startObservingCount = 0
-    private(set) var stopObservingCount = 0
-
-    init(apps: [AppAudioApp] = []) {
-        self.currentApps = apps
-    }
-
-    func setApps(_ apps: [AppAudioApp]) {
-        lock.withLock { currentApps = apps }
-    }
-
-    func activeApps() -> [AppAudioApp] {
-        lock.withLock {
-            activeAppsReadCount += 1
-            return currentApps
-        }
-    }
-
-    func startObserving(_ onChange: @escaping @Sendable () -> Void) {
-        lock.withLock {
-            startObservingCount += 1
-            changeHandler = onChange
-        }
-    }
-
-    func stopObserving() {
-        lock.withLock {
-            stopObservingCount += 1
-            changeHandler = nil
-        }
-    }
-
-    func emitChange() {
-        let handler = lock.withLock { changeHandler }
-        handler?()
-    }
-}
-
 @MainActor
 final class AppAudioModelTests: XCTestCase {
     private let safari = AppAudioApp(bundleID: "com.apple.Safari", name: "Safari", processObjectIDs: [101])
@@ -113,6 +68,32 @@ final class AppAudioModelTests: XCTestCase {
         XCTAssertEqual(fixture.source.startObservingCount, 1)
         XCTAssertEqual(fixture.model.apps, [safari])
         XCTAssertEqual(fixture.model.ignoredApps, [facetime])
+        XCTAssertTrue(fixture.controller.appliedCalls.isEmpty)
+    }
+
+    func testOpenAppsExcludePlayingAndIgnoredAndSortByName() {
+        let spotify = AppAudioApp(bundleID: "com.spotify.client", name: "Spotify", processObjectIDs: [])
+        let notion = AppAudioApp(bundleID: "notion.id", name: "notion", processObjectIDs: [])
+        let zoom = AppAudioApp(bundleID: "us.zoom.xos", name: "Zoom", processObjectIDs: [])
+        let safariOpen = AppAudioApp(bundleID: safari.bundleID, name: "Safari", processObjectIDs: [])
+        let fixture = makeFixture(started: false)
+        fixture.source.setApps([safari])
+        fixture.source.setOpen([spotify, zoom, safariOpen, notion])
+        fixture.model.start()
+
+        XCTAssertEqual(fixture.model.openApps.map(\.bundleID), ["notion.id", "com.spotify.client"])
+        XCTAssertEqual(fixture.model.apps.map(\.bundleID), [safari.bundleID])
+    }
+
+    func testSettingOnOpenAppIsStoredWithoutTap() {
+        let spotify = AppAudioApp(bundleID: "com.spotify.client", name: "Spotify", processObjectIDs: [])
+        let fixture = makeFixture(started: false)
+        fixture.source.setOpen([spotify])
+        fixture.model.start()
+
+        fixture.model.setGain(0.4, for: spotify.bundleID)
+
+        XCTAssertEqual(fixture.model.setting(for: spotify.bundleID).gain, 0.4, accuracy: 0.001)
         XCTAssertTrue(fixture.controller.appliedCalls.isEmpty)
     }
 

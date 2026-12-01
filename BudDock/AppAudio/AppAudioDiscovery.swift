@@ -3,74 +3,6 @@ import CoreAudio
 import Darwin
 import Foundation
 
-/// Apps de chamada, roteamento e produção musical ignorados por padrão porque distorcem sob tap de terceiros.
-enum AppAudioDefaults {
-    static let defaultIgnoredBundleIDs: Set<String> = [
-        "com.apple.FaceTime", "us.zoom.xos", "com.microsoft.teams", "com.microsoft.teams2",
-        "net.whatsapp.WhatsApp", "com.hnc.Discord",
-        "com.rogueamoeba.audiohijack", "com.rogueamoeba.Loopback",
-        "com.apple.logic10", "com.apple.garageband10", "com.ableton.live",
-        "com.avid.ProTools", "com.cockos.reaper", "com.image-line.flstudio"
-    ]
-}
-
-/// Coalesce rajadas de eventos do CoreAudio numa única notificação por janela curta.
-final class AppAudioBurstCoalescer: @unchecked Sendable {
-    private let queue: DispatchQueue
-    private let interval: TimeInterval
-    private let lock = NSLock()
-    private var generation: UInt64 = 0
-    private var pendingWorkItem: DispatchWorkItem?
-    private var handler: (@Sendable () -> Void)?
-
-    init(queue: DispatchQueue, interval: TimeInterval = 0.05) {
-        self.queue = queue
-        self.interval = max(0, interval)
-    }
-
-    func setHandler(_ newHandler: (@Sendable () -> Void)?) {
-        lock.withLock {
-            generation &+= 1
-            handler = newHandler
-            pendingWorkItem?.cancel()
-            pendingWorkItem = nil
-        }
-    }
-
-    func trigger() {
-        let scheduled: (DispatchWorkItem, TimeInterval)? = lock.withLock {
-            guard handler != nil, pendingWorkItem == nil else { return nil }
-            let expectedGeneration = generation
-            let item = DispatchWorkItem { [weak self] in self?.fire(expectedGeneration: expectedGeneration) }
-            pendingWorkItem = item
-            return (item, interval)
-        }
-        guard let (workItem, delay) = scheduled else { return }
-        if delay == 0 {
-            queue.async(execute: workItem)
-        } else {
-            queue.asyncAfter(deadline: .now() + delay, execute: workItem)
-        }
-    }
-
-    func cancel() {
-        lock.withLock {
-            generation &+= 1
-            pendingWorkItem?.cancel()
-            pendingWorkItem = nil
-        }
-    }
-
-    private func fire(expectedGeneration: UInt64) {
-        let currentHandler: (@Sendable () -> Void)? = lock.withLock {
-            guard generation == expectedGeneration else { return nil }
-            pendingWorkItem = nil
-            return handler
-        }
-        currentHandler?()
-    }
-}
-
 /// Descobre os apps emitindo áudio via CoreAudio e observa mudanças de lista e saída. Inerte até `startObserving(_:)`.
 final class AppAudioDiscovery: AppAudioSource, @unchecked Sendable {
     private struct ListenerRegistration {
@@ -84,6 +16,7 @@ final class AppAudioDiscovery: AppAudioSource, @unchecked Sendable {
     private let coalescer: AppAudioBurstCoalescer
     private let lock = NSLock()
     private var isObserving = false
+    private var workspaceTokens: [NSObjectProtocol] = []
     private var processListListener: ListenerRegistration?
     private var processListeners: [AudioObjectID: ListenerRegistration] = [:]
 
@@ -104,10 +37,24 @@ final class AppAudioDiscovery: AppAudioSource, @unchecked Sendable {
         return AppAudioOwnerResolver.activeApps(from: snapshots, context: context)
     }
 
+    func openApps() -> [AppAudioApp] {
+        NSWorkspace.shared.runningApplications.compactMap { app in
+            guard app.activationPolicy == .regular, let bundleID = app.bundleIdentifier,
+                  bundleID != selfBundleID else { return nil }
+            return AppAudioApp(bundleID: bundleID, name: app.localizedName ?? bundleID, processObjectIDs: [])
+        }
+    }
+
     func startObserving(_ onChange: @escaping @Sendable () -> Void) {
         stopObserving()
         lock.withLock { isObserving = true }
         coalescer.setHandler(onChange)
+        let center = NSWorkspace.shared.notificationCenter
+        let tokens = [NSWorkspace.didLaunchApplicationNotification, NSWorkspace.didTerminateApplicationNotification]
+            .map { name in
+                center.addObserver(forName: name, object: nil, queue: nil) { [coalescer] _ in coalescer.trigger() }
+            }
+        lock.withLock { workspaceTokens = tokens }
 
         let listListener = addListener(objectID: Self.systemObjectID, address: Self.processListAddress) { [weak self] in
             self?.handleProcessListChange()
@@ -128,6 +75,11 @@ final class AppAudioDiscovery: AppAudioSource, @unchecked Sendable {
 
     func stopObserving() {
         coalescer.setHandler(nil)
+        let oldTokens = lock.withLock { () -> [NSObjectProtocol] in
+            defer { workspaceTokens = [] }
+            return workspaceTokens
+        }
+        oldTokens.forEach(NSWorkspace.shared.notificationCenter.removeObserver)
         let oldListeners: [ListenerRegistration] = lock.withLock {
             let list = [processListListener].compactMap { $0 } + Array(processListeners.values)
             processListListener = nil

@@ -5,6 +5,7 @@ import SwiftUI
 struct AppAudioRowView: View {
     let app: AppAudioApp
     let setting: AppAudioSetting
+    var isIdle = false
     let onGainChange: (Float) -> Void
     let onToggleMute: () -> Void
 
@@ -28,6 +29,7 @@ struct AppAudioRowView: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
+        .opacity(isIdle ? 0.55 : 1)
     }
 
     private var topRow: some View {

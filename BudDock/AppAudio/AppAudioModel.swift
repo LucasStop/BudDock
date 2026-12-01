@@ -8,6 +8,8 @@ import Observation
 final class AppAudioModel {
     private(set) var apps: [AppAudioApp] = []
     private(set) var ignoredApps: [AppAudioApp] = []
+    /// Abertos que não estão tocando nem ignorados; o ajuste só é guardado e vale quando começarem a tocar.
+    private(set) var openApps: [AppAudioApp] = []
     private(set) var ignoredBundleIDs: Set<String>
     private(set) var settings: [String: AppAudioSetting]
     private(set) var isExpanded: Bool
@@ -78,6 +80,7 @@ final class AppAudioModel {
         lastActiveApps = []
         apps = []
         ignoredApps = []
+        openApps = []
         syncPermission()
     }
 
@@ -116,6 +119,7 @@ final class AppAudioModel {
         controller.release(bundleID: bundleID)
         activeTappedApps.removeValue(forKey: bundleID)
         partitionActiveApps()
+        partitionOpenApps()
         syncPermission()
     }
 
@@ -124,6 +128,7 @@ final class AppAudioModel {
         saveState()
         guard isStarted else { return }
         partitionActiveApps()
+        partitionOpenApps()
         syncTapsWithActiveApps()
     }
 
@@ -150,6 +155,7 @@ final class AppAudioModel {
         guard isStarted else { return }
         lastActiveApps = source.activeApps()
         partitionActiveApps()
+        partitionOpenApps()
         syncTapsWithActiveApps()
     }
 
@@ -158,6 +164,14 @@ final class AppAudioModel {
         let nextIgnoredApps = lastActiveApps.filter { ignoredBundleIDs.contains($0.bundleID) }
         if apps != nextApps { apps = nextApps }
         if ignoredApps != nextIgnoredApps { ignoredApps = nextIgnoredApps }
+    }
+
+    private func partitionOpenApps() {
+        let playing = Set(lastActiveApps.map(\.bundleID))
+        let next = source.openApps()
+            .filter { !playing.contains($0.bundleID) && !ignoredBundleIDs.contains($0.bundleID) }
+            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        if openApps != next { openApps = next }
     }
 
     private func syncTapsWithActiveApps() {
