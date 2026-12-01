@@ -2,6 +2,14 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.22.0 - 2026-12-01
+
+### Adicionado
+
+- A seção Apps passa a listar também os apps abertos que podem tocar (grupo "Abertos", esmaecido), abaixo dos que estão tocando agora. Antes só aparecia o app que já estava emitindo áudio, então não dava para ajustar um app antes de ele tocar nem enxergar o que estava aberto.
+- O ajuste de um app parado fica guardado e vale assim que ele começar a tocar; o tap só é criado quando há som, para não passar áudio à toa pelo BudDock.
+- A lista rola a partir de 6 linhas para não esticar o popover.
+
 ## 0.21.0 - 2026-11-30
 
 ### Adicionado
