@@ -2,6 +2,12 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.22.1 - 2026-12-01
+
+### Corrigido
+
+- A seção Apps aparecia vazia quando havia mais de 6 apps abertos: a lista rolável usava só `maxHeight` e o popover, que dimensiona pelo conteúdo, a colapsava a zero. Agora ela tem altura fixa quando rola, e a regra tem teste para não voltar.
+
 ## 0.22.0 - 2026-12-01
 
 ### Adicionado
