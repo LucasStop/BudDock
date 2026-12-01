@@ -77,4 +77,10 @@ final class AppAudioSectionTests: XCTestCase {
             "x-apple.systempreferences:com.apple.preference.security?Privacy_AudioCapture"
         )
     }
+
+    func testScrollHeightIsFixedOnlyWhenListOverflows() {
+        XCTAssertNil(AppAudioSection.scrollHeight(rowCount: 0))
+        XCTAssertNil(AppAudioSection.scrollHeight(rowCount: AppAudioSection.maxRowsBeforeScroll))
+        XCTAssertEqual(AppAudioSection.scrollHeight(rowCount: AppAudioSection.maxRowsBeforeScroll + 1), 330)
+    }
 }

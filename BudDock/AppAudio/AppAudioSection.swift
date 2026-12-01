@@ -113,8 +113,9 @@ struct AppAudioSection: View {
             }
         }
         .padding(.vertical, 4)
-        if model.apps.count + model.openApps.count > Self.maxRowsBeforeScroll {
-            ScrollView { list }.frame(maxHeight: Self.listMaxHeight)
+        if let height = Self.scrollHeight(rowCount: model.apps.count + model.openApps.count) {
+            // Altura fixa: o popover dimensiona pelo conteúdo e um ScrollView só com `maxHeight` colapsa a zero.
+            ScrollView { list }.frame(height: height)
         } else {
             list
         }
@@ -144,7 +145,12 @@ struct AppAudioSection: View {
     }
 
     static let maxRowsBeforeScroll = 6
-    static let listMaxHeight: CGFloat = 330
+    static let listScrollHeight: CGFloat = 330
+
+    /// `nil` quando a lista cabe sem rolar.
+    static func scrollHeight(rowCount: Int) -> CGFloat? {
+        rowCount > maxRowsBeforeScroll ? listScrollHeight : nil
+    }
 
     private var permissionDeniedBanner: some View {
         VStack(alignment: .leading, spacing: 4) {
