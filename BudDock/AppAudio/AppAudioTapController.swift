@@ -80,18 +80,20 @@ final class AppAudioTapController: AppAudioControlling {
 private extension AppAudioTapController {
     func startEntry(_ app: AppAudioApp, setting: AppAudioSetting) {
         tearDown(app.bundleID)
-        guard let output = TapOutputDevice.current() else { return }
         nextToken &+= 1
         let token = nextToken
+        let output = TapOutputDevice.current()
+        // Sem saída agora: a entrada fica pendente (UID vazio) e `outputChanged` a reinicia quando uma saída surgir.
         entries[app.bundleID] = Entry(
             app: app,
             setting: setting,
-            outputUID: output.uid,
+            outputUID: output?.uid ?? "",
             token: token,
             session: nil,
             task: nil
         )
         ensureOutputObserver()
+        guard let output else { return }
         entries[app.bundleID]?.task = Task { @MainActor [weak self] in
             await self?.activate(bundleID: app.bundleID, token: token, output: output)
         }

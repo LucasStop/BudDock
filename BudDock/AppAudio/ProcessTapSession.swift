@@ -138,6 +138,9 @@ nonisolated func renderTap(
     guard let inBuffer = inputBuffers.first, let outBuffer = outputBuffers.first,
           let inRaw = inBuffer.mData, let outRaw = outBuffer.mData else {
         meter.record(hasSignal: false)
+        for buffer in outputBuffers {
+            zeroBytes(buffer, from: 0)
+        }
         return
     }
 
