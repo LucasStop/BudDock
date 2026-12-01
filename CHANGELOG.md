@@ -2,6 +2,17 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), em português, uma seção por versão publicada. Cada PR `feat` ou `fix` traz a própria seção, com o que mudou e por quê; os demais tipos não entram. Seções: Adicionado, Alterado, Corrigido, Removido.
 
+## 0.21.0 - 2026-11-30
+
+### Adicionado
+
+- Seção Apps no popover da barra de menu: volume de 0 a 200% e mudo por app que está tocando, com limitador suave no boost e "Restaurar tudo". Antes só existia o volume do sistema, então um app alto demais obrigava a baixar tudo.
+- Um process tap por app (`.mutedWhenTapped` num aggregate privado `BudDock-Tap-*`), criado só quando o ajuste foge de 100%, para apps sem ajuste não passarem pelo BudDock.
+- Probe de 400 ms sem mutar para detectar a permissão de Gravação de Áudio do Sistema, que não tem API de consulta: sem ela nenhum app fica mudo e o popover explica o que fazer.
+- Limpeza de taps e aggregates órfãos no launch e no término, para um `kill -9` não deixar app mudo.
+- Apps com áudio próprio (FaceTime, Zoom, Teams, DAWs) ficam em Ignorados por padrão, porque distorcem sob tap.
+- Helpers (Chrome, Safari pelo `com.apple.WebKit.GPU`) resolvidos ao app dono, para o slider controlar o processo certo.
+
 ## 0.20.1 - 2026-11-30
 
 ### Corrigido

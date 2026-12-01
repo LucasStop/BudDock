@@ -62,6 +62,7 @@ struct BudDockApp: App {
                 model: sharedModel,
                 soundModel: sharedSoundModel,
                 registry: sharedDeviceRegistry,
+                appAudioModel: sharedAppAudioModel,
                 openMainWindow: {
                     openWindow(id: "main")
                     NSApplication.shared.activate(ignoringOtherApps: true)
@@ -125,6 +126,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         sharedPreferences.applyActivationPolicy()
         sharedModel.start()
         sharedSoundModel.start()
+        sharedAppAudioModel.start()
         sharedDeviceRegistry.outputNames = { sharedSoundModel.outputs.map(\.name) }
         sharedMacroCoordinator.start()
         sharedContextCoordinator.start()
@@ -134,6 +136,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
         sharedContextCoordinator.stop()
         sharedMacroCoordinator.stop()
+        sharedAppAudioModel.stop()
         sharedSoundModel.stop()
     }
 }
@@ -144,6 +147,10 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
 @MainActor private let sharedMacroStore = MacroStore()
 @MainActor private let sharedMacroCoordinator = MacroCoordinator(store: sharedMacroStore)
 @MainActor private let sharedSoundModel = SoundModel()
+@MainActor private let sharedAppAudioModel = AppAudioModel(
+    source: AppAudioDiscovery(),
+    controller: AppAudioTapController()
+)
 @MainActor private let sharedModel = QCYViewModel(
     link: QCYClient(),
     isReadOnly: CommandLine.arguments.contains("--read-only"),

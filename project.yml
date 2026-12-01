@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.20.1"
-    CURRENT_PROJECT_VERSION: "31"
+    MARKETING_VERSION: "0.21.0"
+    CURRENT_PROJECT_VERSION: "32"
     CODE_SIGN_STYLE: Automatic
     CODE_SIGN_IDENTITY: "-"
     DEVELOPMENT_TEAM: ""
@@ -30,6 +30,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: BudDock
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "Para ler a bateria de seus fones Bluetooth e ajustar cancelamento de ruído, LDAC e modo jogo."
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "Para medir o ruído ao redor e ajustar o cancelamento de ruído do fone sozinho. Nada é gravado."
+        INFOPLIST_KEY_NSAudioCaptureUsageDescription: "Para controlar o volume de cada app. Nada é gravado."
         INFOPLIST_KEY_NSAppleEventsUsageDescription: "Para executar ações AppleScript configuradas por você nas macros do fone."
         CODE_SIGN_ENTITLEMENTS: BudDock/BudDock.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

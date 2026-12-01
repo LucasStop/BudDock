@@ -8,6 +8,7 @@ struct QCYMenuBarPopover: View {
     @Bindable var model: QCYViewModel
     @Bindable var soundModel: SoundModel
     let registry: DeviceRegistry
+    var appAudioModel: AppAudioModel?
     let openMainWindow: () -> Void
     let quitApp: () -> Void
     @State private var expanded: Set<String> = []
@@ -16,10 +17,17 @@ struct QCYMenuBarPopover: View {
         connectedCount > 0
     }
 
+    private func showsApps(_ model: AppAudioModel) -> Bool {
+        AppAudioSection.isVisible(playingCount: model.apps.count, permission: model.permission)
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             VStack(spacing: 12) {
                 QCYSoundSection(soundModel: soundModel)
+                if let appAudioModel, showsApps(appAudioModel) {
+                    AppAudioSection(model: appAudioModel)
+                }
                 if Self.showsHeadphonesSection(connectedCount: registry.connected.count) {
                     batteryGroup
                 }
