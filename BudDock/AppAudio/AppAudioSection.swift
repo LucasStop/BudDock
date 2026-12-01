@@ -82,7 +82,7 @@ struct AppAudioSection: View {
         if model.permission == .denied {
             permissionDeniedBanner
         } else {
-            if model.apps.isEmpty {
+            if model.apps.isEmpty && model.openApps.isEmpty {
                 Text("apps.empty")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
@@ -90,21 +90,7 @@ struct AppAudioSection: View {
                     .padding(.horizontal, 12)
                     .padding(.vertical, 14)
             } else {
-                VStack(spacing: 0) {
-                    ForEach(model.apps) { app in
-                        AppAudioRowView(
-                            app: app,
-                            setting: model.setting(for: app.bundleID),
-                            onGainChange: { newGain in
-                                updateGain(newGain, for: app.bundleID)
-                            },
-                            onToggleMute: {
-                                model.toggleMute(for: app.bundleID)
-                            }
-                        )
-                    }
-                }
-                .padding(.vertical, 4)
+                appList
             }
 
             if !model.ignoredApps.isEmpty {
@@ -113,6 +99,52 @@ struct AppAudioSection: View {
             }
         }
     }
+
+    @ViewBuilder
+    private var appList: some View {
+        let list = VStack(spacing: 0) {
+            if !model.apps.isEmpty {
+                groupHeader("apps.group.playing", live: true)
+                ForEach(model.apps) { row($0, isIdle: false) }
+            }
+            if !model.openApps.isEmpty {
+                groupHeader("apps.group.open", live: false)
+                ForEach(model.openApps) { row($0, isIdle: true) }
+            }
+        }
+        .padding(.vertical, 4)
+        if model.apps.count + model.openApps.count > Self.maxRowsBeforeScroll {
+            ScrollView { list }.frame(maxHeight: Self.listMaxHeight)
+        } else {
+            list
+        }
+    }
+
+    private func groupHeader(_ key: LocalizedStringKey, live: Bool) -> some View {
+        HStack(spacing: 5) {
+            if live { Circle().fill(Color.green).frame(width: 6, height: 6) }
+            Text(key)
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .textCase(.uppercase)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 12)
+        .padding(.top, 6)
+    }
+
+    private func row(_ app: AppAudioApp, isIdle: Bool) -> some View {
+        AppAudioRowView(
+            app: app,
+            setting: model.setting(for: app.bundleID),
+            isIdle: isIdle,
+            onGainChange: { updateGain($0, for: app.bundleID) },
+            onToggleMute: { model.toggleMute(for: app.bundleID) }
+        )
+    }
+
+    static let maxRowsBeforeScroll = 6
+    static let listMaxHeight: CGFloat = 330
 
     private var permissionDeniedBanner: some View {
         VStack(alignment: .leading, spacing: 4) {

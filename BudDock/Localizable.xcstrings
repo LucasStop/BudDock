@@ -5014,13 +5014,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No app is playing right now"
+            "value": "No open app can play right now"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhum app está tocando agora"
+            "value": "Nenhum app aberto pode tocar agora"
           }
         }
       }
@@ -5072,6 +5072,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir Ajustes do Sistema…"
+          }
+        }
+      }
+    },
+    "apps.group.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abertos"
+          }
+        }
+      }
+    },
+    "apps.group.playing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playing now"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocando agora"
           }
         }
       }

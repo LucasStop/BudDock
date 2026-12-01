@@ -28,8 +28,14 @@ enum AppAudioPermission: Equatable, Sendable {
 /// Descobre os apps que estão tocando. Isolado do CoreAudio real para os testes usarem um fake.
 protocol AppAudioSource: Sendable {
     func activeApps() -> [AppAudioApp]
+    /// Apps abertos que podem tocar (sem processo de áudio ainda); `processObjectIDs` vem vazio.
+    func openApps() -> [AppAudioApp]
     func startObserving(_ onChange: @escaping @Sendable () -> Void)
     func stopObserving()
+}
+
+extension AppAudioSource {
+    func openApps() -> [AppAudioApp] { [] }
 }
 
 /// Aplica o ajuste na saída: cria, atualiza e destrói os taps. Só o `AppAudioModel` conversa com isto.

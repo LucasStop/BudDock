@@ -39,6 +39,8 @@ h1{font-size:20px;margin:0 0 6px}.lead{color:#6e6e73;margin:0 0 20px;max-width:9
 .note{margin:4px 10px 6px;display:flex;gap:10px;align-items:flex-start;background:var(--raised);border-radius:8px;border-left:3px solid var(--warn);padding:8px 10px;font-size:11.5px}
 .note b{display:block;font-size:12px}.note .hint{font-size:11px;color:var(--muted);display:block;margin-top:2px}
 .note .btn{margin-top:6px;display:inline-block;font-size:11px;font-weight:600;color:var(--primary)}
+.grp{padding:6px 10px 2px;font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.live{width:6px;height:6px;border-radius:3px;background:var(--success);display:inline-block}
 .empty{padding:14px 10px;font-size:12px;color:var(--muted);text-align:center}
 .ign{padding:6px 10px 8px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);display:flex;gap:6px}
 .ign b{font-weight:600;color:var(--fg)}
@@ -47,7 +49,7 @@ h1{font-size:20px;margin:0 0 6px}.lead{color:#6e6e73;margin:0 0 20px;max-width:9
 </head>
 <body>
 <h1>T23 · Volume por app no popover</h1>
-<p class="lead">Uma seção Apps abaixo de Som, recolhível. Cada app que está tocando ganha um slider de 0 a 200% (marca em 100%, a faixa acima fica em âmbar por ser boost) e um botão de mudo. A seção só aparece com apps tocando ou com a permissão pendente. Roteamento por app (escolher a saída de cada um) fica para uma próxima tela.</p>
+<p class="lead">Uma seção Apps abaixo de Som, recolhível. Cada app que está tocando ganha um slider de 0 a 200% (marca em 100%, a faixa acima fica em âmbar por ser boost) e um botão de mudo. A seção lista os apps que estão tocando (com um ponto verde) e, abaixo, os apps abertos que podem tocar; o ajuste de um app aberto fica guardado e vale assim que ele começar a tocar. A seção só aparece com algum app aberto ou com a permissão pendente. Roteamento por app (escolher a saída de cada um) fica para uma próxima tela.</p>
 <div id="mount"></div>
 <script>
 const col={Safari:'#0a84ff',Música:'#fa2d48',Chrome:'#34a853',Spotify:'#1db954',FaceTime:'#30b94d'};
@@ -60,11 +62,11 @@ const app=(n,pct,o={})=>{
 const head=(open,restore)=>`<div class="ah"><b>Apps</b>${restore?'<span class="link">Restaurar tudo</span>':''}<span class="chev">${open?'⌄':'›'}</span></div>`;
 const sound=`<div class="card sound"><b>Som</b> <span class="hint">· saída padrão e volume (inalterado)</span></div>`;
 const wrap=(inner)=>`<div class="pop">${sound}<div class="card">${inner}</div></div>`;
-const playing=()=>wrap(head(true,true)+`<div class="body">${app('Safari',100)}${app('Música',55)}${app('Chrome',150)}${app('Spotify',100,{muted:true})}</div><div class="ign"><span><b>Ignorados:</b> FaceTime, Zoom · sem controle de volume</span></div>`);
+const playing=()=>wrap(head(true,true)+`<div class="body"><div class="grp"><span class="live"></span> Tocando agora</div>${app('Safari',100)}${app('Música',55)}${app('Chrome',150)}<div class="grp">Abertos</div>${app('Spotify',100,{muted:true,dim:true})}${app('Mensagens',100,{dim:true})}${app('Notion',80,{dim:true})}</div><div class="ign"><span><b>Ignorados:</b> FaceTime, Zoom · sem controle de volume</span></div>`);
 const denied=()=>wrap(head(true,false)+`<div class="body"><div class="note"><span><b>Falta a permissão de áudio do sistema</b><span class="hint">Para controlar o volume de cada app, o BudDock precisa de Gravação de Áudio do Sistema. Nada é gravado. Se continuar sem efeito depois de conceder, reabra o BudDock.</span><span class="btn">Abrir Ajustes do Sistema…</span></span></div></div>`);
-const empty=()=>wrap(head(true,false)+`<div class="body"><div class="empty">Nenhum app está tocando agora</div></div>`);
+const empty=()=>wrap(head(true,false)+`<div class="body"><div class="empty">Nenhum app aberto pode tocar agora</div></div>`);
 const collapsed=()=>wrap(head(false,false));
-const board=(t)=>`<div class="theme ${t}"><div class="tag">Tema ${t==='light'?'Claro':'Escuro'} — T23 · Apps no popover</div><div class="grid"><div><div class="cap">Apps tocando (Chrome em boost, Spotify mudo)</div>${playing()}</div><div><div class="cap">Permissão pendente</div>${denied()}</div><div><div class="cap">Nenhum app tocando</div>${empty()}<div class="cap" style="margin-top:12px">Recolhido</div>${collapsed()}</div><div class="rules"><div class="cap">Regras</div><p>A seção abre recolhida na primeira vez e lembra o último estado.</p><p>O slider vai de 0 a 200%; acima de 100% o valor e a faixa ficam âmbar. Há um limitador suave para o boost não distorcer.</p><p>O mudo é por app. "Restaurar tudo" volta todos a 100% e desmuta.</p><p>Apps com áudio próprio (FaceTime, Zoom, Teams, DAWs) ficam fora por padrão, porque distorcem sob controle; aparecem em "Ignorados".</p><p>Sem permissão, nada é controlado e nenhum app fica mudo.</p></div></div></div>`;
+const board=(t)=>`<div class="theme ${t}"><div class="tag">Tema ${t==='light'?'Claro':'Escuro'} — T23 · Apps no popover</div><div class="grid"><div><div class="cap">Apps tocando (Chrome em boost, Spotify mudo)</div>${playing()}</div><div><div class="cap">Permissão pendente</div>${denied()}</div><div><div class="cap">Nenhum app tocando</div>${empty()}<div class="cap" style="margin-top:12px">Recolhido</div>${collapsed()}</div><div class="rules"><div class="cap">Regras</div><p>A seção abre recolhida na primeira vez e lembra o último estado.</p><p>O slider vai de 0 a 200%; acima de 100% o valor e a faixa ficam âmbar. Há um limitador suave para o boost não distorcer.</p><p>O mudo é por app. "Restaurar tudo" volta todos a 100% e desmuta.</p><p>Apps com áudio próprio (FaceTime, Zoom, Teams, DAWs) ficam fora por padrão, porque distorcem sob controle; aparecem em "Ignorados".</p><p>Apps abertos sem áudio ativo aparecem esmaecidos; mexer neles só guarda o ajuste. Sem permissão, nada é controlado e nenhum app fica mudo.</p></div></div></div>`;
 const q=new URLSearchParams(location.search),only=q.get('theme');
 if(only==='light'||only==='dark'){document.body.style.padding='0';document.body.style.background='transparent';document.querySelector('h1').remove();document.querySelector('.lead').remove();document.getElementById('mount').innerHTML=board(only)}
 else document.getElementById('mount').innerHTML=board('light')+board('dark');
